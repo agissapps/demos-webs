@@ -42,6 +42,11 @@ a { color: inherit; }
 button { font: inherit; color: inherit; }
 
 :focus-visible { outline: 3px solid var(--olivo); outline-offset: 3px; border-radius: 6px; }
+/* Texto solo para lectores de pantalla */
+.solo-lector {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
 
 .saltar {
   position: absolute; left: 1rem; top: -4rem; z-index: 100;
@@ -350,35 +355,79 @@ button { font: inherit; color: inherit; }
   transition: flex .7s var(--suave);
 }
 .acordeon li.abierto { flex: 0 0 min(52%, clamp(22rem, 58svh, 34rem)); }
-.acordeon img {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: var(--foco, 50% 50%);
-  transition: scale 1s var(--suave), opacity .5s ease;
-  opacity: .8; scale: 1.05; transform-origin: var(--foco, 50% 50%);
-}
-.acordeon li.abierto img { opacity: 1; scale: 1; }
 .acordeon li::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to top, rgb(52 43 37 / .85), rgb(52 43 37 / .1) 55%, transparent);
 }
-.acordeon button {
+
+/* Tres fotos por celebración, en fila: se deslizan con el dedo, el trackpad o las flechas.
+   Cerrado, el panel solo muestra la primera. */
+.acordeon-fotos {
+  position: absolute; inset: 0;
+  display: flex; overflow: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  opacity: .8; scale: 1.05;
+  transition: scale 1s var(--suave), opacity .5s ease;
+}
+.acordeon-fotos::-webkit-scrollbar { display: none; }
+.acordeon li.abierto .acordeon-fotos { overflow-x: auto; opacity: 1; scale: 1; }
+@media (prefers-reduced-motion: no-preference) { .acordeon-fotos { scroll-behavior: smooth; } }
+.acordeon-foto { flex: 0 0 100%; height: 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+.acordeon-foto img { width: 100%; height: 100%; object-fit: cover; object-position: var(--foco, 50% 50%); }
+
+/* Botón que abre el panel: cubre todo el panel cerrado; abierto, deja pasar el dedo a las fotos */
+.acordeon-abrir {
   position: absolute; inset: 0; z-index: 2; width: 100%;
   border: 0; padding: 0 0 1.4rem; background: transparent; cursor: pointer;
   display: flex; align-items: end; justify-content: center;
   color: var(--marfil);
 }
-.acordeon button span {
+.acordeon li.abierto .acordeon-abrir { pointer-events: none; }
+.acordeon-abrir span {
   writing-mode: vertical-rl; rotate: 180deg;
   font-family: var(--display); font-size: 1.35rem; white-space: nowrap;
   transition: opacity .3s ease;
 }
-.acordeon li.abierto button span { opacity: 0; }
-.acordeon button:focus-visible { outline-offset: -6px; outline-color: var(--rosa); border-radius: var(--foto); }
+.acordeon li.abierto .acordeon-abrir span { opacity: 0; }
+.acordeon-abrir:focus-visible { outline-offset: -6px; outline-color: var(--rosa); border-radius: var(--foto); }
+
+/* Flechas y puntos: una cápsula oscura arriba a la derecha, solo en el panel abierto */
+.acordeon-control {
+  position: absolute; z-index: 3; top: clamp(.8rem, 2vw, 1.2rem); right: clamp(.8rem, 2vw, 1.2rem);
+  display: flex; align-items: center; gap: .1rem;
+  padding: .2rem; border-radius: 999px;
+  background: rgb(52 43 37 / .68);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  opacity: 0; visibility: hidden; translate: 0 -.4rem;
+  transition: opacity .3s ease, translate .4s var(--suave), visibility .3s;
+}
+.acordeon li.abierto .acordeon-control { opacity: 1; visibility: visible; translate: 0 0; transition-delay: .35s; }
+.acordeon-flecha {
+  display: grid; place-items: center; width: 2.2rem; height: 2.2rem; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--marfil);
+  cursor: pointer; touch-action: manipulation;
+}
+.acordeon-flecha:hover { background: rgb(245 239 227 / .16); }
+.acordeon-puntos { display: flex; align-items: center; }
+/* El punto se ve chico, pero el borde transparente agranda el área para tocarlo (unos 26 px) */
+.acordeon-punto {
+  box-sizing: content-box; width: .5rem; height: .5rem; padding: 0;
+  border: .55rem solid transparent; border-radius: 999px;
+  background: rgb(245 239 227 / .55) padding-box;
+  cursor: pointer; touch-action: manipulation;
+  transition: width .3s var(--suave), background-color .3s ease;
+}
+/* La foto actual se marca más ancha, no solo con otro color */
+.acordeon-punto[aria-current="true"] { width: 1.3rem; background-color: var(--marfil); }
+.acordeon-control button:focus-visible { outline: 2px solid var(--rosa); outline-offset: 0; }
 
 .acordeon-texto {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
   padding: clamp(1.4rem, 3vw, 2.4rem);
   color: var(--marfil);
+  pointer-events: none; /* el dedo pasa a las fotos aunque toque el texto */
   opacity: 0; translate: 0 1rem; visibility: hidden;
   transition: opacity .4s ease, translate .5s var(--suave), visibility .4s;
 }
@@ -390,8 +439,8 @@ button { font: inherit; color: inherit; }
   .acordeon { flex-direction: column; height: auto; }
   .acordeon li { flex: none; height: 4.6rem; transition: height .6s var(--suave); }
   .acordeon li.abierto { flex: none; height: min(30rem, 118vw); }
-  .acordeon button { justify-content: start; align-items: center; padding: 0 1.3rem; }
-  .acordeon button span { writing-mode: horizontal-tb; rotate: none; font-size: 1.3rem; }
+  .acordeon-abrir { justify-content: start; align-items: center; padding: 0 1.3rem; }
+  .acordeon-abrir span { writing-mode: horizontal-tb; rotate: none; font-size: 1.3rem; }
 }
 
 /* ---------- Momentos (tira en movimiento) ---------- */

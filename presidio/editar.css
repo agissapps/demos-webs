@@ -20,7 +20,7 @@
 
 /* Mientras se edita: el botón de WhatsApp no estorba y el panel abierto deja tocar su texto */
 .editando .whats { display: none; }
-.editando .acordeon li.abierto button { pointer-events: none; }
+.editando .acordeon-texto { pointer-events: auto; }
 
 .editor {
   position: fixed; z-index: 60; left: 1.2rem; bottom: 1.2rem;

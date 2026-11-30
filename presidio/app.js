@@ -83,17 +83,27 @@ revisarBarra();
     });
   });
 
-  // Miniaturas: cambian la foto grande (o muestran el video)
+  // Miniaturas: cambian la foto grande (o muestran el video) y la foto chica,
+  // que siempre es del mismo evento que la grande
   document.querySelectorAll('.miniaturas').forEach((lista) => {
     const panel = lista.closest('.panel');
     const foto = panel.querySelector('.escena-foto');
     const video = panel.querySelector('.escena-video');
+    const detalle = panel.querySelector('.capa-detalle');
     const botones = [...lista.querySelectorAll('button')];
 
     botones.forEach((b) => b.addEventListener('click', () => {
       if (b.getAttribute('aria-pressed') === 'true') return;
       transicion(() => {
         botones.forEach((o) => o.setAttribute('aria-pressed', o === b));
+        // El video no tiene foto de detalle: mientras se ve, la foto chica se esconde
+        if (detalle) {
+          detalle.hidden = !b.dataset.detalle;
+          if (b.dataset.detalle) {
+            detalle.src = b.dataset.detalle;
+            detalle.alt = b.dataset.detalleAlt;
+          }
+        }
         if (b.dataset.video && video) {
           if (!video.src) video.src = b.dataset.video;
           foto.hidden = true;
@@ -116,16 +126,86 @@ revisarBarra();
   });
 }
 
-// ---------- Celebraciones: paneles que se expanden ----------
+// ---------- Celebraciones: paneles que se expanden, cada uno con tres fotos que se deslizan ----------
 {
   const items = [...document.querySelectorAll('.acordeon li')];
+
+  // Carrusel de cada panel: el deslizamiento es el scroll nativo (con snap);
+  // las flechas y los puntos solo mandan a una foto, y el estado se toma de dónde quedó el scroll.
+  const reiniciar = new Map(items.map((li) => {
+    const pista = li.querySelector('.acordeon-fotos');
+    const fotos = [...pista.children];
+    const total = fotos.length;
+    const estado = li.querySelector('[role="status"]');
+    let asentada = 0;     // foto en la que se detuvo
+    let destino = null;   // foto a la que va mientras se desliza por una flecha o un punto
+    let cuadro = false;
+
+    const cercana = () => Math.round(pista.scrollLeft / pista.clientWidth);
+    const marcar = (i) => puntos.forEach((p, j) => p.setAttribute('aria-current', j === i));
+    const ir = (i) => {
+      const meta = (i + total) % total;
+      if (Math.abs(pista.scrollLeft - meta * pista.clientWidth) < 2) return;
+      destino = meta;
+      marcar(meta);
+      pista.scrollTo({ left: meta * pista.clientWidth });
+    };
+    const puntos = fotos.map((f, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'acordeon-punto';
+      b.setAttribute('aria-label', `Ver foto ${i + 1} de ${total}`);
+      b.addEventListener('click', () => ir(i));
+      li.querySelector('.acordeon-puntos').append(b);
+      return b;
+    });
+    // Al final, "siguiente" regresa a la primera (y "anterior" desde la primera va a la última)
+    li.querySelectorAll('.acordeon-flecha').forEach((b) => b.addEventListener('click', () => {
+      ir((destino ?? cercana()) + Number(b.dataset.paso));
+    }));
+
+    // Los puntos siguen al dedo mientras desliza
+    pista.addEventListener('scroll', () => {
+      if (destino !== null || cuadro) return;
+      cuadro = true;
+      requestAnimationFrame(() => { cuadro = false; marcar(cercana()); });
+    });
+    // Cuando se detiene: se anuncia la foto (solo si cambió)
+    const asentar = () => {
+      destino = null;
+      const i = cercana();
+      marcar(i);
+      if (i !== asentada) {
+        asentada = i;
+        estado.textContent = `Foto ${i + 1} de ${total}`;
+      }
+    };
+    if ('onscrollend' in window) pista.addEventListener('scrollend', asentar);
+    else {
+      let espera;
+      pista.addEventListener('scroll', () => { clearTimeout(espera); espera = setTimeout(asentar, 150); });
+    }
+    marcar(0);
+
+    // Al cerrarse el panel vuelve a la primera foto, sin anunciarlo
+    return [li, () => {
+      destino = null;
+      asentada = 0;
+      estado.textContent = '';
+      marcar(0);
+      pista.scrollTo({ left: 0, behavior: 'instant' });
+    }];
+  }));
+
   const abrir = (li) => items.forEach((o) => {
+    const cerrando = o !== li && o.classList.contains('abierto');
     o.classList.toggle('abierto', o === li);
-    o.querySelector('button').setAttribute('aria-expanded', o === li);
+    o.querySelector('.acordeon-abrir').setAttribute('aria-expanded', o === li);
+    if (cerrando) reiniciar.get(o)();
   });
   const conPuntero = matchMedia('(hover: hover) and (pointer: fine)').matches;
   items.forEach((li) => {
-    li.querySelector('button').addEventListener('click', () => abrir(li));
+    li.querySelector('.acordeon-abrir').addEventListener('click', () => abrir(li));
     // En modo edición solo se abren con clic, para no cerrar el texto que se está escribiendo
     if (conPuntero) li.addEventListener('mouseenter', () => {
       if (!document.documentElement.classList.contains('editando')) abrir(li);
