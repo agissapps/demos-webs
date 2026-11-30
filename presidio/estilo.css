@@ -1,6 +1,6 @@
 /* Eventos Presidio
    Paleta de eventos: marfil, olivo, rosa empolvado, arena, salvia, café.
-   Motivo: el arco de medio punto de la casona (puertas, ventanas, portales). */
+   Motivo: el arco de la casona, solo en detalles pequeños; las fotos van en rectángulos de esquinas suaves. */
 
 :root {
   --marfil: #F5EFE3;
@@ -15,6 +15,7 @@
 
   --margen: clamp(1.25rem, 5vw, 5rem);
   --arco: 999px 999px 0 0;
+  --foto: 1.1rem;
   --linea: 1px solid color-mix(in srgb, var(--cafe) 16%, transparent);
   --suave: cubic-bezier(.2, .7, .1, 1);
 }
@@ -228,14 +229,26 @@ button { font: inherit; color: inherit; }
 }
 .panel[hidden] { display: none; }
 
+/* Cada espacio se ve en dos capas: la foto grande y un detalle más chico que la pisa por una esquina */
+.capas {
+  position: relative; justify-self: center;
+  width: min(100%, calc(min(74svh, 46rem) * .8));
+}
 .escena {
-  margin: 0; position: relative; justify-self: center;
-  width: min(100%, calc(min(74svh, 46rem) * .8)); aspect-ratio: 4 / 5;
-  border-radius: 14rem 14rem 1.2rem 1.2rem; overflow: hidden;
+  margin: 0; position: relative; aspect-ratio: 4 / 5;
+  border-radius: var(--foto); overflow: hidden;
   background: var(--arena);
+  box-shadow: 0 40px 70px -42px rgb(52 43 37 / .6);
 }
 .escena-foto, .escena-video { width: 100%; height: 100%; object-fit: cover; }
+.capa-detalle {
+  position: absolute; left: max(-11%, -3rem); bottom: -8%; z-index: 1;
+  width: 40%; aspect-ratio: 4 / 5; object-fit: cover;
+  border-radius: .8rem; border: .4rem solid var(--marfil);
+  box-shadow: 0 24px 44px -20px rgb(52 43 37 / .6);
+}
 .panel:not([hidden]) .escena { view-transition-name: escena; }
+.panel:not([hidden]) .capa-detalle { view-transition-name: escena-detalle; }
 .panel:not([hidden]) .panel-texto { view-transition-name: escena-texto; }
 
 .panel-texto {
@@ -252,7 +265,7 @@ button { font: inherit; color: inherit; }
 .miniaturas { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .7rem; }
 .miniaturas button {
   position: relative; display: block; padding: 0; border: 0; cursor: pointer; background: none;
-  width: clamp(4.4rem, 7vw, 5.8rem); aspect-ratio: 4 / 5; border-radius: 3rem 3rem .5rem .5rem; overflow: hidden;
+  width: clamp(4.4rem, 7vw, 5.8rem); aspect-ratio: 4 / 5; border-radius: .5rem; overflow: hidden;
   outline: 2px solid transparent; outline-offset: 3px;
   transition: outline-color .25s ease, opacity .25s ease;
   opacity: .72;
@@ -275,8 +288,9 @@ button { font: inherit; color: inherit; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 ::view-transition-old(escena) { animation: salir .45s ease both; }
 ::view-transition-new(escena) { animation: telon .85s var(--suave) both; }
-::view-transition-old(escena-texto) { animation: desvanecer .25s ease both; }
+::view-transition-old(escena-texto), ::view-transition-old(escena-detalle) { animation: desvanecer .25s ease both; }
 ::view-transition-new(escena-texto) { animation: aparecer .6s .1s var(--suave) both; }
+::view-transition-new(escena-detalle) { animation: aparecer .7s .3s var(--suave) both; }
 @keyframes salir { to { opacity: 0; scale: .97; } }
 @keyframes telon { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 @keyframes desvanecer { to { opacity: 0; } }
@@ -285,12 +299,37 @@ button { font: inherit; color: inherit; }
 }
 
 @media (max-width: 860px) {
-  .panel { grid-template-columns: 1fr; gap: 1.8rem; }
-  .escena { width: min(100%, 26rem); }
+  .panel { grid-template-columns: 1fr; gap: 2.8rem; }
+  .capas { width: min(100%, 26rem); }
+  .capa-detalle { left: -.5rem; bottom: -6%; width: 36%; }
 }
 
 /* ---------- Celebraciones ---------- */
-.celebraciones { padding: clamp(4.5rem, 11vh, 7.5rem) var(--margen); background: var(--arena); }
+.celebraciones {
+  position: relative; isolation: isolate; overflow: clip;
+  padding: clamp(4.5rem, 11vh, 7.5rem) var(--margen);
+  /* Muro claro con luz de tarde… */
+  background:
+    radial-gradient(58rem 40rem at 14% 8%, color-mix(in srgb, var(--marfil) 85%, transparent), transparent 70%),
+    radial-gradient(46rem 34rem at 92% 62%, color-mix(in srgb, var(--rosa) 26%, transparent), transparent 70%),
+    radial-gradient(40rem 30rem at 30% 100%, color-mix(in srgb, var(--marfil) 60%, transparent), transparent 70%),
+    var(--arena);
+}
+/* …y la sombra del árbol del patio cayendo desde dos esquinas, meciéndose despacio */
+.celebraciones::before, .celebraciones::after {
+  content: ""; position: absolute; inset: -4%; z-index: -1; pointer-events: none;
+  background: url("fotos/sombra-follaje.webp") no-repeat;
+  transform-origin: 50% 0;
+}
+.celebraciones::before { background-position: 108% 0; background-size: min(78rem, 120%) auto; opacity: .3; }
+/* La segunda sombra es la misma imagen girada: al voltear la capa queda abajo a la izquierda */
+.celebraciones::after { background-position: 106% 0; background-size: min(64rem, 105%) auto; scale: -1 -1; opacity: .22; }
+@media (prefers-reduced-motion: no-preference) {
+  .celebraciones::before { animation: mecer 13s ease-in-out infinite alternate; }
+  .celebraciones::after { animation: mecer 17s ease-in-out infinite alternate-reverse; }
+}
+@keyframes mecer { from { translate: -.9% 0; rotate: -.6deg; } to { translate: .9% .4%; rotate: .6deg; } }
+
 .celebraciones-cabeza {
   display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .8rem 3rem;
   margin-bottom: 2.2rem;
@@ -306,7 +345,7 @@ button { font: inherit; color: inherit; }
    para que no se recorte lo importante: el letrero, el arco, el corazón… */
 .acordeon li {
   position: relative; flex: 1 1 0; min-width: 0; overflow: hidden;
-  border-radius: 12rem 12rem 1rem 1rem;
+  border-radius: var(--foto);
   background: var(--cafe);
   transition: flex .7s var(--suave);
 }
@@ -334,7 +373,7 @@ button { font: inherit; color: inherit; }
   transition: opacity .3s ease;
 }
 .acordeon li.abierto button span { opacity: 0; }
-.acordeon button:focus-visible { outline-offset: -6px; outline-color: var(--rosa); border-radius: 12rem 12rem 1rem 1rem; }
+.acordeon button:focus-visible { outline-offset: -6px; outline-color: var(--rosa); border-radius: var(--foto); }
 
 .acordeon-texto {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
@@ -349,11 +388,10 @@ button { font: inherit; color: inherit; }
 
 @media (max-width: 760px) {
   .acordeon { flex-direction: column; height: auto; }
-  .acordeon li { flex: none; height: 4.6rem; border-radius: 1.2rem; transition: height .6s var(--suave); }
+  .acordeon li { flex: none; height: 4.6rem; transition: height .6s var(--suave); }
   .acordeon li.abierto { flex: none; height: min(30rem, 118vw); }
   .acordeon button { justify-content: start; align-items: center; padding: 0 1.3rem; }
   .acordeon button span { writing-mode: horizontal-tb; rotate: none; font-size: 1.3rem; }
-  .acordeon button:focus-visible { border-radius: 1.2rem; }
 }
 
 /* ---------- Momentos (tira en movimiento) ---------- */
@@ -364,21 +402,42 @@ button { font: inherit; color: inherit; }
   list-style: none; margin: 0; padding: 0 0 0 var(--margen);
   display: flex; gap: clamp(.8rem, 1.5vw, 1.3rem); width: max-content;
 }
-.momentos-tira li { flex: none; height: clamp(15rem, 30vw, 22rem); }
-.momentos-tira img { height: 100%; width: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 1rem; }
-.momentos-tira li:nth-child(odd) img { border-radius: 10rem 10rem 1rem 1rem; }
+/* Tira ondulada: rectángulos a distintas alturas (el patrón se repite cada 4) */
+.momentos-tira { align-items: center; height: clamp(17rem, 34vw, 25rem); }
+.momentos-tira li { flex: none; height: 100%; }
+.momentos-tira img { height: 100%; width: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: .9rem; }
+.momentos-tira li:nth-child(4n + 2) { height: 70%; align-self: end; }
+.momentos-tira li:nth-child(4n + 3) { height: 84%; align-self: start; }
+.momentos-tira li:nth-child(4n) { height: 62%; }
+.momentos-tira li.ancha img { aspect-ratio: 4 / 3; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .momentos-pista { overflow: visible; }
-  .momentos-tira { animation: desfilar 70s linear infinite; padding-left: 0; }
-  .momentos:hover .momentos-tira,
-  .momentos:focus-within .momentos-tira,
-  .momentos.pausada .momentos-tira { animation-play-state: paused; }
+/* El script (sin movimiento reducido) pone .arrastrable: la tira avanza sola y se mueve con el dedo o el mouse.
+   Sin script, o con movimiento reducido, se queda quieta y se recorre con el scroll normal. */
+.momentos.arrastrable .momentos-pista {
+  overflow: visible; touch-action: pan-y; cursor: grab;
+  -webkit-user-select: none; user-select: none;
 }
-@keyframes desfilar { to { translate: -50% 0; } }
+.momentos.arrastrando .momentos-pista { cursor: grabbing; }
+.momentos.arrastrable .momentos-tira { padding-left: 0; will-change: translate; }
+/* Que el navegador no arrastre la foto suelta ni abra su menú al mantenerla presionada */
+.momentos.arrastrable .momentos-tira img { pointer-events: none; -webkit-touch-callout: none; }
 .momentos .pausa { position: absolute; right: var(--margen); bottom: 1rem; }
 .pausa-oscura { background: var(--cafe); border-color: var(--cafe); }
-@media (prefers-reduced-motion: reduce) { .momentos .pausa { display: none; } }
+.momentos:not(.arrastrable) .pausa { display: none; }
+
+/* ---------- Profundidad ----------
+   El detalle de cada espacio se desliza a otro ritmo que la foto grande al hacer scroll.
+   Es decorativo: sin soporte o con movimiento reducido, queda fijo. */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .capa-detalle {
+      animation: flotar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes flotar { from { translate: 0 2.4rem; } to { translate: 0 -2.4rem; } }
 
 /* ---------- Contacto ---------- */
 .contacto {
@@ -394,7 +453,7 @@ button { font: inherit; color: inherit; }
 .contacto-foto { margin: 0; }
 .contacto-foto img {
   width: 100%; aspect-ratio: 4 / 5; max-height: 44rem; object-fit: cover; object-position: 50% 70%;
-  border-radius: 18rem 18rem 1.2rem 1.2rem;
+  border-radius: var(--foto);
 }
 .contacto-tarjeta {
   position: absolute; left: clamp(-1rem, -2vw, 0rem); right: 12%; bottom: 0;

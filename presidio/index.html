@@ -7,7 +7,7 @@
   <meta name="description" content="Bodas, baby showers, pedidas de mano y comidas familiares en una casona del Centro Histórico de Mazatlán. Recorre los espacios de Presidio y agenda una visita.">
   <meta name="theme-color" content="#4B533B">
   <link rel="icon" href="img/logo.webp">
-  <link rel="preload" as="image" href="img/entrada.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="fotos/portada-patio-900.webp" imagesrcset="fotos/portada-patio-900.webp 900w, fotos/portada-patio-1600.webp 1366w" imagesizes="100vw" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -34,11 +34,11 @@
   <!-- PORTADA: fotos que cambian solas -->
   <section class="portada" id="inicio" aria-labelledby="t-portada">
     <div class="portada-fotos" aria-hidden="true">
-      <img class="activa" src="img/entrada.webp" alt="" width="1200" height="1600" fetchpriority="high" style="--foco: 50% 62%">
-      <img src="img/arco.webp" alt="" width="1200" height="1600" fetchpriority="low" style="--foco: 50% 42%">
-      <img src="img/terraza.webp" alt="" width="1200" height="1600" fetchpriority="low" style="--foco: 50% 58%">
-      <img src="img/patio-sombrilla.webp" alt="" width="860" height="1170" fetchpriority="low" style="--foco: 55% 58%">
-      <img src="img/jardin-eucalipto.webp" alt="" width="1220" height="814" fetchpriority="low" style="--foco: 50% 55%">
+      <img class="activa" src="fotos/portada-patio-900.webp" srcset="fotos/portada-patio-900.webp 900w, fotos/portada-patio-1600.webp 1366w" sizes="100vw" alt="" width="1366" height="2048" fetchpriority="high" style="--foco: 50% 66%">
+      <img src="fotos/portada-atardecer-900.webp" srcset="fotos/portada-atardecer-900.webp 900w, fotos/portada-atardecer-1600.webp 1200w" sizes="100vw" alt="" width="1200" height="1800" fetchpriority="low" style="--foco: 50% 38%">
+      <img src="fotos/portada-cristal-900.webp" srcset="fotos/portada-cristal-900.webp 900w, fotos/portada-cristal-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="2400" fetchpriority="low" style="--foco: 50% 56%">
+      <img src="fotos/portada-noche-900.webp" srcset="fotos/portada-noche-900.webp 900w, fotos/portada-noche-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="2400" fetchpriority="low" style="--foco: 50% 60%">
+      <img src="fotos/portada-terrazas-900.webp" srcset="fotos/portada-terrazas-900.webp 900w, fotos/portada-terrazas-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1200" fetchpriority="low" style="--foco: 50% 55%">
     </div>
 
     <div class="portada-contenido">
@@ -55,10 +55,10 @@
       <p class="portada-pie" aria-live="polite"><span id="pie-foto">El patio central</span></p>
       <div class="portada-puntos" role="group" aria-label="Fotos de la portada">
         <button type="button" aria-label="Foto 1: el patio central" aria-pressed="true"></button>
-        <button type="button" aria-label="Foto 2: arco de flores" aria-pressed="false"></button>
-        <button type="button" aria-label="Foto 3: las terrazas" aria-pressed="false"></button>
-        <button type="button" aria-label="Foto 4: comida bajo las sombrillas" aria-pressed="false"></button>
-        <button type="button" aria-label="Foto 5: mesas bajo los árboles" aria-pressed="false"></button>
+        <button type="button" aria-label="Foto 2: atardecer en las terrazas" aria-pressed="false"></button>
+        <button type="button" aria-label="Foto 3: el Salón de Cristal" aria-pressed="false"></button>
+        <button type="button" aria-label="Foto 4: cena bajo las luces del patio" aria-pressed="false"></button>
+        <button type="button" aria-label="Foto 5: las terrazas de noche" aria-pressed="false"></button>
       </div>
       <button type="button" class="pausa" id="pausa-portada" aria-label="Pausar fotos">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="i-pausa" fill="currentColor" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="i-play" fill="currentColor" d="M8 5v14l11-7z"/></svg>
@@ -69,10 +69,10 @@
   <!-- LA CASA: recorrido por pestañas -->
   <section class="casa" id="casa" aria-labelledby="t-casa">
     <div class="casa-fondo" aria-hidden="true">
-      <img class="activo" src="img/fondo-faroles.webp" alt="" width="640" height="562" loading="lazy">
-      <img src="img/fondo-patio.webp" alt="" width="640" height="560" loading="lazy">
-      <img src="img/fondo-terraza.webp" alt="" width="640" height="426" loading="lazy">
-      <img src="img/fondo-salon.webp" alt="" width="640" height="512" loading="lazy">
+      <img class="activo" src="fotos/fondo-cristal.webp" alt="" width="1280" height="1920" loading="lazy">
+      <img src="fotos/fondo-patio.webp" alt="" width="1280" height="1919" loading="lazy">
+      <img src="fotos/fondo-terrazas.webp" alt="" width="1280" height="1920" loading="lazy">
+      <img src="fotos/fondo-alto.webp" alt="" width="1280" height="1712" loading="lazy">
     </div>
     <div class="casa-cabeza">
       <h2 id="t-casa">Recorre la casa</h2>
@@ -88,65 +88,72 @@
 
     <div class="paneles">
       <div class="panel" role="tabpanel" aria-labelledby="tab-cristal">
-        <figure class="escena">
-          <img class="escena-foto" src="img/baby-shower.webp" alt="Baby shower en tonos rosa con mesa larga frente al muro antiguo" width="820" height="1165" loading="lazy">
-        </figure>
+        <div class="capas">
+          <figure class="escena">
+            <img class="escena-foto" src="fotos/cristal-salon.webp" alt="Salón de Cristal montado con sillas blancas bajo el techo de vidrio, entre muros antiguos" width="1200" height="1800" loading="lazy">
+          </figure>
+          <img class="capa-detalle" src="fotos/cristal-lamparas.webp" alt="Mesa con lámparas encendidas, flores y servilletas color coral" width="800" height="1200" loading="lazy">
+        </div>
         <div class="panel-texto">
           <p class="panel-lead">La luz natural entra por el techo de cristal y los ventanales enmarcan el patio de Casa García.</p>
           <p>Un salón con aire acondicionado para celebrar un bautizo, un baby shower o una comida con tus personas más cercanas.</p>
           <ul class="miniaturas" aria-label="Más fotos del Salón de Cristal">
-            <li><button type="button" aria-pressed="true" data-src="img/baby-shower.webp" data-alt="Baby shower en tonos rosa con mesa larga frente al muro antiguo"><img src="img/baby-shower.webp" alt="Ver baby shower" width="120" height="150" loading="lazy"></button></li>
-            <li><button type="button" aria-pressed="false" data-src="img/tulipanes.webp" data-alt="Mesa larga con tulipanes amarillos y flores blancas junto al muro de ladrillo"><img src="img/tulipanes.webp" alt="Ver mesa con tulipanes" width="120" height="150" loading="lazy"></button></li>
-            <li><button type="button" aria-pressed="false" data-src="img/lampara.webp" data-alt="Lámpara de bejuco, copa azul y servilleta amarilla anudada"><img src="img/lampara.webp" alt="Ver detalle de mesa" width="120" height="150" loading="lazy"></button></li>
+            <li><button type="button" aria-pressed="true" data-src="fotos/cristal-salon.webp" data-alt="Salón de Cristal montado con sillas blancas bajo el techo de vidrio, entre muros antiguos"><img src="fotos/cristal-salon.webp" alt="Ver el salón de día" width="120" height="150" loading="lazy"></button></li>
+            <li><button type="button" aria-pressed="false" data-src="fotos/cristal-bautizo.webp" data-alt="Bautizo en el Salón de Cristal con muro de flores blancas y mesa larga"><img src="fotos/cristal-bautizo.webp" alt="Ver montaje de bautizo" width="120" height="150" loading="lazy"></button></li>
+            <li><button type="button" aria-pressed="false" data-src="fotos/cristal-noche.webp" data-alt="El Salón de Cristal de noche, con dos mesas largas, velas y esferas colgantes al fondo"><img src="fotos/cristal-noche.webp" alt="Ver el salón de noche" width="120" height="150" loading="lazy"></button></li>
           </ul>
         </div>
       </div>
 
       <div class="panel" role="tabpanel" aria-labelledby="tab-patio" hidden>
-        <figure class="escena">
-          <img class="escena-foto" src="img/ceremonia.webp" alt="Ceremonia bajo el árbol con los novios frente al arco de flores" width="1200" height="1600" loading="lazy">
-          <video class="escena-video" muted loop playsinline preload="none" poster="video/patio-poster.webp" hidden></video>
-        </figure>
+        <div class="capas">
+          <figure class="escena">
+            <img class="escena-foto" src="fotos/patio-vista.webp" alt="El patio central visto desde arriba, con mesas montadas entre los árboles y los muros de ladrillo" width="1200" height="1799" loading="lazy">
+            <video class="escena-video" muted loop playsinline preload="none" poster="video/patio-poster.webp" hidden></video>
+          </figure>
+          <img class="capa-detalle" src="fotos/patio-flores.webp" alt="Mesa con flores de colores y sombrillas verdes en el patio" width="1200" height="1800" loading="lazy">
+        </div>
         <div class="panel-texto">
           <p class="panel-lead">Celebra al aire libre, bajo las ramas de los árboles y entre los muros de la antigua finca de Casa García.</p>
           <p>Al caer la tarde, las luces entre el follaje acompañan bodas, cenas y encuentros en el corazón del Centro Histórico de Mazatlán.</p>
           <ul class="miniaturas" aria-label="Más fotos del Patio Central">
-            <li><button type="button" aria-pressed="true" data-src="img/ceremonia.webp" data-alt="Ceremonia bajo el árbol con los novios frente al arco de flores"><img src="img/ceremonia.webp" alt="Ver ceremonia" width="120" height="150" loading="lazy"></button></li>
-            <li><button type="button" aria-pressed="false" data-src="img/patio-sombrilla.webp" data-alt="Invitados conversando bajo sombrillas de rayas junto a la escalera de hierro"><img src="img/patio-sombrilla.webp" alt="Ver comida bajo las sombrillas" width="120" height="150" loading="lazy"></button></li>
-            <li><button type="button" aria-pressed="false" data-src="img/mesa-novios.webp" data-alt="Mesa de los novios con flores en el piso bajo el árbol"><img src="img/mesa-novios.webp" alt="Ver mesa de los novios" width="120" height="150" loading="lazy"></button></li>
+            <li><button type="button" aria-pressed="true" data-src="fotos/patio-vista.webp" data-alt="El patio central visto desde arriba, con mesas montadas entre los árboles y los muros de ladrillo"><img src="fotos/patio-vista.webp" alt="Ver el patio desde arriba" width="120" height="150" loading="lazy"></button></li>
+            <li><button type="button" aria-pressed="false" data-src="fotos/patio-mesa.webp" data-alt="Mesa larga con flores blancas bajo los árboles del patio"><img src="fotos/patio-mesa.webp" alt="Ver mesa larga" width="120" height="150" loading="lazy"></button></li>
+            <li><button type="button" aria-pressed="false" data-src="fotos/patio-noche.webp" data-alt="Cena en el patio de noche, bajo series de focos entre el follaje"><img src="fotos/patio-noche.webp" alt="Ver el patio de noche" width="120" height="150" loading="lazy"></button></li>
             <li><button type="button" aria-pressed="false" data-video="video/patio.mp4" class="mini-video"><img src="video/patio-poster.webp" alt="Ver video del patio" width="120" height="150" loading="lazy"><span aria-hidden="true">▶</span></button></li>
           </ul>
         </div>
       </div>
 
       <div class="panel" role="tabpanel" aria-labelledby="tab-terrazas" hidden>
-        <figure class="escena">
-          <img class="escena-foto" src="img/terraza.webp" alt="Mesa redonda con mantel floral bajo una sombrilla con flecos en la terraza" width="1200" height="1600" loading="lazy">
-        </figure>
+        <div class="capas">
+          <figure class="escena">
+            <img class="escena-foto" src="fotos/terrazas-atardecer.webp" alt="Mesa larga con flores blancas en la terraza al atardecer" width="1200" height="1800" loading="lazy">
+          </figure>
+          <img class="capa-detalle" src="fotos/terrazas-mesa.webp" alt="Mesa larga con flores blancas junto al árbol de la terraza" width="800" height="1200" loading="lazy">
+        </div>
         <div class="panel-texto">
           <p class="panel-lead">Entre las copas de los árboles y los muros de la antigua casona, nuestras terrazas te invitan a celebrar al aire libre.</p>
           <p>Imagina tu ceremonia bajo las ramas, un brindis al caer la tarde o una cena con tus invitados en el Centro Histórico de Mazatlán.</p>
           <ul class="miniaturas" aria-label="Más fotos de las terrazas">
-            <li><button type="button" aria-pressed="true" data-src="img/terraza.webp" data-alt="Mesa redonda con mantel floral bajo una sombrilla con flecos en la terraza"><img src="img/terraza.webp" alt="Ver mesa bajo la sombrilla" width="120" height="150" loading="lazy"></button></li>
-            <li><button type="button" aria-pressed="false" data-src="img/terraza-atardecer.webp" data-alt="Mesa larga con rosas blancas y velas al atardecer"><img src="img/terraza-atardecer.webp" alt="Ver la terraza al atardecer" width="120" height="150" loading="lazy"></button></li>
-            <li><button type="button" aria-pressed="false" data-src="img/centro-mesa.webp" data-alt="Centro de mesa con flores, velas largas y copas de vidrio verde"><img src="img/centro-mesa.webp" alt="Ver centro de mesa" width="120" height="150" loading="lazy"></button></li>
-            <li><button type="button" aria-pressed="false" data-src="img/pedida.webp" data-alt="Corazón de rosas rojas con letrero de neón para una pedida de mano"><img src="img/pedida.webp" alt="Ver pedida de mano" width="120" height="150" loading="lazy"></button></li>
+            <li><button type="button" aria-pressed="true" data-src="fotos/terrazas-atardecer.webp" data-alt="Mesa larga con flores blancas en la terraza al atardecer"><img src="fotos/terrazas-atardecer.webp" alt="Ver la terraza al atardecer" width="120" height="150" loading="lazy"></button></li>
+            <li><button type="button" aria-pressed="false" data-src="fotos/terrazas-dia.webp" data-alt="Mesas con manteles blancos en la terraza, bajo la copa de un árbol grande"><img src="fotos/terrazas-dia.webp" alt="Ver la terraza de día" width="120" height="150" loading="lazy"></button></li>
+            <li><button type="button" aria-pressed="false" data-src="fotos/terrazas-luces.webp" data-alt="La terraza de noche con series de focos, mesas de madera y una torre de copas"><img src="fotos/terrazas-luces.webp" alt="Ver la terraza de noche" width="120" height="150" loading="lazy"></button></li>
+            <li><button type="button" aria-pressed="false" data-src="fotos/terrazas-sombrilla.webp" data-alt="Mesa decorada en rojo bajo una sombrilla de rayas, con el cielo despejado"><img src="fotos/terrazas-sombrilla.webp" alt="Ver mesa bajo la sombrilla" width="120" height="150" loading="lazy"></button></li>
           </ul>
         </div>
       </div>
 
       <div class="panel" role="tabpanel" aria-labelledby="tab-alto" hidden>
-        <figure class="escena">
-          <img class="escena-foto" src="img/salon.webp" alt="Salón con puertas de madera en arco, lámparas de globo y mesa larga con rosas blancas" width="860" height="1150" loading="lazy">
-        </figure>
+        <div class="capas">
+          <figure class="escena">
+            <img class="escena-foto" src="img/salon.webp" alt="Salón con puertas de madera en arco, lámparas de globo y mesa larga con rosas blancas" width="860" height="1150" loading="lazy">
+          </figure>
+          <img class="capa-detalle" src="img/servilleta.webp" alt="Plato con servilleta de lino verde y galleta de recuerdo" width="860" height="1180" loading="lazy">
+        </div>
         <div class="panel-texto">
           <p class="panel-lead">En la planta alta de Casa García, un salón con amplios ventanales, luz natural y aire acondicionado te espera para celebrar en petit comité.</p>
           <p>Un espacio para compartir una comida familiar, brindar por un aniversario o reunir a tus personas más cercanas.</p>
-          <ul class="miniaturas" aria-label="Más fotos del Salón Alto">
-            <li><button type="button" aria-pressed="true" data-src="img/salon.webp" data-alt="Salón con puertas de madera en arco, lámparas de globo y mesa larga con rosas blancas"><img src="img/salon.webp" alt="Ver el salón" width="120" height="150" loading="lazy"></button></li>
-            <li><button type="button" aria-pressed="false" data-src="img/jardin-eucalipto.webp" data-alt="Mesas de madera con camino de eucalipto y velas al caer la tarde"><img src="img/jardin-eucalipto.webp" alt="Ver mesas con eucalipto" width="120" height="150" loading="lazy"></button></li>
-            <li><button type="button" aria-pressed="false" data-src="img/servilleta.webp" data-alt="Plato con servilleta de lino verde y galleta de recuerdo"><img src="img/servilleta.webp" alt="Ver detalle de plato" width="120" height="150" loading="lazy"></button></li>
-          </ul>
         </div>
       </div>
     </div>
@@ -161,15 +168,23 @@
     <ul class="acordeon">
       <li class="abierto">
         <button type="button" aria-expanded="true" aria-controls="c-bodas"><span>Bodas</span></button>
-        <img src="img/arco.webp" alt="" width="1200" height="1600" loading="lazy" style="--foco: 50% 40%">
+        <img src="fotos/boda-novios.webp" alt="" width="1200" height="1211" loading="lazy" style="--foco: 62% 35%">
         <div class="acordeon-texto" id="c-bodas">
           <h3>Bodas</h3>
           <p>Ceremonia bajo el árbol, cena en el patio y fiesta hasta tarde, todo sin cambiar de lugar.</p>
         </div>
       </li>
       <li>
+        <button type="button" aria-expanded="false" aria-controls="c-xv"><span>XV años</span></button>
+        <img src="fotos/xv-salon.webp" alt="" width="1200" height="1600" loading="lazy" style="--foco: 50% 60%">
+        <div class="acordeon-texto" id="c-xv">
+          <h3>XV años</h3>
+          <p>El Salón de Cristal se transforma de noche: luces de colores, música y una mesa larga para sus amigos.</p>
+        </div>
+      </li>
+      <li>
         <button type="button" aria-expanded="false" aria-controls="c-baby"><span>Baby showers</span></button>
-        <img src="img/baby-shower.webp" alt="" width="820" height="1165" loading="lazy" style="--foco: 50% 36%">
+        <img src="fotos/baby-globos.webp" alt="" width="1200" height="1800" loading="lazy" style="--foco: 50% 60%">
         <div class="acordeon-texto" id="c-baby">
           <h3>Baby showers</h3>
           <p>Mesas largas, flores y luz de día. Tú eliges la temática; nosotros el montaje.</p>
@@ -177,7 +192,7 @@
       </li>
       <li>
         <button type="button" aria-expanded="false" aria-controls="c-pedidas"><span>Pedidas y cenas románticas</span></button>
-        <img src="img/pedida.webp" alt="" width="975" height="1185" loading="lazy" style="--foco: 55% 55%">
+        <img src="img/pedida.webp" alt="" width="974" height="1184" loading="lazy" style="--foco: 55% 55%">
         <div class="acordeon-texto" id="c-pedidas">
           <h3>Pedidas y cenas románticas</h3>
           <p>Preparamos la sorpresa: flores, velas y una mesa solo para dos. Tú solo llega.</p>
@@ -185,7 +200,7 @@
       </li>
       <li>
         <button type="button" aria-expanded="false" aria-controls="c-familia"><span>Comidas familiares</span></button>
-        <img src="img/jardin-eucalipto.webp" alt="" width="1220" height="814" loading="lazy" style="--foco: 42% 60%">
+        <img src="fotos/cristal-limones.webp" alt="" width="1200" height="1800" loading="lazy" style="--foco: 50% 62%">
         <div class="acordeon-texto" id="c-familia">
           <h3>Comidas familiares</h3>
           <p>Cumpleaños, bautizos y reuniones de domingo con tus personas más cercanas.</p>
@@ -193,7 +208,7 @@
       </li>
       <li>
         <button type="button" aria-expanded="false" aria-controls="c-empresa"><span>Eventos de empresa</span></button>
-        <img src="img/salon.webp" alt="" width="860" height="1150" loading="lazy" style="--foco: 38% 70%">
+        <img src="fotos/empresa-patio.webp" alt="" width="900" height="1350" loading="lazy" style="--foco: 50% 62%">
         <div class="acordeon-texto" id="c-empresa">
           <h3>Eventos de empresa</h3>
           <p>Cenas de fin de año, lanzamientos y comidas de equipo en un lugar que sí se recuerda.</p>
@@ -206,14 +221,18 @@
   <section class="momentos" aria-label="Momentos en Presidio">
     <div class="momentos-pista">
       <ul class="momentos-tira">
-        <li><img src="img/centro-mesa.webp" alt="Centro de mesa con flores y copas verdes" width="1200" height="1600" loading="lazy"></li>
-        <li><img src="img/lampara.webp" alt="Lámpara de bejuco sobre mesa con copas azules" width="800" height="1180" loading="lazy"></li>
-        <li><img src="img/terraza-atardecer.webp" alt="Mesa larga en la terraza al atardecer" width="860" height="1185" loading="lazy"></li>
-        <li><img src="img/servilleta.webp" alt="Servilleta de lino verde con galleta de recuerdo" width="860" height="1180" loading="lazy"></li>
-        <li><img src="img/mesa-novios.webp" alt="Mesa de los novios con flores bajo el árbol" width="1200" height="1600" loading="lazy"></li>
-        <li><img src="img/tulipanes.webp" alt="Mesa con tulipanes amarillos" width="820" height="1200" loading="lazy"></li>
-        <li><img src="img/ceremonia.webp" alt="Ceremonia bajo el árbol frente al arco de flores" width="1200" height="1600" loading="lazy"></li>
-        <li><img src="img/patio-sombrilla.webp" alt="Invitados bajo sombrillas de rayas en el patio" width="860" height="1170" loading="lazy"></li>
+        <li><img src="fotos/momento-brindis.webp" alt="Novios junto a una torre de copas en la terraza" width="800" height="1200" loading="lazy"></li>
+        <li><img src="fotos/momento-azul.webp" alt="Mesas en azul y blanco frente al muro de ladrillo" width="800" height="1200" loading="lazy"></li>
+        <li><img src="fotos/xv-esferas.webp" alt="Esferas de cristal colgando sobre la mesa de una fiesta de XV años" width="900" height="1350" loading="lazy"></li>
+        <li class="ancha"><img src="fotos/empresa-mesas.webp" alt="Mesas largas con flores blancas y velas, listas para una cena de noche" width="1400" height="933" loading="lazy"></li>
+        <li><img src="fotos/momento-firma.webp" alt="Invitados alrededor de una mesa pequeña en la terraza, en blanco y negro" width="800" height="1200" loading="lazy"></li>
+        <li><img src="fotos/momento-pastel.webp" alt="Mesa del pastel decorada con plumas de pampa" width="800" height="1200" loading="lazy"></li>
+        <li><img src="fotos/momento-velas.webp" alt="Mesa con velas, platos negros y servilletas color coral" width="800" height="1200" loading="lazy"></li>
+        <li class="ancha"><img src="fotos/boda-baile.webp" alt="Primer baile de los novios bajo el árbol iluminado" width="1000" height="660" loading="lazy"></li>
+        <li><img src="fotos/cena-noche.webp" alt="Mesa de noche con rosas blancas, copas y lámparas pequeñas" width="900" height="1350" loading="lazy"></li>
+        <li><img src="fotos/momento-rosa.webp" alt="Mesa de baby shower con globos rosas frente al muro antiguo" width="800" height="1200" loading="lazy"></li>
+        <li><img src="fotos/momento-neon.webp" alt="Sala con sillón y letrero de neón encendido" width="800" height="1200" loading="lazy"></li>
+        <li class="ancha"><img src="fotos/momento-eucalipto.webp" alt="Mesa de madera con camino de eucalipto y velas" width="1000" height="667" loading="lazy"></li>
       </ul>
     </div>
     <button type="button" class="pausa pausa-oscura" id="pausa-tira" aria-label="Pausar fotos en movimiento">
@@ -225,7 +244,7 @@
   <section class="contacto" id="contacto" aria-labelledby="t-contacto">
     <div class="contacto-visual">
       <figure class="contacto-foto">
-        <img src="img/mesa-novios.webp" alt="Mesa de los novios con mantel blanco y flores bajo el gran árbol del patio" width="1200" height="1600" loading="lazy">
+        <img src="fotos/contacto-mesa.webp" alt="Mesa de madera con follaje y copas verdes al anochecer, bajo el árbol iluminado" width="1148" height="1722" loading="lazy">
       </figure>
       <div class="contacto-tarjeta">
         <img src="img/logo.webp" alt="Presidio, Cocina de México" width="64" height="64" loading="lazy">
@@ -252,6 +271,7 @@
         <select name="tipo" required>
           <option value="">Elige una opción</option>
           <option>Boda</option>
+          <option>XV años</option>
           <option>Baby shower</option>
           <option>Pedida de mano o cena romántica</option>
           <option>Cumpleaños o comida familiar</option>

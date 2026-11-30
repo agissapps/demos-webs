@@ -21,7 +21,7 @@ revisarBarra();
   const puntos = [...document.querySelectorAll('.portada-puntos button')];
   const pie = document.getElementById('pie-foto');
   const boton = document.getElementById('pausa-portada');
-  const pies = ['El patio central', 'Arco de flores en el patio', 'Las terrazas', 'Comida bajo las sombrillas', 'Mesas bajo los árboles'];
+  const pies = ['El patio central', 'Atardecer en las terrazas', 'El Salón de Cristal', 'Cena bajo las luces del patio', 'Las terrazas de noche'];
   let actual = 0;
   let reloj = null;
   let pausada = sinMovimiento;
@@ -133,11 +133,23 @@ revisarBarra();
   });
 }
 
-// ---------- Momentos: tira infinita ----------
+// ---------- Momentos: tira infinita que también se arrastra ----------
+// Avanza sola; con el dedo o el mouse se puede mover hacia cualquier lado,
+// y al soltarla sigue con el impulso y luego retoma su paso sola.
 {
   const seccion = document.querySelector('.momentos');
+  const pista = seccion.querySelector('.momentos-pista');
   const tira = seccion.querySelector('.momentos-tira');
+  const boton = document.getElementById('pausa-tira');
+  boton.addEventListener('click', () => {
+    const pausada = seccion.classList.toggle('pausada');
+    boton.setAttribute('aria-pressed', pausada);
+    boton.setAttribute('aria-label', pausada ? 'Reanudar fotos en movimiento' : 'Pausar fotos en movimiento');
+  });
+
+  // Con movimiento reducido la tira se queda quieta y se recorre con el scroll normal
   if (!sinMovimiento) {
+    const cuantas = tira.children.length;
     // Duplicamos las fotos para que la tira dé la vuelta sin cortes
     [...tira.children].forEach((li) => {
       const copia = li.cloneNode(true);
@@ -145,13 +157,90 @@ revisarBarra();
       copia.querySelector('img').alt = '';
       tira.append(copia);
     });
+    seccion.classList.add('arrastrable');
+
+    let vuelta = 1;       // ancho de un juego de fotos: al recorrerlo, la tira se ve igual que al inicio
+    let crucero = 0;      // velocidad sola, en px por ms
+    let paso = 0;         // velocidad sola en este momento (arranca y frena suave)
+    let impulso = 0;      // velocidad que deja el dedo al soltar
+    let x = 0;            // cuánto se ha recorrido
+    let tomada = false;   // el dedo o el mouse la está sosteniendo
+    let reanudar = 0;     // a partir de cuándo vuelve a moverse sola
+    let previo = 0, corriendo = false, visible = false;
+    let inicioX = 0, ultimoX = 0, ultimoT = 0;
+
+    const pintar = () => {
+      x = ((x % vuelta) + vuelta) % vuelta;
+      tira.style.translate = `${-x}px 0`;
+    };
+    const medir = () => {
+      vuelta = tira.children[cuantas].offsetLeft - tira.children[0].offsetLeft || 1;
+      crucero = tira.offsetHeight / 10000; // una décima de su alto por segundo
+      pintar();
+    };
+
+    const cuadro = (t) => {
+      // Tope para que, al volver de otra pestaña, no dé un salto
+      const dt = Math.max(0, Math.min(t - previo, 250));
+      previo = t;
+      if (!tomada) {
+        if (Math.abs(impulso) > .01) {
+          // Sigue con el impulso del dedo y se va frenando
+          x += impulso * dt;
+          impulso *= .95 ** (dt / 16);
+          reanudar = Math.max(reanudar, t + 500);
+        } else {
+          impulso = 0;
+          const meta = seccion.classList.contains('pausada') || t < reanudar ? 0 : crucero;
+          paso += (meta - paso) * Math.min(1, dt / 600);
+          x += paso * dt;
+        }
+        pintar();
+      }
+      if (visible) requestAnimationFrame(cuadro);
+      else corriendo = false;
+    };
+    // Solo se anima mientras la sección está en pantalla
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !corriendo) {
+        corriendo = true;
+        previo = performance.now();
+        requestAnimationFrame(cuadro);
+      }
+    }).observe(seccion);
+    new ResizeObserver(medir).observe(tira);
+
+    // Arrastre horizontal; en vertical la página sigue bajando normal (touch-action: pan-y)
+    pista.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      tomada = true;
+      impulso = 0;
+      paso = 0;
+      inicioX = ultimoX = e.clientX;
+      ultimoT = e.timeStamp;
+      pista.setPointerCapture(e.pointerId);
+    });
+    pista.addEventListener('pointermove', (e) => {
+      if (!tomada || !pista.hasPointerCapture(e.pointerId)) return;
+      const dx = e.clientX - ultimoX;
+      const dt = e.timeStamp - ultimoT;
+      if (Math.abs(e.clientX - inicioX) > 4) seccion.classList.add('arrastrando');
+      x -= dx;
+      if (dt > 0) impulso = impulso * .3 + (-dx / dt) * .7;
+      ultimoX = e.clientX;
+      ultimoT = e.timeStamp;
+      pintar();
+    });
+    pista.addEventListener('lostpointercapture', (e) => {
+      tomada = false;
+      seccion.classList.remove('arrastrando');
+      // Si el dedo se quedó quieto antes de soltar, no hay impulso
+      if (e.timeStamp - ultimoT > 80) impulso = 0;
+      impulso = Math.max(-3, Math.min(3, impulso));
+      reanudar = performance.now() + 1000;
+    });
   }
-  const boton = document.getElementById('pausa-tira');
-  boton.addEventListener('click', () => {
-    const pausada = seccion.classList.toggle('pausada');
-    boton.setAttribute('aria-pressed', pausada);
-    boton.setAttribute('aria-label', pausada ? 'Reanudar fotos en movimiento' : 'Pausar fotos en movimiento');
-  });
 }
 
 // ---------- Formulario: arma el mensaje y abre WhatsApp ----------
