@@ -84,18 +84,48 @@ revisarBarra();
   });
 
   // Miniaturas: cambian la foto grande (o muestran el video) y la foto chica,
-  // que siempre es del mismo evento que la grande
+  // que siempre es del mismo evento que la grande.
+  // La foto nueva se carga ANTES de animar, para que entre de golpe y sin parpadeo.
+  const precargar = (src) => new Promise((listo) => {
+    if (!src) { listo(); return; }
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = img.onerror = listo;
+    img.src = src;
+  });
+
   document.querySelectorAll('.miniaturas').forEach((lista) => {
     const panel = lista.closest('.panel');
     const foto = panel.querySelector('.escena-foto');
     const video = panel.querySelector('.escena-video');
     const detalle = panel.querySelector('.capa-detalle');
     const botones = [...lista.querySelectorAll('button')];
+    const raiz = document.documentElement;
+    let turno = 0;
 
-    botones.forEach((b) => b.addEventListener('click', () => {
+    // Sin View Transitions (Firefox, navegadores viejos) las fotos entran con su propia animación
+    const animarAMano = () => {
+      if (sinMovimiento) return;
+      [foto, detalle].forEach((el) => {
+        if (!el || el.hidden) return;
+        el.classList.remove('entra');
+        void el.offsetWidth;
+        el.classList.add('entra');
+        el.addEventListener('animationend', () => el.classList.remove('entra'), { once: true });
+      });
+    };
+
+    botones.forEach((b) => b.addEventListener('click', async () => {
       if (b.getAttribute('aria-pressed') === 'true') return;
+      // El dedo recibe respuesta de inmediato, aunque la foto todavía no esté cargada
+      botones.forEach((o) => o.setAttribute('aria-pressed', o === b));
+      const mio = ++turno;
+      await Promise.all([precargar(b.dataset.src), precargar(b.dataset.detalle)]);
+      if (mio !== turno) return; // tocaron otra miniatura mientras cargaba
+
+      const conTransicion = !!document.startViewTransition && !sinMovimiento;
+      raiz.dataset.cambio = 'miniatura';
       transicion(() => {
-        botones.forEach((o) => o.setAttribute('aria-pressed', o === b));
         // El video no tiene foto de detalle: mientras se ve, la foto chica se esconde
         if (detalle) {
           detalle.hidden = !b.dataset.detalle;
@@ -116,7 +146,9 @@ revisarBarra();
           foto.src = b.dataset.src;
           foto.alt = b.dataset.alt;
         }
-      }).then(() => {
+        if (!conTransicion) animarAMano();
+      }).catch(() => {}).then(() => {
+        delete raiz.dataset.cambio;
         if (b.dataset.video && video) {
           if (sinMovimiento) video.controls = true;
           else video.play().catch(() => { video.controls = true; });

@@ -272,13 +272,19 @@ button { font: inherit; color: inherit; }
   position: relative; display: block; padding: 0; border: 0; cursor: pointer; background: none;
   width: clamp(4.4rem, 7vw, 5.8rem); aspect-ratio: 4 / 5; border-radius: .5rem; overflow: hidden;
   outline: 2px solid transparent; outline-offset: 3px;
-  transition: outline-color .25s ease, opacity .25s ease;
+  transition: outline-color .25s ease, opacity .25s ease, scale .18s ease;
   opacity: .72;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
-.miniaturas button:hover { opacity: 1; }
+/* Al tocarla se hunde un poco: así el dedo ve que algo pasó */
+.miniaturas button:active { scale: .93; }
 .miniaturas button[aria-pressed="true"] { opacity: 1; outline-color: var(--olivo); }
 .miniaturas img { width: 100%; height: 100%; object-fit: cover; transition: scale .4s var(--suave); }
-.miniaturas button:hover img { scale: 1.08; }
+.miniaturas button[aria-pressed="true"] img { scale: 1.06; }
+@media (hover: hover) {
+  .miniaturas button:hover { opacity: 1; }
+  .miniaturas button:hover img { scale: 1.08; }
+}
 @media (max-width: 560px) {
   .miniaturas { flex-wrap: nowrap; }
   .miniaturas li { flex: 1 1 0; min-width: 0; max-width: 5.8rem; }
@@ -299,8 +305,23 @@ button { font: inherit; color: inherit; }
 @keyframes salir { to { opacity: 0; scale: .97; } }
 @keyframes telon { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 @keyframes desvanecer { to { opacity: 0; } }
+/* Cambio de foto dentro de un mismo espacio (al tocar una miniatura):
+   se mueven las dos fotos, la grande y la chica, y el texto se queda quieto. */
+html[data-cambio="miniatura"] .panel:not([hidden]) .panel-texto { view-transition-name: none; }
+html[data-cambio="miniatura"]::view-transition-old(escena) { animation: fotoSale .38s ease both; }
+html[data-cambio="miniatura"]::view-transition-new(escena) { animation: fotoEntra .75s var(--suave) both; }
+html[data-cambio="miniatura"]::view-transition-old(escena-detalle) { animation: detalleSale .3s ease both; }
+html[data-cambio="miniatura"]::view-transition-new(escena-detalle) { animation: detalleEntra .65s .12s var(--suave) both; }
+@keyframes fotoSale { to { opacity: 0; scale: 1.06; } }
+@keyframes fotoEntra { from { opacity: 0; scale: 1.12; } to { opacity: 1; scale: 1; } }
+@keyframes detalleSale { to { opacity: 0; scale: .94; translate: 0 .9rem; } }
+@keyframes detalleEntra { from { opacity: 0; scale: .9; translate: 0 1.8rem; } to { opacity: 1; scale: 1; translate: 0; } }
+/* Si el navegador no sabe hacer View Transitions, las fotos entran igual */
+.escena-foto.entra { animation: fotoEntra .6s var(--suave) both; }
+.capa-detalle.entra { animation: detalleEntra .6s var(--suave) both; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .escena-foto.entra, .capa-detalle.entra { animation: none; }
 }
 
 @media (max-width: 860px) {
