@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmprendeMaz · Prueba la app antes que nadie</title>
+<meta name="description" content="Lleva las cuentas de tu negocio hablándole al teléfono. Únete a la prueba de EmprendeMaz: es gratis, no pide tarjeta y solo necesitas un Android.">
+<meta property="og:title" content="EmprendeMaz · Prueba la app antes que nadie">
+<meta property="og:description" content="Dile lo que vendiste y lo que gastaste, y te dice cuánto te quedó. Buscamos emprendedores que la prueben 14 días.">
+<meta property="og:image" content="https://agistudio.com.mx/emprendemaz/probar/icono.png">
+<meta name="theme-color" content="#EFEDE8">
+<link rel="icon" href="../../assets/agis/logo.png">
+<link rel="stylesheet" href="../../assets/fuentes/instrument-sans_instrument-serif.css">
+<style>
+:root{
+  --crema:#EFEDE8; --crema2:#E7E2D9; --tinta:#15161B; --coral:#FF5B3A; --coral2:#FF8E6E;
+  --gris:#55524c; --blanco:#F4F1EA; --linea:rgb(21 22 27/.12); --wa:#25D366; --verde:#2E5A4C;
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--crema);color:var(--tinta);font-family:var(--sans);font-size:1.0625rem;line-height:1.55;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(100% - 2rem,76rem);margin-inline:auto}
+.puntos{background-image:radial-gradient(rgb(21 22 27/.09) 1.4px,transparent 1.6px);background-size:28px 28px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1;margin:0;text-wrap:balance}
+.serif-c{color:var(--coral)}
+.chip{display:inline-flex;align-items:center;gap:.5rem;background:var(--tinta);color:var(--blanco);font-weight:700;font-size:.8rem;letter-spacing:.08em;padding:.45rem .95rem;border-radius:999px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font:700 1.05rem var(--sans);text-decoration:none;border-radius:999px;padding:.95rem 1.6rem;border:2px solid transparent;transition:transform .15s ease,background .15s ease;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.btn-coral{background:var(--coral);color:var(--tinta);box-shadow:0 14px 30px -14px rgb(200 60 20/.7)}
+.btn-coral:hover{transform:translateY(-2px);background:#ff6c4e}
+.btn-tinta{background:var(--tinta);color:var(--blanco)}
+.btn-tinta:hover{transform:translateY(-2px)}
+.btn-borde{border-color:var(--tinta);color:var(--tinta);background:transparent}
+.btn-borde:hover{background:var(--tinta);color:var(--blanco)}
+.btn svg{width:1.3em;height:1.3em;flex:none}
+
+/* Encabezado */
+header.barra{position:sticky;top:0;z-index:20;background:rgb(239 237 232/.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:4.25rem}
+.marca{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-weight:700;letter-spacing:.06em;font-size:.95rem}
+.marca img{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--blanco);box-shadow:inset 0 0 0 1.5px #d8d4cc}
+nav.menu{display:flex;gap:1.6rem;align-items:center}
+nav.menu a{text-decoration:none;font-weight:600;color:var(--gris)}
+nav.menu a:hover,nav.menu a[aria-current]{color:var(--tinta)}
+nav.menu a[aria-current]{box-shadow:0 2px 0 var(--coral)}
+.barra .btn{padding:.6rem 1.1rem;font-size:.95rem}
+@media (max-width:860px){nav.menu{display:none}}
+.herr-menu{position:relative}
+.herr-btn{font:inherit;font-weight:600;color:var(--gris);background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;padding:0}
+.herr-btn:hover,.herr-btn[aria-expanded=true]{color:var(--tinta)}
+.herr-btn svg{width:.8rem;height:.8rem;transition:rotate .15s}
+.herr-btn[aria-expanded=true] svg{rotate:180deg}
+.herr-lista{display:none;position:absolute;right:0;top:100%;z-index:30;list-style:none;margin:0;padding:.7rem 0 0;min-width:17rem}
+.herr-lista::before{content:"";position:absolute;inset:.7rem 0 0;background:#fff;border:1px solid var(--linea);border-radius:.8rem;box-shadow:0 18px 40px -16px rgb(0 0 0/.35);z-index:-1}
+.herr-menu:hover .herr-lista,.herr-btn[aria-expanded=true] + .herr-lista{display:block}
+.herr-lista li{position:relative}
+nav.menu .herr-lista a{display:grid;gap:.1rem;padding:.75rem 1rem;color:var(--tinta);border-radius:.6rem;margin:.25rem}
+nav.menu .herr-lista a:hover,nav.menu .herr-lista a:focus-visible{background:#F4F1EA}
+.herr-lista b{font-weight:700}
+.herr-lista span{font-size:.85rem;color:var(--gris);font-weight:400}
+@media (max-width:420px){.marca span{display:none}}
+
+/* Portada */
+section{padding-block:5.5rem}
+.portada{position:relative;padding-block:4rem 5rem;overflow:hidden}
+.portada .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.portada h1{font-size:clamp(3rem,1.2rem + 5.2vw,5.6rem);margin-top:1.2rem}
+.portada p.sub{font-size:1.25rem;color:var(--gris);max-width:36ch;margin:1.4rem 0 2rem}
+.acciones{display:flex;flex-wrap:wrap;gap:.8rem}
+.datos{display:flex;flex-wrap:wrap;gap:1.6rem 2.4rem;margin-top:2.6rem}
+.datos b{display:block;font-family:var(--serif);font-weight:400;font-size:2.4rem;line-height:1}
+.datos span{color:var(--gris);font-size:.95rem}
+.escena{position:relative;display:grid;place-items:center;padding-block:1rem}
+.escena::before{content:"";position:absolute;width:min(88%,26rem);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--coral2) 0%,#FF6A45 45%,#F2512F 100%)}
+.escena::after{content:"";position:absolute;width:min(100%,30rem);aspect-ratio:1;border-radius:50%;border:2px dashed rgb(255 91 58/.45)}
+.cel{position:relative;z-index:1;width:min(62%,16.5rem);background:#0B0B0E;border-radius:2.2rem;padding:.55rem;box-shadow:inset 0 0 0 2px #2c2d34,0 30px 50px -20px rgb(0 0 0/.7);transform:rotate(3deg)}
+.cel img{width:100%;height:auto;border-radius:1.7rem}
+@media (max-width:900px){.portada .wrap{grid-template-columns:1fr}.portada{padding-block:2.5rem 3.5rem}}
+
+/* Títulos de sección */
+.titulo-sec{display:grid;gap:1rem;margin-bottom:2.8rem;max-width:44rem}
+.titulo-sec h2{font-size:clamp(2.4rem,1.2rem + 3.6vw,4.2rem)}
+.titulo-sec p{color:var(--gris);font-size:1.15rem;margin:0}
+
+/* Pasos */
+.unirse{background:var(--blanco);border-block:1px solid var(--linea)}
+.pasos{list-style:none;padding:0;margin:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));counter-reset:paso}
+.pasos li{background:#fff;border:1px solid var(--linea);border-radius:1.6rem;padding:1.6rem;counter-increment:paso;display:flex;flex-direction:column}
+.pasos li::before{content:counter(paso);font-family:var(--serif);font-size:3.6rem;line-height:1;color:var(--coral);display:block;margin-bottom:.6rem}
+.pasos h3{font-family:var(--sans);font-weight:700;font-size:1.2rem;line-height:1.25;margin-bottom:.4rem}
+.pasos p{margin:0 0 1.2rem;color:var(--gris)}
+.pasos .btn{margin-top:auto;width:100%}
+.aviso{margin:1.6rem 0 0;color:var(--gris);font-size:.98rem}
+
+/* Lo que debes saber */
+.saber{background:var(--verde);color:var(--blanco);background-image:linear-gradient(rgb(255 255 255/.12) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.12) 1px,transparent 1px);background-size:96px 96px}
+.saber .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:center}
+.saber .titulo-sec{margin-bottom:0}
+.saber .titulo-sec p{color:rgb(244 241 234/.8)}
+.saber .chip{background:var(--blanco);color:var(--tinta);justify-self:start}
+.lista-s{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.lista-s li{background:var(--blanco);color:var(--tinta);border-radius:1rem;padding:1.1rem 1.3rem;display:grid;gap:.2rem}
+.lista-s b{font-family:var(--serif);font-weight:400;font-size:1.7rem;line-height:1.05}
+.lista-s span{color:var(--gris)}
+@media (max-width:860px){.saber .wrap{grid-template-columns:1fr}}
+
+/* Contacto */
+.contacto{background:radial-gradient(120% 80% at 30% 20%,var(--coral2) 0%,var(--coral) 55%,#E84A2A 100%);text-align:center}
+.contacto h2{font-size:clamp(2.6rem,1.2rem + 4.4vw,5rem);max-width:16ch;margin-inline:auto}
+.contacto p{font-size:1.2rem;max-width:40ch;margin:1.2rem auto 2rem}
+footer{padding-block:2.4rem;color:var(--gris);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.4A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 3.9Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></symbol>
+</svg>
+
+<header class="barra">
+  <div class="wrap">
+    <a class="marca" href="../../"><img src="../../assets/agis/logo.png" alt="" width="40" height="40"><span>AGIS WEB STUDIO</span></a>
+    <nav class="menu" aria-label="Sitio">
+      <a href="../../#trabajos">Trabajos</a>
+      <a href="../../#incluye">Qué incluye</a>
+      <a href="../../#checador">Checador</a>
+      <div class="herr-menu">
+        <button type="button" class="herr-btn" aria-expanded="false" aria-controls="herr-lista">Herramientas <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <ul class="herr-lista" id="herr-lista">
+          <li><a href="../../herramientas/"><b>Menú con QR</b><span>Arma, imprime y comparte tu menú</span></a></li>
+          <li><a href="../../herramientas/costeo/"><b>Costeo de platillos</b><span>Cuánto ganas por platillo y qué destacar</span></a></li>
+        </ul>
+      </div>
+      <a href="./" aria-current="page">EmprendeMaz</a>
+    </nav>
+    <a class="btn btn-tinta" href="#unirse">Quiero probarla</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- Portada -->
+  <section class="portada puntos">
+    <div class="wrap">
+      <div>
+        <span class="chip">App nueva · Buscamos probadores</span>
+        <h1>Las cuentas de tu negocio, <span class="serif-c">hablando</span></h1>
+        <p class="sub">EmprendeMaz es una libreta para tu negocio. Le dices lo que vendiste y lo que gastaste, y te dice cuánto te quedó.</p>
+        <div class="acciones">
+          <a class="btn btn-coral" href="#unirse">Quiero probarla</a>
+          <a class="btn btn-borde" href="#saber">Lo que debes saber</a>
+        </div>
+        <div class="datos">
+          <div><b>Gratis</b><span>sin tarjeta</span></div>
+          <div><b>14 días</b><span>dura la prueba</span></div>
+          <div><b>Android</b><span>con tu Gmail</span></div>
+        </div>
+      </div>
+      <div class="escena">
+        <div class="cel"><img src="hoy.png" alt="Pantalla de EmprendeMaz: hoy te quedaron 981 pesos, con un botón grande de micrófono para dictar" width="1080" height="1920"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pasos -->
+  <section class="unirse" id="unirse">
+    <div class="wrap">
+      <div class="titulo-sec">
+        <h2>Únete en <span class="serif-c">tres pasos</span></h2>
+        <p>Hazlos desde tu teléfono Android, en este orden y con el mismo Gmail que usas en la Play Store.</p>
+      </div>
+      <ol class="pasos">
+        <li>
+          <h3>Únete al grupo de probadores</h3>
+          <p>Se abre Grupos de Google. Toca «Unirse al grupo».</p>
+          <a class="btn btn-coral" href="https://groups.google.com/g/emprendemaz-probadores" target="_blank" rel="noopener">Unirme al grupo</a>
+        </li>
+        <li>
+          <h3>Acepta la prueba e instala la app</h3>
+          <p>Toca «Convertirme en verificador» y luego «Descargar en Google Play».</p>
+          <a class="btn btn-tinta" href="https://play.google.com/apps/testing/mx.emprendemaz.app" target="_blank" rel="noopener">Instalar EmprendeMaz</a>
+        </li>
+        <li>
+          <h3>Úsala en tu negocio</h3>
+          <p>Anota tus ventas y tus gastos de cada día. No la desinstales ni te salgas de la prueba durante los 14 días.</p>
+        </li>
+      </ol>
+      <p class="aviso">Si en el paso 2 dice que la app no está disponible, espera unos minutos y vuelve a entrar. Revisa también que sea el mismo Gmail en los dos pasos.</p>
+    </div>
+  </section>
+
+  <!-- Lo que debes saber -->
+  <section class="saber" id="saber">
+    <div class="wrap">
+      <div class="titulo-sec">
+        <span class="chip">Lo que debes saber</span>
+        <h2>Probarla no te cuesta nada</h2>
+        <p>Google nos pide que la prueben emprendedores de verdad antes de publicarla para todos. Tu opinión es lo que más nos sirve.</p>
+      </div>
+      <ul class="lista-s">
+        <li><b>No se te cobra</b><span>Durante la prueba no pagas nada y la app no pide tarjeta.</span></li>
+        <li><b>Tus cuentas son tuyas</b><span>Lo que anotas se queda en tu teléfono. Nadie más lo ve.</span></li>
+        <li><b>Te escuchamos</b><span>Si algo falla o no se entiende, dinos. Eso es lo que vamos a arreglar.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="contacto puntos" id="contacto">
+    <div class="wrap">
+      <h2>¿Tienes dudas o algo no funcionó?</h2>
+      <p>Escríbenos y te ayudamos a instalarla.</p>
+      <a class="btn btn-tinta" data-wa="Hola, quiero probar EmprendeMaz y tengo una duda" href="https://wa.me/526693823318"><svg aria-hidden="true" style="fill:var(--wa)"><use href="#wa"/></svg>Mándanos mensaje</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="marca" href="../../"><img src="../../assets/agis/logo.png" alt="" width="40" height="40"><span>AGIS WEB STUDIO</span></a>
+    <p style="margin:0"><a href="../privacidad/">Aviso de privacidad de EmprendeMaz</a> · <a href="mailto:contacto@agistudio.com.mx">contacto@agistudio.com.mx</a></p>
+  </div>
+</footer>
+
+<script>
+const WA = "526693823318";
+document.querySelectorAll("[data-wa]").forEach((a) => {
+  a.href = `https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.wa)}`;
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+</script>
+<script src="../../assets/herr-menu.js" defer></script>
+</body>
+</html>
