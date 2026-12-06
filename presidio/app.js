@@ -21,7 +21,7 @@ revisarBarra();
   const puntos = [...document.querySelectorAll('.portada-puntos button')];
   const pie = document.getElementById('pie-foto');
   const boton = document.getElementById('pausa-portada');
-  const pies = ['El patio central', 'Atardecer en las terrazas', 'El Salón de Cristal', 'Cena bajo las luces del patio', 'Las terrazas de noche'];
+  const pies = ['El patio central', 'La fachada de Casa García', 'Atardecer en las terrazas', 'El Salón de Cristal', 'Cena bajo las luces del patio', 'Las terrazas de noche'];
   let actual = 0;
   let reloj = null;
   let pausada = sinMovimiento;

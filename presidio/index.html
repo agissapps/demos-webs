@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eventos Presidio · Celebra en el Centro Histórico de Mazatlán</title>
-  <meta name="description" content="Bodas, baby showers, pedidas de mano y comidas familiares en una casona del Centro Histórico de Mazatlán. Recorre los espacios de Presidio y agenda una visita.">
+  <meta name="description" content="Bodas, baby showers, pedidas de mano y comidas familiares en una casa con historia del Centro Histórico de Mazatlán. Recorre los espacios de Presidio y agenda una visita.">
   <meta name="theme-color" content="#4B533B">
   <link rel="icon" href="img/logo.webp">
   <link rel="preload" as="image" href="fotos/portada-patio-900.webp" imagesrcset="fotos/portada-patio-900.webp 900w, fotos/portada-patio-1600.webp 1366w" imagesizes="100vw" fetchpriority="high">
@@ -35,6 +35,7 @@
   <section class="portada" id="inicio" aria-labelledby="t-portada">
     <div class="portada-fotos" aria-hidden="true">
       <img class="activa" src="fotos/portada-patio-900.webp" srcset="fotos/portada-patio-900.webp 900w, fotos/portada-patio-1600.webp 1366w" sizes="100vw" alt="" width="1366" height="2048" fetchpriority="high" style="--foco: 50% 66%">
+      <img src="fotos/portada-fachada-900.webp" srcset="fotos/portada-fachada-900.webp 900w, fotos/portada-fachada-1600.webp 1280w" sizes="100vw" alt="" width="1280" height="854" fetchpriority="low" style="--foco: 55% 50%">
       <img src="fotos/portada-atardecer-900.webp" srcset="fotos/portada-atardecer-900.webp 900w, fotos/portada-atardecer-1600.webp 1200w" sizes="100vw" alt="" width="1200" height="1800" fetchpriority="low" style="--foco: 50% 38%">
       <img src="fotos/portada-cristal-900.webp" srcset="fotos/portada-cristal-900.webp 900w, fotos/portada-cristal-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="2400" fetchpriority="low" style="--foco: 50% 56%">
       <img src="fotos/portada-noche-900.webp" srcset="fotos/portada-noche-900.webp 900w, fotos/portada-noche-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="2400" fetchpriority="low" style="--foco: 50% 60%">
@@ -42,9 +43,9 @@
     </div>
 
     <div class="portada-contenido">
-      <p class="portada-lugar">Casona en el Centro Histórico de Mazatlán</p>
-      <h1 id="t-portada">Una casona<br>con historia.</h1>
-      <p class="portada-intro">Entre el jardín y las terrazas de Casa García, Presidio te invita a celebrar bodas, pedidas de mano, reuniones familiares y eventos de empresa en el corazón del Centro Histórico de Mazatlán. Ven a conocer la casona e imagina cómo se vería tu celebración aquí.</p>
+      <p class="portada-lugar">Casa García · Centro Histórico de Mazatlán</p>
+      <h1 id="t-portada">Una casa<br>con historia.</h1>
+      <p class="portada-intro">Entre el jardín y las terrazas de Casa García, Presidio te invita a celebrar bodas, pedidas de mano, reuniones familiares y eventos empresariales en el corazón del Centro Histórico de Mazatlán. Ven a descubrir nuestros espacios e imagina cómo se viviría aquí tu próxima celebración.</p>
       <div class="portada-acciones">
         <a class="boton boton-rosa" href="#contacto">Agenda una visita</a>
         <a class="boton boton-claro" href="#casa">Recorre la casa</a>
@@ -55,10 +56,11 @@
       <p class="portada-pie" aria-live="polite"><span id="pie-foto">El patio central</span></p>
       <div class="portada-puntos" role="group" aria-label="Fotos de la portada">
         <button type="button" aria-label="Foto 1: el patio central" aria-pressed="true"></button>
-        <button type="button" aria-label="Foto 2: atardecer en las terrazas" aria-pressed="false"></button>
-        <button type="button" aria-label="Foto 3: el Salón de Cristal" aria-pressed="false"></button>
-        <button type="button" aria-label="Foto 4: cena bajo las luces del patio" aria-pressed="false"></button>
-        <button type="button" aria-label="Foto 5: las terrazas de noche" aria-pressed="false"></button>
+        <button type="button" aria-label="Foto 2: la fachada de Casa García" aria-pressed="false"></button>
+        <button type="button" aria-label="Foto 3: atardecer en las terrazas" aria-pressed="false"></button>
+        <button type="button" aria-label="Foto 4: el Salón de Cristal" aria-pressed="false"></button>
+        <button type="button" aria-label="Foto 5: cena bajo las luces del patio" aria-pressed="false"></button>
+        <button type="button" aria-label="Foto 6: las terrazas de noche" aria-pressed="false"></button>
       </div>
       <button type="button" class="pausa" id="pausa-portada" aria-label="Pausar fotos">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="i-pausa" fill="currentColor" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="i-play" fill="currentColor" d="M8 5v14l11-7z"/></svg>
@@ -96,11 +98,11 @@
         </div>
         <div class="panel-texto">
           <p class="panel-lead">La luz natural entra por el techo de cristal y los ventanales enmarcan el patio de Casa García.</p>
-          <p>Un salón con aire acondicionado para celebrar un bautizo, un baby shower o una comida con tus personas más cercanas.</p>
+          <p>Un salón climatizado para celebrar una boda, un bautizo, un baby shower o una comida con tus personas más cercanas.</p>
           <ul class="miniaturas" aria-label="Más fotos del Salón de Cristal">
             <li><button type="button" aria-pressed="true" data-src="fotos/cristal-salon.webp" data-alt="Salón de Cristal montado con sillas blancas bajo el techo de vidrio, entre muros antiguos" data-detalle="fotos/cristal-mesa.webp" data-detalle-alt="Detalle de esa misma mesa: servilleta azul, canasta de bejuco y copa de cristal"><img src="fotos/cristal-salon.webp" alt="Ver el salón de día" width="120" height="150" loading="lazy"></button></li>
-            <li><button type="button" aria-pressed="false" data-src="fotos/cristal-lucia.webp" data-alt="Fiesta de día en el Salón de Cristal, con flores amarillas y el letrero de bienvenida" data-detalle="fotos/cristal-lucia-mesa.webp" data-detalle-alt="Invitadas comiendo en las mesas de esa misma fiesta, con flores amarillas"><img src="fotos/cristal-lucia.webp" alt="Ver una fiesta de día" width="120" height="150" loading="lazy"></button></li>
-            <li><button type="button" aria-pressed="false" data-src="fotos/cristal-noche.webp" data-alt="El Salón de Cristal de noche, con dos mesas largas, velas y esferas colgantes al fondo" data-detalle="fotos/xv-esferas.webp" data-detalle-alt="Esferas de cristal colgando sobre la mesa de esa misma noche"><img src="fotos/cristal-noche.webp" alt="Ver el salón de noche" width="120" height="150" loading="lazy"></button></li>
+            <li><button type="button" aria-pressed="false" data-src="fotos/cristal-regina.webp" data-alt="Baby shower en tonos rosas: mesa con flores frente a un mueble blanco con ropa de bebé y el letrero «Baby Regina»" data-detalle="fotos/cristal-regina-mesa.webp" data-detalle-alt="Detalle de esa mesa: platos rosas, copas rosas y servilletas de flores"><img src="fotos/cristal-regina.webp" alt="Ver un baby shower en rosa" width="120" height="150" loading="lazy"></button></li>
+            <li><button type="button" aria-pressed="false" data-src="fotos/cristal-casita.webp" data-alt="Salón de Cristal con dos mesas largas de mantel verde y una casita rosa al fondo, bajo el techo de vidrio" data-detalle="fotos/cristal-casita-mesa.webp" data-detalle-alt="Detalle de esa misma mesa: platos verdes, flores de colores y la casita rosa al fondo"><img src="fotos/cristal-casita.webp" alt="Ver la mesa verde con la casita" width="120" height="150" loading="lazy"></button></li>
           </ul>
         </div>
       </div>
@@ -114,7 +116,7 @@
           <img class="capa-detalle" src="fotos/patio-vista-mesas.webp" alt="Detalle de ese mismo montaje: mesas con floreros pequeños y flores naranjas" width="710" height="901" loading="lazy">
         </div>
         <div class="panel-texto">
-          <p class="panel-lead">Celebra al aire libre, bajo las ramas de los árboles y entre los muros de la antigua finca de Casa García.</p>
+          <p class="panel-lead">Celebra al aire libre, bajo los árboles y entre los muros de la antigua finca de Casa García.</p>
           <p>Al caer la tarde, las luces entre el follaje acompañan bodas, cenas y encuentros en el corazón del Centro Histórico de Mazatlán.</p>
           <ul class="miniaturas" aria-label="Más fotos del Patio Central">
             <li><button type="button" aria-pressed="true" data-src="fotos/patio-vista.webp" data-alt="El patio central visto desde arriba, con mesas montadas entre los árboles y los muros de ladrillo" data-detalle="fotos/patio-vista-mesas.webp" data-detalle-alt="Detalle de ese mismo montaje: mesas con floreros pequeños y flores naranjas"><img src="fotos/patio-vista.webp" alt="Ver el patio desde arriba" width="120" height="150" loading="lazy"></button></li>
@@ -133,11 +135,11 @@
           <img class="capa-detalle" src="fotos/terrazas-flores.webp" alt="Detalle de esa misma mesa: flores blancas, lámparas pequeñas y copas" width="800" height="1006" loading="lazy">
         </div>
         <div class="panel-texto">
-          <p class="panel-lead">Entre las copas de los árboles y los muros de la antigua casona, nuestras terrazas te invitan a celebrar al aire libre.</p>
+          <p class="panel-lead">Entre las copas de los árboles y los muros de la antigua casa, nuestras terrazas te invitan a celebrar al aire libre.</p>
           <p>Imagina tu ceremonia bajo las ramas, un brindis al caer la tarde o una cena con tus invitados en el Centro Histórico de Mazatlán.</p>
           <ul class="miniaturas" aria-label="Más fotos de las terrazas">
             <li><button type="button" aria-pressed="true" data-src="fotos/terrazas-atardecer.webp" data-alt="Mesa larga con flores blancas en la terraza al atardecer" data-detalle="fotos/terrazas-flores.webp" data-detalle-alt="Detalle de esa misma mesa: flores blancas, lámparas pequeñas y copas"><img src="fotos/terrazas-atardecer.webp" alt="Ver la terraza al atardecer" width="120" height="150" loading="lazy"></button></li>
-            <li><button type="button" aria-pressed="false" data-src="fotos/terrazas-dia.webp" data-alt="Mesas con manteles blancos en la terraza, bajo la copa de un árbol grande" data-detalle="fotos/terrazas-servilletas.webp" data-detalle-alt="Detalle de ese mismo montaje: servilletas negras y sillas de bejuco"><img src="fotos/terrazas-dia.webp" alt="Ver la terraza de día" width="120" height="150" loading="lazy"></button></li>
+            <li><button type="button" aria-pressed="false" data-src="fotos/terrazas-redondas.webp" data-alt="La terraza de día con mesas redondas y sillas de bejuco, bajo la sombra de los árboles y las series de focos" data-detalle="fotos/terrazas-redondas-mesa.webp" data-detalle-alt="Otra vista de ese mismo montaje: mesa redonda con centro de flores y copas"><img src="fotos/terrazas-redondas.webp" alt="Ver la terraza con mesas redondas" width="120" height="150" loading="lazy"></button></li>
             <li><button type="button" aria-pressed="false" data-src="fotos/terrazas-luces.webp" data-alt="La terraza de noche con series de focos, mesas de madera y una torre de copas" data-detalle="fotos/boda-brindis.webp" data-detalle-alt="Los novios junto a la torre de copas esa misma noche"><img src="fotos/terrazas-luces.webp" alt="Ver la terraza de noche" width="120" height="150" loading="lazy"></button></li>
             <li><button type="button" aria-pressed="false" data-src="fotos/terrazas-sombrilla.webp" data-alt="Mesa decorada en rojo bajo una sombrilla de rayas, con el cielo despejado" data-detalle="fotos/baby-benjamin.webp" data-detalle-alt="Mesa de dulces de ese mismo baby shower, con toldo rojo y blanco"><img src="fotos/terrazas-sombrilla.webp" alt="Ver mesa bajo la sombrilla" width="120" height="150" loading="lazy"></button></li>
           </ul>
@@ -153,7 +155,7 @@
         </div>
         <div class="panel-texto">
           <p class="panel-lead">En la planta alta de Casa García, un salón con amplios ventanales, luz natural y aire acondicionado te espera para celebrar en petit comité.</p>
-          <p>Un espacio para compartir una comida familiar, brindar por un aniversario o reunir a tus personas más cercanas.</p>
+          <p>Un espacio para compartir una comida familiar, brindar por un aniversario o reunir a tus personas más queridas.</p>
         </div>
       </div>
     </div>
@@ -174,7 +176,7 @@
           <button type="button" class="acordeon-flecha" data-paso="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="acordeon-fotos" role="group" aria-roledescription="carrusel" aria-label="Fotos de bodas">
-          <div class="acordeon-foto" role="group" aria-roledescription="foto" aria-label="1 de 3"><img src="fotos/boda-novios.webp" alt="Novios abrazados; ella sostiene un ramo de rosas blancas" width="1200" height="1211" loading="lazy" style="--foco: 62% 35%"></div>
+          <div class="acordeon-foto" role="group" aria-roledescription="foto" aria-label="1 de 3"><img src="fotos/boda-beso.webp" alt="Novios besándose junto a un arco de flores blancas y follaje, frente al muro antiguo" width="1200" height="1582" loading="lazy" style="--foco: 50% 62%"></div>
           <div class="acordeon-foto" role="group" aria-roledescription="foto" aria-label="2 de 3"><img src="fotos/boda-brindis.webp" alt="Unos novios junto a una torre de copas en la terraza, de noche" width="1200" height="1800" loading="lazy" style="--foco: 30% 60%"></div>
           <div class="acordeon-foto" role="group" aria-roledescription="foto" aria-label="3 de 3"><img src="fotos/boda-discurso.webp" alt="Brindis con micrófono durante una cena de noche bajo el árbol de la terraza" width="1200" height="1800" loading="lazy" style="--foco: 50% 55%"></div>
         </div>
@@ -216,7 +218,7 @@
         </div>
         <div class="acordeon-texto" id="c-baby">
           <h3>Baby showers</h3>
-          <p>Mesas largas, flores y luz de día. Tú eliges la temática; nosotros el montaje.</p>
+          <p>Mesas largas, flores y luz de día. Tú eliges la temática y tu montaje.</p>
         </div>
         <p class="solo-lector" role="status" aria-live="polite"></p>
       </li>
