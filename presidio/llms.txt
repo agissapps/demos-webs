@@ -15,10 +15,10 @@
 
 ## Espacios para eventos
 
-- Salón de Cristal: salón climatizado con techo de cristal y ventanales hacia el patio.
-- Patio Central: al aire libre, bajo los árboles de la antigua finca, con luces entre el follaje.
-- Las Terrazas de Presidio: terrazas al aire libre entre las copas de los árboles y los muros de la antigua casa.
-- Salón Alto: en la planta alta, con ventanales, luz natural y aire acondicionado, para reuniones pequeñas.
+- Salón de Cristal: salón climatizado con techo de cristal y ventanales hacia el patio. Hasta 70 personas.
+- Patio Central: al aire libre, bajo los árboles de la antigua finca, con luces entre el follaje. Hasta 130 personas.
+- Las Terrazas de Presidio: terrazas al aire libre entre las copas de los árboles y los muros de la antigua casa. Una terraza para 120 personas y otra para 80.
+- Salón Alto: en la planta alta, con ventanales, luz natural y aire acondicionado, para reuniones pequeñas. Hasta 30 personas.
 
 ## Eventos
 
