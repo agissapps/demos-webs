@@ -1,4 +1,4 @@
-# Presidio Casa García: restaurante y salón de eventos en el Centro Histórico de Mazatlán.
+# Presidio Casa Garcia: restaurante y salon de eventos en el Centro Historico de Mazatlan.
 # Buscadores y asistentes de inteligencia artificial pueden leer todo el sitio.
 
 User-agent: *
@@ -11,7 +11,7 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-# OpenAI (búsqueda de ChatGPT y visitas de usuarios)
+# OpenAI (busqueda de ChatGPT y visitas de usuarios)
 User-agent: OAI-SearchBot
 Allow: /
 
