@@ -129,8 +129,9 @@ button { font: inherit; color: inherit; }
 
 .portada-contenido { max-width: 44rem; }
 .portada-lugar {
-  display: inline-flex; align-items: center; gap: .6rem;
-  font-size: .95rem; font-weight: 500; margin-bottom: 1.4rem;
+  display: flex; align-items: center; gap: .6rem; width: fit-content;
+  font-family: var(--texto); font-size: .95rem; font-weight: 500; line-height: 1.4;
+  letter-spacing: 0; margin-bottom: 1.4rem; text-wrap: pretty;
 }
 .portada-lugar::before {
   content: ""; width: .7rem; height: .9rem; background: var(--rosa); border-radius: var(--arco);
@@ -508,6 +509,34 @@ html[data-cambio="miniatura"]::view-transition-new(escena-detalle) { animation: 
   }
 }
 @keyframes flotar { from { translate: 0 2.4rem; } to { translate: 0 -2.4rem; } }
+
+/* ---------- Preguntas frecuentes ---------- */
+.preguntas {
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 6vw, 6rem); align-items: start;
+  padding: clamp(4.5rem, 11vh, 7.5rem) var(--margen);
+  background: var(--marfil);
+}
+.preguntas h2 { font-size: clamp(2.5rem, 5vw, 4.4rem); margin-bottom: 1rem; }
+.preguntas-cabeza p { margin: 0; max-width: 32ch; color: var(--olivo); }
+.preguntas-lista { border-top: var(--linea); }
+.preguntas details { border-bottom: var(--linea); }
+.preguntas summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
+  padding: 1.25rem 0; cursor: pointer; list-style: none;
+  font-weight: 600; font-size: 1.08rem; line-height: 1.35;
+}
+.preguntas summary::-webkit-details-marker { display: none; }
+.preguntas summary::after {
+  content: "+"; flex: none; display: grid; place-items: center;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--rosa); color: var(--cafe); font-size: 1.3rem; font-weight: 400;
+  transition: rotate .3s var(--suave);
+}
+.preguntas details[open] summary::after { rotate: 45deg; }
+.preguntas summary:focus-visible { outline: 2px solid var(--olivo); outline-offset: 4px; border-radius: .3rem; }
+.preguntas details p { margin: 0 0 1.4rem; max-width: 60ch; color: color-mix(in srgb, var(--cafe) 85%, transparent); }
+@media (max-width: 860px) { .preguntas { grid-template-columns: 1fr; } }
 
 /* ---------- Contacto ---------- */
 .contacto {
