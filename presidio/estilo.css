@@ -620,3 +620,13 @@ html[data-cambio="miniatura"]::view-transition-new(escena-detalle) { animation: 
   transition: background-color .25s ease;
 }
 .whats:hover { background: var(--marfil); }
+
+/* Preguntas: las demás se esconden tras "Ver más preguntas" */
+.preguntas details.preguntas-mas { border-bottom: 0; }
+.preguntas details.preguntas-mas > summary {
+  justify-content: center; width: fit-content; margin: 1.4rem auto 0; padding: .8rem 1.4rem;
+  border: 1px solid var(--olivo); border-radius: 999px; color: var(--olivo); font-size: .98rem;
+}
+.preguntas details.preguntas-mas > summary::after { content: none; }
+.preguntas details.preguntas-mas[open] > summary { display: none; }
+.preguntas details.preguntas-mas > details:first-of-type { border-top: 0; }
