@@ -53,7 +53,7 @@
         "@type": "City",
         "name": "Mazatlán"
       },
-      "hasMap": "https://www.google.com/maps/search/?api=1&query=Presidio+Cocina+de+M%C3%A9xico+Ni%C3%B1os+H%C3%A9roes+1512+Mazatl%C3%A1n",
+      "hasMap": "https://maps.google.com/?cid=491165708554734225",
       "contactPoint": [
         {
           "@type": "ContactPoint",
@@ -83,6 +83,16 @@
           "@type": "LocationFeatureSpecification",
           "name": "Salones con aire acondicionado",
           "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Valet parking al contratar un evento",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Servicio de banquete propio o solo renta del salón",
+          "value": true
         }
       ],
       "containsPlace": [
@@ -107,7 +117,27 @@
           "description": "Salón en la planta alta con ventanales, luz natural y aire acondicionado, para reuniones pequeñas."
         }
       ],
-      "keywords": "salón de eventos en Mazatlán, salón para bodas en Mazatlán, jardín para eventos en Mazatlán, terraza para eventos en Mazatlán, salón para XV años, baby shower, eventos de empresa, Centro Histórico de Mazatlán"
+      "keywords": "salón de eventos en Mazatlán, salón para bodas en Mazatlán, jardín para eventos en Mazatlán, terraza para eventos en Mazatlán, salón para XV años, baby shower, eventos de empresa, Centro Histórico de Mazatlán",
+      "sameAs": [
+        "https://www.instagram.com/presidiomazatlan",
+        "https://www.facebook.com/Presidiococinademexico",
+        "https://maps.google.com/?cid=491165708554734225"
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "16:00",
+          "closes": "23:59"
+        }
+      ]
     },
     {
       "@type": "WebSite",
@@ -173,10 +203,42 @@
         },
         {
           "@type": "Question",
-          "name": "¿Puedo elegir la temática y el montaje de mi evento?",
+          "name": "¿Ustedes dan la comida o puedo llevar mi propio banquete?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. Tú eliges la temática y el montaje de tu celebración, y te ayudamos a acomodarlo en el espacio que más te guste."
+            "text": "Tenemos dos modalidades: podemos servir el banquete de tu evento con la cocina de Presidio, o puedes rentar solo el salón."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hay estacionamiento o valet parking?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Al contratar tu evento en Presidio se incluye servicio de valet parking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hasta qué hora puede durar un evento?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Los eventos pueden durar hasta las 2 de la mañana."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La decoración y la música están incluidas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. La decoración y la música se contratan aparte, y tú eliges la temática y el montaje de tu celebración."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuál es el horario del restaurante?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El restaurante Presidio Cocina de México abre de martes a domingo, de 4 de la tarde a 12 de la noche. Para reservar una mesa, llama al 669 223 1021."
           }
         },
         {
@@ -520,8 +582,24 @@
         <p>Sí. El Patio Central y las Terrazas de Presidio son espacios al aire libre, con árboles y luces entre el follaje. Si prefieres un lugar cerrado, el Salón de Cristal y el Salón Alto tienen aire acondicionado.</p>
       </details>
       <details>
-        <summary>¿Puedo elegir la temática y el montaje de mi evento?</summary>
-        <p>Sí. Tú eliges la temática y el montaje de tu celebración, y te ayudamos a acomodarlo en el espacio que más te guste.</p>
+        <summary>¿Ustedes dan la comida o puedo llevar mi propio banquete?</summary>
+        <p>Tenemos dos modalidades: podemos servir el banquete de tu evento con la cocina de Presidio, o puedes rentar solo el salón.</p>
+      </details>
+      <details>
+        <summary>¿Hay estacionamiento o valet parking?</summary>
+        <p>Sí. Al contratar tu evento en Presidio se incluye servicio de valet parking.</p>
+      </details>
+      <details>
+        <summary>¿Hasta qué hora puede durar un evento?</summary>
+        <p>Los eventos pueden durar hasta las 2 de la mañana.</p>
+      </details>
+      <details>
+        <summary>¿La decoración y la música están incluidas?</summary>
+        <p>No. La decoración y la música se contratan aparte, y tú eliges la temática y el montaje de tu celebración.</p>
+      </details>
+      <details>
+        <summary>¿Cuál es el horario del restaurante?</summary>
+        <p>El restaurante Presidio Cocina de México abre de martes a domingo, de 4 de la tarde a 12 de la noche. Para reservar una mesa, llama al 669 223 1021.</p>
       </details>
       <details>
         <summary>¿Cómo cotizo o agendo una visita?</summary>
@@ -545,6 +623,10 @@
           <dd><a href="https://wa.me/526691550358" target="_blank" rel="noopener">669 155 0358</a></dd></div>
           <div><dt>Reservaciones del restaurante</dt>
           <dd><a href="tel:+526692231021">669 223 1021</a></dd></div>
+          <div><dt>Restaurante</dt>
+          <dd>Martes a domingo, 4 p.m. a 12 a.m.</dd></div>
+          <div><dt>Síguenos</dt>
+          <dd><a href="https://www.instagram.com/presidiomazatlan" target="_blank" rel="noopener me">Instagram</a> · <a href="https://www.facebook.com/Presidiococinademexico" target="_blank" rel="noopener me">Facebook</a> · <a href="https://maps.google.com/?cid=491165708554734225" target="_blank" rel="noopener">Google Maps</a></dd></div>
         </dl>
       </div>
     </div>
