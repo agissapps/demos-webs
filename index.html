@@ -10,6 +10,8 @@
 <meta property="og:image" content="assets/portafolio/barberia-pc.webp">
 <meta name="theme-color" content="#EFEDE8">
 <link rel="icon" href="assets/agis/logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/agis/app-192.png">
 <link rel="stylesheet" href="assets/fuentes/instrument-sans_instrument-serif.css">
 <style>
 :root{
@@ -171,6 +173,11 @@ section{padding-block:5.5rem}
 .contacto p{font-size:1.2rem;max-width:40ch;margin:1.2rem auto 2rem}
 footer{padding-block:2.4rem;color:var(--gris);font-size:.95rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+footer .instalar{flex-basis:100%;display:grid;gap:.6rem;justify-items:start;padding-top:1.2rem;border-top:1px solid var(--linea)}
+footer .instalar p{margin:0}
+footer .instalar [role=status]:empty{display:none}
+footer .instalar [role=status]{font-weight:600;color:var(--tinta)}
+footer .descarga{color:inherit;font-size:.9rem;text-underline-offset:3px}
 
 /* Botón flotante */
 .flotante{position:fixed;right:1rem;bottom:1rem;z-index:30;width:3.6rem;height:3.6rem;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 30px -10px rgb(0 0 0/.5);transition:transform .15s ease}
@@ -354,6 +361,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
   <div class="wrap">
     <a class="marca" href="#inicio"><img src="assets/agis/logo.png" alt="" width="40" height="40"><span>AGIS WEB STUDIO</span></a>
     <p style="margin:0">Las páginas de ejemplo usan nombres, precios y datos de contacto ficticios.</p>
+    <div class="instalar" data-instalar>
+      <p><b>¿Sin internet?</b> Instala Agistudio como app y verás todas las páginas aunque no haya señal. Necesitas internet sólo una vez, para guardarla.</p>
+      <button type="button" class="btn btn-tinta">Instalar app</button>
+      <p role="status" aria-live="polite"></p>
+      <a class="descarga" href="https://github.com/agissapps/demos-webs/releases/download/sin-internet/agistudio-offline.zip" download>¿Sin forma de conectarte? Descarga el ZIP para copiarlo por USB</a>
+    </div>
   </div>
 </footer>
 
@@ -438,5 +451,6 @@ const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
 document.querySelectorAll(".aparece").forEach((el) => io.observe(el));
 </script>
 <script src="assets/herr-menu.js" defer></script>
+<script src="assets/instalar.js" defer></script>
 </body>
 </html>
