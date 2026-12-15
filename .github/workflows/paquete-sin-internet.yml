@@ -1,6 +1,7 @@
-name: Paquete para ver sin internet
-# Cada cambio en main rearma agistudio-offline.zip y lo publica en el release "sin-internet".
-# El botón "Descargar para ver sin internet" de la página principal apunta a ese archivo.
+name: Agistudio sin internet
+# Cada cambio en main:
+# 1) actualiza sw-archivos.js (la lista de lo que guarda la app "Instalar app"), así la app trae lo más nuevo;
+# 2) rearma agistudio-offline.zip y lo publica en el release "sin-internet" (enlace del ZIP en la página principal).
 on:
   push:
     branches: [main]
@@ -8,13 +9,22 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: paquete-sin-internet
+  group: agistudio-sin-internet
   cancel-in-progress: true
 jobs:
   armar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Actualizar lista de la app
+        run: |
+          python3 .github/offline/lista-archivos.py
+          if ! git diff --quiet -- sw-archivos.js; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "App sin internet: actualizar lista de archivos" -- sw-archivos.js
+            git push
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -26,7 +36,7 @@ jobs:
         run: |
           python3 .github/offline/armar-paquete.py "$PWD" /tmp/out/agistudio /tmp/tools
           cd /tmp/out && zip -qr9 agistudio-offline.zip agistudio
-      - name: Publicar
+      - name: Publicar ZIP
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

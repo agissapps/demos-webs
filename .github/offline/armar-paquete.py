@@ -3,7 +3,7 @@ import os, re, shutil, subprocess, urllib.request, pathlib, sys
 # Uso: python3 armar-paquete.py <repo> <salida/agistudio> <carpeta con node_modules>
 SRC=pathlib.Path(sys.argv[1]); OUT=pathlib.Path(sys.argv[2]); T=pathlib.Path(sys.argv[3])
 if OUT.exists(): shutil.rmtree(OUT)
-shutil.copytree(SRC, OUT, ignore=shutil.ignore_patterns(".git",".github","CNAME","_headers","robots.txt","llms.txt","*.md","google*.html","Bing*.xml","BingSiteAuth.xml"))
+shutil.copytree(SRC, OUT, ignore=shutil.ignore_patterns(".git",".github","CNAME","sw.js","sw-archivos.js","manifest.webmanifest","_headers","robots.txt","llms.txt","*.md","google*.html","Bing*.xml","BingSiteAuth.xml"))
 lib=OUT/"assets/offline"; lib.mkdir(parents=True)
 nm=T/"node_modules"
 shutil.copy(nm/"qrcode-generator/qrcode.js", lib/"qrcode.min.js")
