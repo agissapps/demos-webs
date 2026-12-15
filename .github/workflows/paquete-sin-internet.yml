@@ -1,0 +1,34 @@
+name: Paquete para ver sin internet
+# Cada cambio en main rearma agistudio-offline.zip y lo publica en el release "sin-internet".
+# El botón "Descargar para ver sin internet" de la página principal apunta a ese archivo.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: paquete-sin-internet
+  cancel-in-progress: true
+jobs:
+  armar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Herramientas
+        run: |
+          mkdir -p /tmp/tools && cd /tmp/tools && npm init -y >/dev/null
+          npm i esbuild qrcode-generator@1.4.4 html-to-image@1.11.11 @oddbird/popover-polyfill@0.4.4
+      - name: Armar ZIP
+        run: |
+          python3 .github/offline/armar-paquete.py "$PWD" /tmp/out/agistudio /tmp/tools
+          cd /tmp/out && zip -qr9 agistudio-offline.zip agistudio
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view sin-internet >/dev/null 2>&1 || gh release create sin-internet --title "Agistudio sin internet" --notes "Copia de todas las demos para ver sin internet. Se actualiza sola con cada cambio." --latest=false
+          gh release upload sin-internet /tmp/out/agistudio-offline.zip --clobber

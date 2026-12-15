@@ -1,0 +1,15 @@
+AGISTUDIO SIN INTERNET - Como verlo en la tablet Android
+
+1. Conecta la tablet a la computadora con el cable USB.
+   En la tablet, elige "Transferir archivos".
+2. Copia la carpeta "agistudio" completa a la carpeta "Download" de la tablet.
+3. En la tablet abre Chrome y escribe en la barra de direcciones:
+      file:///sdcard/Download/agistudio/index.html
+   Si Chrome pide permiso para ver archivos, dale "Permitir".
+4. Guardala en favoritos (la estrellita) para abrirla rapido la proxima vez.
+
+Desde esa pagina entras a todas las demos.
+
+Sin internet NO funcionan: el mapa de Google, los botones de WhatsApp,
+Instagram/Facebook y el recorte automatico de fotos en Herramientas.
+Todo lo demas (textos, fotos, videos, menus) si.
