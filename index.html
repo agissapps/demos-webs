@@ -61,23 +61,55 @@ body {
   overflow-x: clip;
 }
 
-/* Brillo coral que se desplaza despacio detrás de todo */
-body::before {
+/* Fondo vivo: dos luces que derivan despacio detrás de todo.
+   La principal toma el color del servicio que se está viendo. */
+@property --luz {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgb(255 91 58 / .22);
+}
+body { --luz: rgb(255 91 58 / .22); transition: --luz 1.4s ease; }
+body:has(.panel--checador.activo) { --luz: rgb(96 150 190 / .24); }
+body:has(.panel--renta.activo)    { --luz: rgb(150 110 220 / .24); }
+body:has(.panel--apps.activo)     { --luz: rgb(60 140 255 / .22); }
+
+body::before, body::after {
   content: "";
   position: fixed;
-  inset: -25%;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(40rem 30rem at 25% 30%, rgb(255 91 58 / .19), transparent 62%),
-    radial-gradient(34rem 26rem at 80% 75%, rgb(255 91 58 / .08), transparent 60%);
-  animation: deriva 28s ease-in-out infinite alternate;
+  border-radius: 50%;
+  will-change: transform;
 }
-@keyframes deriva {
-  from { transform: translate3d(-6%, -4%, 0) scale(1); }
-  to   { transform: translate3d(6%, 5%, 0) scale(1.1); }
+/* Luz principal: recorre la franja del título */
+body::before {
+  width: 72vmax; height: 52vmax;
+  left: -22vmax; top: -30vmax;
+  background: radial-gradient(closest-side, var(--luz), transparent 72%);
+  animation: luz-a 38s ease-in-out infinite;
 }
-@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+/* Luz de apoyo: coral tenue, sube desde la esquina contraria */
+body::after {
+  width: 58vmax; height: 58vmax;
+  right: -26vmax; bottom: -34vmax;
+  background: radial-gradient(closest-side, rgb(255 91 58 / .11), transparent 70%);
+  animation: luz-b 52s ease-in-out infinite;
+}
+@keyframes luz-a {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  30%      { transform: translate3d(34vw, 6vh, 0) rotate(18deg) scale(1.12); }
+  55%      { transform: translate3d(62vw, -2vh, 0) rotate(-8deg) scale(.94); }
+  80%      { transform: translate3d(22vw, 12vh, 0) rotate(10deg) scale(1.08); }
+}
+@keyframes luz-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  35%      { transform: translate3d(-30vw, -10vh, 0) scale(1.15); }
+  70%      { transform: translate3d(-12vw, -22vh, 0) scale(.92); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body { transition: none; }
+  body::before, body::after { animation: none; }
+}
 
 img { display: block; max-width: 100%; }
 p, h1, h2, ul, ol { margin: 0; }
