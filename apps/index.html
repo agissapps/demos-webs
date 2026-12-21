@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15161B">
+<title>Apps para celular · AGIS Studio</title>
+<meta name="description" content="Hacemos apps para celular de principio a fin. Mira dos que son nuestras: EmprendeMaz, para llevar las cuentas de tu negocio hablando, y Archery Journal, diario de tiro con arco.">
+<meta property="og:title" content="Apps para celular · AGIS Studio">
+<meta property="og:description" content="Dos apps hechas de principio a fin en Mazatlán: EmprendeMaz y Archery Journal. Platiquemos la de tu negocio.">
+<meta property="og:image" content="../assets/agis/productos/emprendemaz-hoy.webp">
+<link rel="icon" href="../assets/agis/logo.png">
+<link rel="stylesheet" href="../assets/fuentes/instrument-sans_instrument-serif.css">
+<link rel="stylesheet" href="../assets/fuentes/bricolage-grotesque.css">
+<link rel="stylesheet" href="../assets/agis/sitio.css">
+<style>
+:root {
+  --azul-fondo: #171F2C;
+  --azul-brillo: rgb(60 140 255 / .26);
+  --azul: #6FB1FF;
+  /* la tira de capturas sale a sangre, pero arranca alineada con el texto */
+  --orilla: max(var(--canal), calc((100vw - 78rem) / 2));
+}
+section[id] { scroll-margin-top: 2.5rem; }
+
+/* ───────── Inicio ───────── */
+.inicio { padding-block: clamp(1.75rem, 4vw, 3.5rem) clamp(2.5rem, 6vw, 5rem); }
+.inicio .wrap { display: grid; gap: clamp(1.75rem, 4vw, 3.5rem); align-items: center; }
+.inicio-texto { display: grid; gap: 1.1rem; }
+.inicio h1 { max-width: 13ch; }
+
+.atajos { list-style: none; padding: 0; display: grid; margin-top: .4rem; border-top: 1px solid var(--raya); }
+.atajos a {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: .9rem;
+  align-items: center;
+  min-height: 4.5rem;
+  padding-block: .7rem;
+  border-bottom: 1px solid var(--raya);
+  text-decoration: none;
+  transition: border-color .15s ease;
+}
+.atajos a:hover { border-bottom-color: var(--blanco); }
+.atajos img { width: 3rem; height: 3rem; border-radius: 22%; }
+.atajos strong { display: block; font-family: var(--titulo); font-weight: 600; font-size: 1.3rem; letter-spacing: -.02em; line-height: 1.15; }
+.atajos span span { color: var(--humo); font-size: .98rem; }
+
+.escenario {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(1.75rem, 5vw, 3.25rem) clamp(1rem, 4vw, 3rem) clamp(2.25rem, 6vw, 4rem);
+  border-bottom-right-radius: var(--curva);
+  background:
+    radial-gradient(90% 80% at 78% 10%, var(--azul-brillo), transparent 70%),
+    var(--azul-fondo);
+}
+.escenario img {
+  width: 47%;
+  max-width: 17rem;
+  border-radius: clamp(1rem, 3vw, 1.6rem);
+  box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / .8);
+}
+.escenario img:first-child { position: relative; z-index: 1; rotate: -4deg; }
+.escenario img:last-child { margin: clamp(1.5rem, 5vw, 3rem) 0 0 -5%; rotate: 5deg; }
+
+/* ───────── Franja de cada app ───────── */
+.franja-azul {
+  border-top-left-radius: var(--curva);
+  background:
+    radial-gradient(70% 45% at 85% 0%, var(--azul-brillo), transparent 70%),
+    var(--azul-fondo);
+}
+.app-cabeza { display: grid; gap: clamp(1.75rem, 4vw, 3.5rem); align-items: center; }
+.app-quien { display: grid; gap: 1rem; justify-items: start; }
+.app-nombre { display: flex; align-items: center; gap: 1rem; }
+.app-nombre img { flex: none; width: clamp(3.75rem, 8vw, 5rem); height: auto; border-radius: 22%; box-shadow: 0 .8rem 1.6rem -.8rem rgb(0 0 0 / .6); }
+.estado { color: var(--humo); font-size: .98rem; max-width: 44ch; }
+.franja-clara .estado { color: var(--gris); }
+.franja-clara .apoyo { color: #3B3934; }
+
+/* Lo que le dices a EmprendeMaz, como protagonista */
+.dicho { display: grid; gap: 1.1rem; }
+.dicho .micro {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--azul);
+  box-shadow: 0 0 0 .55rem rgb(111 177 255 / .2);
+  color: var(--azul-fondo);
+}
+.dicho .micro svg { width: 1.9rem; height: 1.9rem; fill: currentColor; }
+.dicho blockquote {
+  margin: 0;
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-size: clamp(2rem, 1.1rem + 3.6vw, 3.9rem);
+  letter-spacing: -.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.dicho figcaption { color: #DAD6CC; max-width: 40ch; font-size: clamp(1.05rem, 1rem + .4vw, 1.2rem); }
+
+/* Tira de capturas con scroll-snap */
+.carrusel { margin-top: clamp(2.25rem, 5vw, 4rem); }
+.carrusel-barra { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.flechas { display: flex; gap: .5rem; flex: none; }
+.flechas button {
+  touch-action: manipulation;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color .2s ease, opacity .2s ease;
+}
+.flechas button:hover:not(:disabled) { border-color: currentColor; }
+.flechas button:disabled { opacity: .3; cursor: default; }
+.flechas svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.pista {
+  list-style: none;
+  display: flex;
+  gap: clamp(.8rem, 2vw, 1.25rem);
+  padding: .25rem var(--orilla) 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--orilla);
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.pista::-webkit-scrollbar { display: none; }
+.pista:focus-visible { outline-offset: -3px; }
+.pista li { flex: none; width: clamp(13.5rem, 62vw, 17rem); scroll-snap-align: start; }
+.pista figure { display: grid; gap: .8rem; }
+.pista img { width: 100%; border-radius: 1.5rem; box-shadow: 0 1.5rem 2.5rem -1.5rem rgb(0 0 0 / .7); }
+.franja-clara .pista img { box-shadow: 0 1.5rem 2.5rem -1.6rem rgb(0 0 0 / .45); }
+.pista figcaption { font-size: .98rem; line-height: 1.4; padding-inline: .25rem; }
+
+/* Lo demás que hace, en lista */
+.app-resto { display: grid; gap: 1.5rem; margin-top: clamp(1rem, 3vw, 2rem); }
+.app-resto .datos { gap: .55rem 2.5rem; }
+.enlace-chico { display: inline-flex; align-items: center; min-height: 48px; padding-inline: .4rem; color: var(--humo); text-underline-offset: .25em; }
+.enlace-chico:hover { color: var(--blanco); }
+.btn-tinta { background: var(--tinta); color: var(--blanco); }
+.btn-tinta:hover { background: #2a2c36; }
+
+/* ───────── Lo que demuestran ───────── */
+.demuestra .wrap { display: grid; gap: 1.5rem; }
+.demuestra h2 { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.7rem); letter-spacing: -.02em; line-height: 1.1; color: var(--humo); }
+.demuestra .grande {
+  max-width: 24ch;
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-size: clamp(2rem, 1rem + 4.2vw, 4.4rem);
+  letter-spacing: -.035em;
+  line-height: 1.04;
+}
+
+/* ───────── Cómo trabajamos ───────── */
+.como .wrap { display: grid; gap: clamp(1.75rem, 4vw, 3rem); }
+.como-cabeza { display: grid; gap: 1rem; }
+.como h2 { max-width: 16ch; }
+.pasos { list-style: none; padding: 0; display: grid; gap: 1.75rem 2rem; counter-reset: paso; }
+.pasos li { counter-increment: paso; display: grid; gap: .5rem; align-content: start; padding-top: 1rem; border-top: 2px solid var(--tinta); }
+.pasos li::before {
+  content: counter(paso);
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+.pasos p { color: #3B3934; }
+
+@media (min-width: 620px) {
+  .pasos { grid-template-columns: 1fr 1fr; }
+  .app-resto .datos { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  .inicio .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .app-cabeza { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .app-cabeza--datos { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: end; }
+  .pasos { grid-template-columns: repeat(4, 1fr); }
+  .app-resto { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+  <symbol id="izq" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="der" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</svg>
+
+<header class="cabeza">
+  <a class="marca" href="../" aria-label="AGIS Studio, inicio"><img src="../assets/agis/logo.png" alt="" width="96" height="96"><span>AGIS STUDIO</span></a>
+  <nav class="secciones" aria-label="Secciones">
+    <a href="../paginas-web/">Páginas web</a>
+    <a href="../checador/">Reloj checador</a>
+    <a href="../programas/">Programas de renta</a>
+    <a href="../apps/" aria-current="page">Apps</a>
+  </nav>
+  <a class="cotizar" data-wa="Hola, quiero platicar de una app para mi negocio" href="https://wa.me/526693823318"><span class="globo" aria-hidden="true"><svg><use href="#wa"/></svg></span>Cotizar</a>
+</header>
+
+<main>
+
+  <!-- 1. Inicio -->
+  <section class="inicio">
+    <div class="wrap">
+      <div class="inicio-texto">
+        <h1>Apps para celular, hechas de principio a fin.</h1>
+        <p class="apoyo">Estas dos son nuestras. Míralas por dentro y así sabes cómo podría quedar la de tu negocio.</p>
+        <ul class="atajos">
+          <li><a href="#emprendemaz">
+            <img src="../assets/agis/productos/emprendemaz-icono.webp" alt="" width="256" height="256" loading="lazy">
+            <span><strong>EmprendeMaz</strong> <span>Las cuentas de tu negocio, hablando</span></span>
+          </a></li>
+          <li><a href="#archery-journal">
+            <img src="../assets/agis/productos/diario-icono.webp" alt="" width="256" height="256" loading="lazy">
+            <span><strong>Archery Journal</strong> <span>Diario de tiro con arco, en Google Play y App Store</span></span>
+          </a></li>
+        </ul>
+      </div>
+      <div class="escenario">
+        <img src="../assets/agis/productos/emprendemaz-hoy.webp" width="720" height="1280" fetchpriority="high"
+             alt="EmprendeMaz en la pestaña Hoy: «Hoy te quedaron $981», cuánto vendiste, cuánto gastaste y un botón grande de micrófono que dice «Toca y cuéntame»">
+        <img src="../assets/agis/productos/diario-01.webp" width="720" height="1280" loading="lazy"
+             alt="Archery Journal: el diario de tiro con el promedio del mes, 8.54 puntos por flecha, y la lista de sesiones con su marcador">
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. EmprendeMaz -->
+  <section class="franja franja-azul" id="emprendemaz" aria-labelledby="t-emprendemaz">
+    <div class="wrap app-cabeza">
+      <div class="app-quien">
+        <div class="app-nombre">
+          <img src="../assets/agis/productos/emprendemaz-icono.webp" alt="" width="256" height="256" loading="lazy">
+          <h2 id="t-emprendemaz">EmprendeMaz</h2>
+        </div>
+        <p class="apoyo">Llevas las cuentas de tu negocio hablando. Es para emprendedores y negocios pequeños, y funciona en celulares Android.</p>
+        <p class="estado">En Google Play se llama «EmprendeMaz: Ventas y Gastos». Está en prueba cerrada: todavía no está abierta a todo el público, pero puedes pedir que te dejemos entrar.</p>
+      </div>
+      <figure class="dicho">
+        <span class="micro" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4zm7-4a1 1 0 0 0-2 0 5 5 0 0 1-10 0 1 1 0 0 0-2 0 7 7 0 0 0 6 6.92V21a1 1 0 0 0 2 0v-3.08A7 7 0 0 0 19 11z"/></svg></span>
+        <blockquote>«Vendí 10 esquites grandes y 4 elotes enteros»</blockquote>
+        <figcaption>Eso le dices y lo anota. Al momento te dice cuánto vendiste, cuánto gastaste y cuánto te quedó. Si prefieres, también puedes escribirlo.</figcaption>
+      </figure>
+    </div>
+
+    <div class="carrusel" role="group" aria-roledescription="carrusel" aria-label="Pantallas de EmprendeMaz">
+      <div class="wrap carrusel-barra">
+        <h3>Así se ve por dentro</h3>
+        <div class="flechas">
+          <button type="button" data-ir="-1" aria-label="Pantallas anteriores de EmprendeMaz" disabled><svg aria-hidden="true"><use href="#izq"/></svg></button>
+          <button type="button" data-ir="1" aria-label="Pantallas siguientes de EmprendeMaz"><svg aria-hidden="true"><use href="#der"/></svg></button>
+        </div>
+      </div>
+      <ul class="pista" tabindex="0" aria-label="Pantallas de EmprendeMaz, desliza para ver más">
+        <li><figure>
+          <img src="../assets/agis/productos/emprendemaz-voz.webp" width="720" height="1280" loading="lazy"
+               alt="La app muestra lo que escuchó, «vendí 10 esquites grandes y 4 elotes enteros», y las dos ventas que va a anotar, con los botones «Sí, guardar» y «Volver a decirlo»">
+          <figcaption>Te enseña lo que entendió antes de guardarlo.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../assets/agis/productos/emprendemaz-cuentas.webp" width="720" height="1280" loading="lazy"
+               alt="Pantalla Cuentas en la vista de la semana: cuánto ganaste, cuánto vendiste y cuánto gastaste, con botones para ver hoy, semana, mes y año">
+          <figcaption>Tus cuentas de hoy, de la semana, del mes y del año.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../assets/agis/productos/emprendemaz-ganancia.webp" width="720" height="1280" loading="lazy"
+               alt="Lista «Lo que más te deja»: el esquite grande y el elote entero arriba, y el esquite chico marcado con el aviso «revisa su precio»">
+          <figcaption>Qué producto te deja más y a cuál le conviene revisar el precio.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../assets/agis/productos/emprendemaz-costo.webp" width="720" height="1280" loading="lazy"
+               alt="Costo de un esquite grande sacado paso a paso: elote, mayonesa, queso, vaso y cuchara, y el resultado «Te cuesta $19 hacer cada esquite grande»">
+          <figcaption>Te ayuda a sacar cuánto te cuesta hacer cada producto.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../assets/agis/productos/emprendemaz-inventario.webp" width="720" height="1280" loading="lazy"
+               alt="Inventario con elote, gas, mayonesa, queso y vasos: la mayonesa avisa «Vence en 2 días» y el queso «Queda poco»">
+          <figcaption>El inventario se resta solo y te avisa cuando queda poco.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../assets/agis/productos/emprendemaz-codi.webp" width="720" height="1280" loading="lazy"
+               alt="Cobro con CoDi de $60 por dos elotes en vaso: un código QR grande y el aviso «Esperando el pago…»">
+          <figcaption>Cobras con CoDi: tu cliente escanea el código QR.</figcaption>
+        </figure></li>
+      </ul>
+    </div>
+
+    <div class="wrap app-resto">
+      <ul class="datos">
+        <li>Te escucha sin internet, después de bajar el español una vez</li>
+        <li>Suma el inventario con tus compras y lo resta solo con tus ventas</li>
+        <li>Al cobrar con CoDi te avisa «¡Pago recibido!»</li>
+        <li>Respaldo por WhatsApp y tus cuentas en Excel</li>
+        <li>Recordatorio cada noche y letra grande</li>
+        <li>Todo se queda en tu teléfono, sin cuenta ni correo</li>
+      </ul>
+      <div class="acciones">
+        <a class="btn btn-coral" href="../emprendemaz/probar/">Quiero probarla</a>
+        <a class="enlace-chico" href="../emprendemaz/privacidad/">Aviso de privacidad</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Archery Journal -->
+  <section class="franja franja-clara" id="archery-journal" aria-labelledby="t-archery">
+    <div class="wrap app-cabeza app-cabeza--datos">
+      <div class="app-quien">
+        <div class="app-nombre">
+          <img src="../assets/agis/productos/diario-icono.webp" alt="" width="256" height="256" loading="lazy">
+          <h2 id="t-archery">Archery Journal</h2>
+        </div>
+        <p class="apoyo">Un diario de tiro con arco. Anotas cada sesión, marcas cada flecha en la diana y ves cómo vas mejorando.</p>
+        <p class="estado">Está publicada en Google Play y en App Store como «Archery Journal: Diario y pose». Es gratis, sin anuncios y sin cuentas, y está en español, inglés, francés, portugués e italiano.</p>
+        <div class="acciones">
+          <a class="btn btn-tinta" href="https://play.google.com/store/apps/details?id=com.utilityarchery.diario" target="_blank" rel="noopener">Ver en Google Play</a>
+          <a class="btn btn-tinta" href="https://apps.apple.com/app/id6824593656" target="_blank" rel="noopener">Ver en App Store</a>
+          <a class="btn btn-borde" href="https://archeryjournal.app" target="_blank" rel="noopener">Ir a archeryjournal.app</a>
+        </div>
+      </div>
+      <ul class="datos">
+        <li>Anotas la distancia, el tipo de diana y cómo te sentiste</li>
+        <li>Marcas cada flecha en la diana con una lupa</li>
+        <li>La cámara revisa tu postura y lo analiza todo en el teléfono</li>
+        <li>Empiezas a grabar con un gesto de la mano, sin tocar el teléfono</li>
+        <li>Cronómetro de tanda como en competencia</li>
+      </ul>
+    </div>
+
+    <div class="carrusel" role="group" aria-roledescription="carrusel" aria-label="Pantallas de Archery Journal">
+      <div class="wrap carrusel-barra">
+        <h3>Así se ve por dentro</h3>
+        <div class="flechas">
+          <button type="button" data-ir="-1" aria-label="Pantallas anteriores de Archery Journal" disabled><svg aria-hidden="true"><use href="#izq"/></svg></button>
+          <button type="button" data-ir="1" aria-label="Pantallas siguientes de Archery Journal"><svg aria-hidden="true"><use href="#der"/></svg></button>
+        </div>
+      </div>
+      <ul class="pista" tabindex="0" aria-label="Pantallas de Archery Journal, desliza para ver más">
+        <li><figure>
+          <img src="../assets/agis/productos/diario-07.webp" width="720" height="1280" loading="lazy"
+               alt="«Revisa tu postura»: la cámara dibuja líneas sobre los hombros, brazos y piernas de un arquero mientras apunta, y abajo mide su estabilidad">
+          <figcaption>La cámara sigue tus articulaciones mientras tiras.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../assets/agis/productos/diario-05.webp" width="720" height="1280" loading="lazy"
+               alt="«Diana o botones, tú eliges»: dos pantallas para marcar cada flecha, una tocando la diana y otra con botones de puntos del 1 al 10">
+          <figcaption>Marcas cada flecha en la diana o con botones.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../assets/agis/productos/diario-04.webp" width="720" height="1280" loading="lazy"
+               alt="«Mira dónde caen»: una gráfica de cómo cambia el promedio por flecha y una diana con los 144 impactos agrupados cerca del centro">
+          <figcaption>Cómo avanza tu promedio y en qué zonas caen tus flechas.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../assets/agis/productos/diario-03.webp" width="720" height="1280" loading="lazy"
+               alt="«Lista en segundos»: pantalla de nueva sesión para elegir distancia, tipo de diana, flechas por tanda y número de tandas">
+          <figcaption>Eliges distancia y diana, y a tirar.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../assets/agis/productos/diario-06.webp" width="720" height="1280" loading="lazy"
+               alt="«Conoce tus flechas»: ficha de un juego de flechas con el dibujo de la flecha y sus medidas de rigidez, largo y peso de la punta">
+          <figcaption>Tus juegos de flechas y la puesta a punto del arco, paso a paso.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../assets/agis/productos/diario-02.webp" width="720" height="1280" loading="lazy"
+               alt="«Presume tu marcador»: una foto del campo de tiro con el marcador 582 de 720 encima, lista para compartir como historia">
+          <figcaption>Crea una historia para Instagram con tu marcador.</figcaption>
+        </figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Lo que eso demuestra -->
+  <section class="franja demuestra" aria-labelledby="t-demuestra">
+    <div class="wrap">
+      <h2 id="t-demuestra">Lo que estas dos apps demuestran</h2>
+      <p class="grande">Sabemos hacer apps que entienden lo que dices, que funcionan sin internet, que usan la cámara y que cobran con un código QR. Y sabemos publicarlas en Google Play y en App Store.</p>
+      <p class="apoyo">Si tu idea necesita algo de esto, ya lo hicimos antes.</p>
+    </div>
+  </section>
+
+  <!-- 5. Cómo trabajamos -->
+  <section class="franja franja-clara como" aria-labelledby="t-como">
+    <div class="wrap">
+      <div class="como-cabeza">
+        <h2 id="t-como">¿Tienes una idea de app para tu negocio?</h2>
+        <p class="apoyo">No necesitas saber de tecnología. Nos cuentas qué quieres resolver y nosotros nos encargamos de lo demás.</p>
+      </div>
+      <ol class="pasos">
+        <li><h3>Platicamos por WhatsApp</h3><p>Nos cuentas tu idea con tus palabras y te decimos si se puede y cómo.</p></li>
+        <li><h3>Te cotizamos</h3><p>Te decimos cuánto cuesta y qué incluye antes de empezar.</p></li>
+        <li><h3>La hacemos y la vas probando</h3><p>La usas en tu celular mientras avanza y nos dices qué cambiar.</p></li>
+        <li><h3>La publicamos en las tiendas</h3><p>Queda en Google Play y en App Store, lista para que la bajen.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cierre" aria-labelledby="t-cierre">
+    <div class="wrap">
+      <h2 id="t-cierre">Cuéntanos la app que traes en mente</h2>
+      <p>Escríbenos por WhatsApp y dinos qué quieres resolver en tu negocio.</p>
+      <a class="btn" data-wa="Hola, quiero platicar de una app para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Platicar mi app por WhatsApp</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <nav aria-label="Secciones del sitio">
+      <a href="../">Inicio</a>
+      <a href="../paginas-web/">Páginas web</a>
+      <a href="../checador/">Reloj checador</a>
+      <a href="../programas/">Programas de renta</a>
+      <a href="../apps/">Apps</a>
+      <a href="../herramientas/">Herramientas gratis</a>
+    </nav>
+    <p>AGIS Studio, Mazatlán, Sinaloa</p>
+  </div>
+</footer>
+
+<script type="module">
+const WA = "526693823318";
+document.querySelectorAll("[data-wa]").forEach((a) => {
+  a.href = `https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.wa)}`;
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+
+/* Tiras de capturas: las flechas avanzan una captura; el dedo desliza solo */
+const calmado = matchMedia("(prefers-reduced-motion: reduce)");
+document.querySelectorAll(".carrusel").forEach((carrusel) => {
+  const pista = carrusel.querySelector(".pista");
+  const [antes, despues] = carrusel.querySelectorAll(".flechas button");
+  const paso = () => {
+    const [a, b] = pista.children;
+    return b.offsetLeft - a.offsetLeft;
+  };
+  const revisar = () => {
+    const fin = pista.scrollWidth - pista.clientWidth - 2;
+    const alInicio = pista.scrollLeft <= 2;
+    const alFinal = pista.scrollLeft >= fin;
+    if (alInicio && document.activeElement === antes) despues.focus();
+    if (alFinal && document.activeElement === despues) antes.focus();
+    antes.disabled = alInicio;
+    despues.disabled = alFinal;
+  };
+  [antes, despues].forEach((b) => b.addEventListener("click", () => {
+    pista.scrollBy({ left: Number(b.dataset.ir) * paso(), behavior: calmado.matches ? "auto" : "smooth" });
+  }));
+  let cuadro = 0;
+  pista.addEventListener("scroll", () => {
+    cancelAnimationFrame(cuadro);
+    cuadro = requestAnimationFrame(revisar);
+  }, { passive: true });
+  addEventListener("resize", revisar);
+  revisar();
+});
+</script>
+
+</body>
+</html>

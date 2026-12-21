@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15161B">
+<title>Reloj checador con reconocimiento facial · AGIS Studio</title>
+<meta name="description" content="Reloj checador con reconocimiento facial para una o varias sucursales. Tus empleados checan con la cara en una tableta y tú ves quién llegó, quién llegó tarde y quién falta.">
+<meta property="og:title" content="Reloj checador con reconocimiento facial · AGIS Studio">
+<meta property="og:description" content="Tus empleados checan con la cara en una tableta. Tú ves todas tus sucursales desde tu computadora.">
+<meta property="og:image" content="../assets/agis/productos/checador-admin-sucursales.webp">
+<link rel="icon" href="../assets/agis/logo.png">
+<link rel="stylesheet" href="../assets/fuentes/instrument-sans_instrument-serif.css">
+<link rel="stylesheet" href="../assets/fuentes/bricolage-grotesque.css">
+<link rel="stylesheet" href="../assets/agis/sitio.css">
+<style>
+:root {
+  --acero: #1A2026;
+  --acero-brillo: rgb(96 150 190 / .26);
+  --acero-claro: #9CC3E0;       /* acento azul sobre tinta */
+  --coral-hondo: #B5371B;       /* coral legible sobre crema */
+}
+
+figcaption { margin-top: .9rem; font-size: .95rem; color: var(--humo); }
+.franja-clara figcaption { color: var(--gris); }
+.titulo-franja { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3.2rem); }
+.titulo-franja h2 { max-width: 20ch; }
+
+/* ───────── 1. Inicio ───────── */
+.inicio {
+  padding-block: clamp(2rem, 5vw, 4.5rem) clamp(3rem, 7vw, 6rem);
+  background:
+    radial-gradient(90% 80% at 78% 10%, var(--acero-brillo), transparent 70%),
+    var(--acero);
+}
+.inicio .wrap { display: grid; gap: clamp(2rem, 5vw, 3.5rem); align-items: center; }
+.inicio h1 { font-size: clamp(2.4rem, 1.3rem + 3.5vw, 4.1rem); }
+.inicio h1 span { display: block; }
+.inicio .apoyo { margin-block: 1.2rem 1.7rem; color: #D5D9DC; }
+
+.escena { position: relative; padding-bottom: 13%; }
+.escena .ventana { width: 90%; border-top-left-radius: var(--curva); }
+.escena .tableta { position: absolute; right: 0; bottom: 0; width: 35%; rotate: -3deg; }
+
+@media (min-width: 900px) {
+  .inicio .wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .escena .tableta { width: 32%; }
+}
+
+/* ───────── 2. Cómo checa tu gente ───────── */
+.acero { background: var(--acero); }
+.como { border-top-left-radius: var(--curva); }
+.como .wrap { display: grid; gap: clamp(2.2rem, 5vw, 4rem); align-items: center; }
+
+.pasos { list-style: none; padding: 0; display: grid; gap: 1.5rem; counter-reset: paso; }
+.pasos li {
+  counter-increment: paso;
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  gap: .2rem 1rem;
+  align-items: start;
+}
+.pasos li::before {
+  content: counter(paso);
+  grid-row: span 2;
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-size: 3.4rem;
+  line-height: .85;
+  letter-spacing: -.04em;
+  color: var(--coral-hondo);
+}
+.pasos p { color: var(--gris); max-width: 38ch; }
+.remate {
+  margin-top: 1.8rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--raya-clara);
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.1rem + .7vw, 1.6rem);
+  letter-spacing: -.02em;
+  line-height: 1.15;
+  max-width: 24ch;
+}
+
+.dos-tabletas { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.9rem, 3vw, 2rem); align-items: start; max-width: 34rem; margin-inline: auto; }
+.dos-tabletas figure:last-child { margin-top: 22%; }
+.dos-tabletas .tableta { box-shadow: inset 0 0 0 1.5px #3a3b44, 0 1.6rem 3rem -1.4rem rgb(21 22 27 / .55); }
+
+@media (min-width: 900px) {
+  .como .wrap { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .dos-tabletas { order: -1; margin-inline: 0; }
+}
+
+/* ───────── 3. Lo que ves tú ───────── */
+.ves { padding-inline-start: max(var(--canal), (100% - 78rem) / 2); display: grid; gap: clamp(2rem, 4vw, 3rem); }
+.ves-texto { padding-inline-end: var(--canal); }
+.ves-texto h2 { max-width: 14ch; }
+.ves-texto .apoyo { margin-top: 1rem; }
+
+.preguntas { margin: 1.8rem 0 0; display: grid; }
+.preguntas div { padding-block: .95rem; border-top: 1px solid var(--raya); }
+.preguntas dt { font-family: var(--titulo); font-weight: 600; font-size: 1.3rem; letter-spacing: -.02em; line-height: 1.15; }
+.preguntas dd { margin: .25rem 0 0; color: var(--humo); max-width: 40ch; }
+
+.sangre { min-width: 0; }
+.sangre .ventana { border-radius: var(--curva) 0 0 0; }
+.sangre .ventana img { width: 135%; max-width: none; }
+.sangre figcaption { padding-inline-end: var(--canal); }
+
+@media (min-width: 700px) {
+  .sangre .ventana img { width: 100%; }
+}
+@media (min-width: 1000px) {
+  .ves { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); align-items: center; }
+  .ves-texto { padding-inline-end: 0; }
+  .sangre { max-width: 1255px; }
+}
+
+/* ───────── 4. Cada quien ve lo suyo ───────── */
+.papel { display: grid; gap: 1.6rem; padding-block: clamp(1.8rem, 4vw, 3rem); border-top: 1px solid var(--raya-clara); }
+.papel:last-child { padding-bottom: 0; }
+.papel h3 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); letter-spacing: -.03em; line-height: 1.02; }
+.papel .ve { margin-top: .35rem; font-weight: 700; color: var(--coral-hondo); }
+.papel .dice { margin-top: .8rem; color: var(--gris); max-width: 40ch; }
+.papel .datos { align-self: center; max-width: 44ch; font-size: 1.08rem; }
+.papel .laptop { width: min(84%, 27rem); margin-inline: auto; }
+
+@media (min-width: 900px) {
+  .papel { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .papel .laptop { margin-inline: 7% auto; }
+}
+
+/* ───────── 5. Cierre de quincena ───────── */
+.quincena-cuerpo { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+
+.ruta { list-style: none; padding: 0; display: grid; }
+.ruta li { position: relative; padding: 0 0 1.6rem 2rem; }
+.ruta li:last-child { padding-bottom: 0; }
+.ruta li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .4rem;
+  width: .8rem;
+  height: .8rem;
+  border-radius: 50%;
+  background: var(--acero-claro);
+}
+.ruta li::after {
+  content: "";
+  position: absolute;
+  left: calc(.4rem - 1px);
+  top: 1.5rem;
+  bottom: -.1rem;
+  width: 2px;
+  background: var(--raya);
+}
+.ruta li:last-child::before { background: var(--coral); }
+.ruta li:last-child::after { content: none; }
+.ruta h3 { font-size: 1.3rem; }
+.ruta p { margin-top: .3rem; color: var(--humo); max-width: 40ch; }
+
+.quincena-foto .ventana { border-bottom-right-radius: var(--curva); }
+
+.cuentas { margin-top: clamp(2.5rem, 6vw, 4.5rem); padding-top: clamp(1.6rem, 3vw, 2.2rem); border-top: 1px solid var(--raya); display: grid; gap: 1.4rem; }
+.cuentas h3 { max-width: 16ch; }
+.cuentas .datos { gap: .6rem 2.5rem; }
+
+@media (min-width: 700px) {
+  .cuentas .datos { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  .quincena-cuerpo { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .cuentas { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4rem); }
+}
+
+/* ───────── 6. Lo que incluye ───────── */
+.incluye .wrap { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.incluye h2 { max-width: 16ch; }
+.dibujo img { width: 100%; border-radius: 0 var(--curva) 0 0; mix-blend-mode: multiply; }
+
+.garantias { margin: clamp(1.6rem, 3vw, 2.2rem) 0 0; display: grid; gap: 0 2.5rem; }
+.garantias div { padding-block: 1rem; border-top: 1px solid var(--raya-clara); }
+.garantias dt { font-family: var(--titulo); font-weight: 600; font-size: 1.25rem; letter-spacing: -.02em; line-height: 1.15; }
+.garantias dd { margin: .3rem 0 0; color: var(--gris); max-width: 42ch; }
+
+@media (min-width: 620px) {
+  .garantias { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  .incluye .wrap { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+</svg>
+
+<header class="cabeza">
+  <a class="marca" href="../" aria-label="AGIS Studio, inicio"><img src="../assets/agis/logo.png" alt="" width="96" height="96"><span>AGIS STUDIO</span></a>
+  <nav class="secciones" aria-label="Secciones">
+    <a href="../paginas-web/">Páginas web</a>
+    <a href="../checador/" aria-current="page">Reloj checador</a>
+    <a href="../programas/">Programas de renta</a>
+    <a href="../apps/">Apps</a>
+  </nav>
+  <a class="cotizar" data-wa="Hola, me interesa el reloj checador para mi negocio" href="https://wa.me/526693823318"><span class="globo" aria-hidden="true"><svg><use href="#wa"/></svg></span>Cotizar</a>
+</header>
+
+<main>
+
+  <!-- 1. Qué es -->
+  <section class="inicio" aria-labelledby="t-inicio">
+    <div class="wrap">
+      <div>
+        <h1 id="t-inicio"><span>Tu gente checa con la cara.</span> <span>Tú ves todas tus sucursales.</span></h1>
+        <p class="apoyo">Reloj checador con reconocimiento facial para una o varias sucursales. Se checa en una tableta, sin tarjetas ni firmas, y tú ves desde tu computadora quién llegó, quién llegó tarde y quién falta.</p>
+        <div class="acciones">
+          <a class="btn btn-coral" data-wa="Hola, me interesa el reloj checador para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar por WhatsApp</a>
+          <a class="btn btn-borde" href="#como">Ver cómo se checa</a>
+        </div>
+      </div>
+      <div class="escena">
+        <div class="ventana"><img src="../assets/agis/productos/checador-admin-sucursales.webp" width="1255" height="845" fetchpriority="high" alt="Panel del dueño con todas las sucursales: 23 de 31 personas dentro, 3 llegaron tarde, 2 faltan por llegar, el calendario de la quincena y la asistencia de cada sucursal."></div>
+        <div class="tableta"><img src="../assets/agis/productos/checador-pantalla-registrada.webp" width="546" height="806" alt="Pantalla de la tableta con el aviso «Entrada registrada, 8:58 a. m.» y el nombre del empleado."></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Cómo checa tu gente -->
+  <div class="acero">
+    <section class="franja franja-clara como" id="como" aria-labelledby="t-como">
+      <div class="wrap">
+        <div>
+          <div class="titulo-franja">
+            <h2 id="t-como">Checar son tres pasos</h2>
+            <p class="apoyo">Pones una tableta en la sucursal y ahí checa todo tu equipo, a la entrada y a la salida.</p>
+          </div>
+          <ol class="pasos">
+            <li>
+              <h3>Se para frente a la tableta</h3>
+              <p>Pone la cara dentro del óvalo y mira a la cámara.</p>
+            </li>
+            <li>
+              <h3>Gira un poco la cabeza</h3>
+              <p>Así el sistema confirma que es una persona y no una foto.</p>
+            </li>
+            <li>
+              <h3>Toca Entrada o Salida</h3>
+              <p>La tableta le confirma su nombre y la hora, y listo.</p>
+            </li>
+          </ol>
+          <p class="remate">Sin tarjetas y sin firmas. Nadie checa por otro.</p>
+        </div>
+        <div class="dos-tabletas">
+          <figure>
+            <div class="tableta"><img src="../assets/agis/productos/checador-pantalla-rostro.webp" width="546" height="806" loading="lazy" alt="Pantalla de la tableta que dice «Pon tu cara en el óvalo. Mira de frente a la cámara», con los botones Entrada y Salida abajo."></div>
+            <figcaption>Lo que ve tu empleado al llegar.</figcaption>
+          </figure>
+          <figure>
+            <div class="tableta"><img src="../assets/agis/productos/checador-pantalla-registrada.webp" width="546" height="806" loading="lazy" alt="La misma pantalla con una palomita verde y el aviso «Entrada registrada, 8:58 a. m., Jorge Salinas»."></div>
+            <figcaption>Y lo que ve cuando ya quedó su entrada.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. Lo que ves tú -->
+  <section class="franja" aria-labelledby="t-ves">
+    <div class="ves">
+      <div class="ves-texto">
+        <h2 id="t-ves">Abres «Hoy» y ya sabes cómo va el día</h2>
+        <p class="apoyo">Una sola pantalla con todas tus sucursales. Se actualiza sola, no tienes que llamar a nadie para preguntar.</p>
+        <dl class="preguntas">
+          <div>
+            <dt>¿Quién está adentro?</dt>
+            <dd>Cuántos ya entraron de los que tienen turno hoy, en total y en cada sucursal.</dd>
+          </div>
+          <div>
+            <dt>¿Quién llegó tarde?</dt>
+            <dd>Con nombre, con cuántos minutos de retardo y en cuál sucursal.</dd>
+          </div>
+          <div>
+            <dt>¿Quién falta por llegar?</dt>
+            <dd>Los que ya deberían estar y todavía no checan.</dd>
+          </div>
+          <div>
+            <dt>¿Qué me toca resolver?</dt>
+            <dd>Las horas extra por resolver y las últimas marcas, a la vista.</dd>
+          </div>
+        </dl>
+      </div>
+      <figure class="sangre">
+        <div class="ventana"><img src="../assets/agis/productos/checador-admin-sucursales.webp" width="1255" height="845" loading="lazy" alt="Pantalla «Hoy» del dueño: 23 de 31 personas dentro, 3 llegaron tarde, 2 faltan por llegar y 7 horas extra por aprobar; debajo, el calendario de la quincena, las últimas marcas con nombre y hora, y la asistencia de las sucursales Centro, Norte, Sur y Oficina."></div>
+        <figcaption>La pantalla «Hoy» del dueño. Los nombres y números son de ejemplo.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. Varias sucursales -->
+  <section class="franja franja-clara" aria-labelledby="t-papeles">
+    <div class="wrap">
+      <div class="titulo-franja">
+        <h2 id="t-papeles">Varias sucursales, y cada quien ve lo suyo</h2>
+        <p class="apoyo">Funciona igual con una sucursal que con varias. Lo que cambia es qué alcanza a ver cada persona.</p>
+      </div>
+
+      <article class="papel">
+        <div>
+          <h3>Tú, el dueño</h3>
+          <p class="ve">Ves todas las sucursales juntas</p>
+          <p class="dice">Desde tu programa en la computadora, con Windows, das de alta sucursales, encargados y tabletas.</p>
+        </div>
+        <ul class="datos">
+          <li>Puedes poner varias tabletas en una misma sucursal</li>
+          <li>Cada sucursal usa su propia zona horaria</li>
+          <li>Horarios por sucursal o por persona, con tolerancia de retardo</li>
+          <li>Tú decides quién puede checar desde su casa</li>
+        </ul>
+      </article>
+
+      <article class="papel">
+        <div>
+          <h3>La encargada de la sucursal</h3>
+          <p class="ve">Solo ve su sucursal</p>
+          <p class="dice">Tiene su propia pantalla «Hoy» con su gente: quién ya entró, quién llegó tarde, quién no ha llegado y lo que le falta por revisar.</p>
+        </div>
+        <figure>
+          <div class="ventana"><img src="../assets/agis/productos/checador-hoy-sucursal.webp" width="1240" height="828" loading="lazy" alt="Pantalla «Hoy» de la encargada de la Sucursal Norte: 4 de 7 dentro, 2 llegaron tarde, 1 falta por llegar, 5 por revisar, y la lista «Tu gente hoy» con la hora de entrada y el estado de cada persona."></div>
+        </figure>
+      </article>
+
+      <article class="papel">
+        <div>
+          <h3>Quien trabaja desde casa</h3>
+          <p class="ve">Checa desde su laptop</p>
+          <p class="dice">Si tú se lo habilitas, entra al checador en su computadora y toca Entrada al empezar su turno y Salida al terminar.</p>
+        </div>
+        <figure>
+          <div class="laptop"><div class="pantalla"><img src="../assets/agis/productos/checador-home-office.webp" width="844" height="516" loading="lazy" alt="El checador en una laptop, en modo «Home office»: «Hola, Valeria Soto. Toca Entrada para empezar tu turno», con los botones Entrada y Salida."></div></div>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. Cierre de quincena -->
+  <section class="franja" aria-labelledby="t-quincena">
+    <div class="wrap">
+      <div class="titulo-franja">
+        <h2 id="t-quincena">La quincena, de las incidencias al Excel de tu nómina</h2>
+        <p class="apoyo">El checador lleva la cuenta todos los días. Al final de la quincena solo se revisa y se cierra.</p>
+      </div>
+
+      <div class="quincena-cuerpo">
+        <ol class="ruta">
+          <li>
+            <h3>La encargada revisa cada incidencia</h3>
+            <p>Retardo por retardo y falta por falta: la justifica o no, y aprueba o no las horas extra.</p>
+          </li>
+          <li>
+            <h3>Manda la quincena de su sucursal</h3>
+            <p>Cuando termina de revisar, te la envía a ti.</p>
+          </li>
+          <li>
+            <h3>Tú la cierras o la regresas</h3>
+            <p>Si algo no te cuadra, se la devuelves con un comentario para que la corrija.</p>
+          </li>
+          <li>
+            <h3>Baja el archivo para Excel</h3>
+            <p>Al cerrar tienes el resumen por persona, listo para pasarlo a tu nómina.</p>
+          </li>
+        </ol>
+        <figure class="quincena-foto">
+          <div class="ventana"><img src="../assets/agis/productos/checador-por-revisar.webp" width="1255" height="756" loading="lazy" alt="Lista del equipo con columnas de entrada, salida y estado de hoy: dentro, salió, descansa hoy, no ha llegado, aún no entra y vacaciones."></div>
+          <figcaption>Cada persona con su entrada, su salida y cómo va el día.</figcaption>
+        </figure>
+      </div>
+
+      <div class="cuentas">
+        <h3>Las cuentas ya vienen hechas</h3>
+        <ul class="datos">
+          <li>Retardos, faltas y salidas sin checar</li>
+          <li>Horas trabajadas y horas extra</li>
+          <li>Avisos de jornada con los límites de la Ley Federal del Trabajo ya puestos, y los puedes ajustar</li>
+          <li>Vacaciones y días festivos; los oficiales se cargan con un clic</li>
+          <li>Ficha de cada persona con su quincena día por día</li>
+          <li>Horarios con la tolerancia de retardo que tú decidas</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Lo que incluye -->
+  <section class="franja franja-clara incluye" aria-labelledby="t-incluye">
+    <div class="wrap">
+      <figure class="dibujo">
+        <img src="../assets/agis/productos/checador-ilustracion.webp" width="1280" height="720" loading="lazy" alt="Ilustración de una tableta montada en la pared, junto a una planta y un reloj.">
+      </figure>
+      <div>
+        <h2 id="t-incluye">Te lo dejamos instalado y funcionando</h2>
+        <dl class="garantias">
+          <div>
+            <dt>Instalación y configuración incluidas</dt>
+            <dd>Nosotros lo instalamos y lo dejamos configurado para tu negocio.</dd>
+          </div>
+          <div>
+            <dt>Sin internet sigue checando</dt>
+            <dd>Las marcas se guardan en la tableta y se mandan solas cuando vuelve la conexión, sin duplicarse.</dd>
+          </div>
+          <div>
+            <dt>No se guarda la foto de nadie</dt>
+            <dd>Del rostro se guarda una plantilla cifrada, nunca la foto, y a cada empleado se le pide su consentimiento.</dd>
+          </div>
+          <div>
+            <dt>Las marcas no se pueden borrar</dt>
+            <dd>Si hay que corregir una, queda anotado el motivo y quién la corrigió.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="cierre" aria-labelledby="t-cierre">
+    <div class="wrap">
+      <h2 id="t-cierre">¿Lo vemos funcionando en tu negocio?</h2>
+      <p>Cuéntanos cuántas sucursales y cuántos empleados tienes, y te lo cotizamos por WhatsApp.</p>
+      <a class="btn" data-wa="Hola, me interesa el reloj checador para mi negocio. Quiero verlo funcionando y que me lo coticen." href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Escribir por WhatsApp</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <nav aria-label="Secciones del sitio">
+      <a href="../">Inicio</a>
+      <a href="../paginas-web/">Páginas web</a>
+      <a href="../checador/">Reloj checador</a>
+      <a href="../programas/">Programas de renta</a>
+      <a href="../apps/">Apps</a>
+      <a href="../herramientas/">Herramientas gratis</a>
+    </nav>
+    <p>AGIS Studio, Mazatlán, Sinaloa</p>
+  </div>
+</footer>
+
+<script type="module">
+const WA = "526693823318";
+document.querySelectorAll("[data-wa]").forEach((a) => {
+  a.href = `https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.wa)}`;
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+</script>
+
+</body>
+</html>

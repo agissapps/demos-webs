@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15161B">
+<title>Programas para negocios de renta · AGIS Studio</title>
+<meta name="description" content="Programas para negocios que rentan andamios, herramientas o vestidos y trajes. Se instalan en tu computadora con Windows y funcionan sin internet.">
+<meta property="og:title" content="Programas para negocios de renta · AGIS Studio">
+<meta property="og:description" content="Deja la libreta: qué está rentado, quién lo tiene, cuándo regresa y cuánto te deben. Para andamios, herramientas y vestidos.">
+<meta property="og:image" content="../assets/agis/productos/renta-vestidos-catalogo.webp">
+<link rel="icon" href="../assets/agis/logo.png">
+<link rel="stylesheet" href="../assets/fuentes/instrument-sans_instrument-serif.css">
+<link rel="stylesheet" href="../assets/fuentes/bricolage-grotesque.css">
+<link rel="stylesheet" href="../assets/agis/sitio.css">
+<style>
+/* ───────── Colores de cada programa ───────── */
+.de-andamios     { --fondo: #14233B; --brillo: rgb(245 190 30 / .26);  --a: #F5BE1E; --c1: #F5BE1E; --c2: #2B5BA8; }
+.de-herramientas { --fondo: #24262B; --brillo: rgb(242 138 30 / .28);  --a: #F28A1E; --c1: #F28A1E; --c2: #6B6E78; }
+.de-vestidos     { --fondo: #2A1B3F; --brillo: rgb(170 120 240 / .34); --a: #C9A8F5; --c1: #C9A8F5; --c2: #6B3FA0; }
+
+/* ───────── Inicio ───────── */
+.inicio {
+  background:
+    radial-gradient(90% 80% at 78% 10%, rgb(150 110 220 / .28), transparent 70%),
+    #201B2B;
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 6vw, 5rem);
+}
+.inicio .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.8rem, 4vw, 3rem); }
+.inicio .apoyo { margin-top: 1rem; color: #DAD6CC; }
+
+.selector { margin-top: clamp(1.4rem, 3vw, 2.2rem); }
+.selector p { font-weight: 600; color: var(--humo); margin-bottom: .5rem; }
+.selector ul { list-style: none; padding: 0; border-top: 1px solid var(--raya); }
+.selector li { border-bottom: 1px solid var(--raya); }
+.opcion {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1rem;
+  min-height: 4.6rem;
+  padding: .7rem .4rem .7rem 0;
+  text-decoration: none;
+  transition: padding-left .25s var(--suave), background-color .2s ease;
+}
+.opcion:hover, .opcion:focus-visible { padding-left: .8rem; background: rgb(244 241 234 / .06); }
+.opcion .chip {
+  width: .85rem;
+  height: 2.6rem;
+  border-radius: 99px;
+  background: linear-gradient(var(--c1) 0 62%, var(--c2) 62%);
+  box-shadow: 0 0 0 1px rgb(244 241 234 / .3);
+}
+.opcion .que {
+  display: block;
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.15rem);
+  letter-spacing: -.03em;
+  line-height: 1.05;
+}
+.opcion .mas { display: block; margin-top: .2rem; color: var(--humo); font-size: .95rem; }
+.opcion svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--a); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Tres ventanas en cascada; al apuntar a una opción, su programa pasa al frente */
+.cascada { position: relative; aspect-ratio: 1400 / 1000; }
+.cascada .ventana {
+  position: absolute;
+  width: 74%;
+  left: var(--x);
+  top: var(--y);
+  z-index: var(--z);
+  filter: brightness(var(--luz));
+}
+.cascada .v-andamios     { --x: 0%;  --y: 0%;    --z: 1; --luz: .45; }
+.cascada .v-herramientas { --x: 13%; --y: 20.5%; --z: 2; --luz: .65; }
+.cascada .v-vestidos     { --x: 26%; --y: 41%;   --z: 3; --luz: 1; }
+.inicio:has(.opcion.de-andamios:is(:hover, :focus-visible)) .v-andamios,
+.inicio:has(.opcion.de-herramientas:is(:hover, :focus-visible)) .v-herramientas { --x: 26%; --y: 41%; --z: 3; --luz: 1; }
+.inicio:has(.opcion.de-andamios:is(:hover, :focus-visible)) .v-herramientas,
+.inicio:has(.opcion.de-herramientas:is(:hover, :focus-visible)) .v-vestidos { --x: 13%; --y: 20.5%; --z: 2; --luz: .65; }
+.inicio:has(.opcion.de-andamios:is(:hover, :focus-visible)) .v-vestidos,
+.inicio:has(.opcion.de-herramientas:is(:hover, :focus-visible)) .v-andamios { --x: 0%; --y: 0%; --z: 1; --luz: .45; }
+
+@media (min-width: 960px) {
+  .inicio .wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; }
+}
+
+/* ───────── Bloque de cada programa ───────── */
+.programa { scroll-margin-top: 2rem; }
+.programa .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "cabeza" "escena" "lista";
+  gap: clamp(1.5rem, 3vw, 2.4rem);
+}
+.programa .cabeza-p { grid-area: cabeza; }
+.programa .lista { grid-area: lista; display: grid; gap: 1.5rem; align-content: start; justify-items: start; }
+.programa .escena { grid-area: escena; }
+
+.para {
+  margin-top: .6rem;
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.1rem + .7vw, 1.6rem);
+  letter-spacing: -.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.programa .apoyo { margin-top: .9rem; }
+.programa .datos li::before { background: var(--punto, var(--coral)); }
+#andamios     { --punto: #1D3F73; }
+#herramientas { --punto: #F28A1E; }
+#vestidos     { --punto: #6B3FA0; }
+
+/* El escenario: panel con el color del programa y una sola esquina muy redonda */
+.escena {
+  color-scheme: dark;
+  color: var(--blanco);
+  margin-inline: calc(var(--canal) * -1);
+  padding: clamp(1.1rem, 2.4vw, 2rem) var(--canal) clamp(.6rem, 1.4vw, 1rem);
+  background:
+    radial-gradient(90% 80% at 80% 0%, var(--brillo), transparent 70%),
+    var(--fondo);
+}
+#andamios .escena     { border-top-left-radius: var(--curva); }
+#herramientas .escena { border-bottom-right-radius: var(--curva); }
+#vestidos .escena     { border-top-right-radius: var(--curva); }
+
+.botones { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1rem; }
+.botones[hidden] { display: none; }
+.botones button {
+  min-height: 44px;
+  padding: .3rem 1rem;
+  border: 1.5px solid rgb(244 241 234 / .35);
+  border-radius: 99px;
+  background: none;
+  color: var(--blanco);
+  font: 600 .95rem var(--sans);
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.botones button:hover { border-color: var(--blanco); }
+.botones button[aria-pressed="true"] { background: var(--a); border-color: var(--a); color: #15161B; }
+.botones button:focus-visible { outline-color: var(--blanco); }
+
+.pista {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1px 1px 1.2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1px;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.pista::-webkit-scrollbar { display: none; }
+.pista:focus-visible { outline-color: var(--blanco); outline-offset: 2px; }
+.pista > * { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.escena .ventana { box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 1rem 1.6rem -1rem rgb(0 0 0 / .8); }
+.pista figcaption { margin-top: .8rem; color: #DAD6CC; font-size: .98rem; max-width: 62ch; }
+
+@media (min-width: 960px) {
+  .escena { margin-inline: 0; padding-inline: clamp(1.1rem, 2.4vw, 2rem); align-self: start; }
+  #andamios .wrap {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "cabeza escena" "lista escena";
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+  #herramientas .wrap {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "escena cabeza" "escena lista";
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+  /* Vestidos: el texto arriba en dos columnas y el catálogo a todo lo ancho */
+  #vestidos .wrap {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: "cabeza lista" "escena escena";
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+  #vestidos .datos { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+  #vestidos .lista { align-content: end; }
+}
+
+/* ───────── Lo que traen los tres ───────── */
+.comun .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.6rem, 4vw, 3.5rem); }
+.comun .prosa { display: grid; gap: 1rem; align-content: start; }
+.comun .prosa p { max-width: 52ch; color: #DAD6CC; }
+.comun .prosa h2 { margin-bottom: .4rem; }
+.estados { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.estados li { padding: .25rem .8rem; border-radius: 99px; font-weight: 600; font-size: .95rem; background: rgb(244 241 234 / .09); }
+.estados .e-apartada  { color: #F5C451; }
+.estados .e-entregada { color: #8DB8FF; }
+.estados .e-devuelta  { color: #7FD8A0; }
+.estados .e-cancelada { color: var(--humo); }
+.estados .e-atrasada  { color: #FF9082; background: rgb(255 91 58 / .16); }
+.comun .datos { align-content: start; gap: .6rem; }
+@media (min-width: 900px) {
+  .comun .wrap { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+}
+
+/* ───────── ¿Rentas otra cosa? ───────── */
+.otra .wrap { display: grid; gap: 1.2rem; justify-items: start; }
+.otra p { max-width: 50ch; font-size: clamp(1.05rem, 1rem + .4vw, 1.25rem); color: var(--gris); }
+@media (min-width: 900px) {
+  .otra .wrap { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 3rem; }
+  .otra h2 { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cascada .ventana { transition: left .55s var(--suave), top .55s var(--suave), filter .4s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+</svg>
+
+<header class="cabeza">
+  <a class="marca" href="../" aria-label="AGIS Studio, inicio"><img src="../assets/agis/logo.png" alt="" width="96" height="96"><span>AGIS STUDIO</span></a>
+  <nav class="secciones" aria-label="Secciones">
+    <a href="../paginas-web/">Páginas web</a>
+    <a href="../checador/">Reloj checador</a>
+    <a href="../programas/" aria-current="page">Programas de renta</a>
+    <a href="../apps/">Apps</a>
+  </nav>
+  <a class="cotizar" data-wa="Hola, me interesa un programa para mi negocio de renta" href="https://wa.me/526693823318"><span class="globo" aria-hidden="true"><svg><use href="#wa"/></svg></span>Cotizar</a>
+</header>
+
+<main>
+
+  <!-- 1. Inicio -->
+  <section class="inicio" aria-labelledby="t-inicio">
+    <div class="wrap">
+      <div>
+        <h1 id="t-inicio">Deja la libreta.</h1>
+        <p class="apoyo">Programas para negocios de renta. Te dicen qué está rentado, quién lo tiene, cuándo regresa y cuánto te deben.</p>
+
+        <nav class="selector" aria-labelledby="t-selector">
+          <p id="t-selector">¿Qué rentas?</p>
+          <ul>
+            <li><a class="opcion de-andamios" href="#andamios">
+              <span class="chip" aria-hidden="true"></span>
+              <span><span class="que">Rento andamios</span><span class="mas">También tarimas y puntales</span></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </a></li>
+            <li><a class="opcion de-herramientas" href="#herramientas">
+              <span class="chip" aria-hidden="true"></span>
+              <span><span class="que">Rento herramientas</span><span class="mas">Eléctricas, de construcción, de jardinería y más</span></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </a></li>
+            <li><a class="opcion de-vestidos" href="#vestidos">
+              <span class="chip" aria-hidden="true"></span>
+              <span><span class="que">Rento vestidos y trajes</span><span class="mas">XV años, novia, gala, etiqueta y accesorios</span></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="cascada">
+        <div class="ventana v-andamios"><img src="../assets/agis/productos/renta-andamios-inventario.webp" alt="Programa de renta de andamios: inventario con marcos, crucetas, tarimas y sus existencias." width="1400" height="788" loading="lazy"></div>
+        <div class="ventana v-herramientas"><img src="../assets/agis/productos/renta-herramientas-catalogo.webp" alt="Programa de renta de herramientas: catálogo con taladros, sierra, revolvedora y su precio por día." width="1400" height="788" loading="lazy"></div>
+        <div class="ventana v-vestidos"><img src="../assets/agis/productos/renta-vestidos-catalogo.webp" alt="Programa de renta de vestidos y trajes: catálogo con fotos, talla, precio y si cada prenda está disponible, rentada o apartada." width="1400" height="788" fetchpriority="high"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Andamios -->
+  <section class="franja franja-clara programa de-andamios" id="andamios" aria-labelledby="t-andamios">
+    <div class="wrap">
+      <div class="cabeza-p">
+        <h2 id="t-andamios">AndamioRent</h2>
+        <p class="para">Para quien renta andamios, tarimas y puntales.</p>
+        <p class="apoyo">Sabes cuántas piezas tienes en cada obra, hasta qué fecha está pagado y qué regresó bueno, dañado o no regresó.</p>
+      </div>
+
+      <div class="escena" role="group" aria-roledescription="carrusel" aria-label="Pantallas de AndamioRent">
+        <div class="botones" role="group" aria-label="Elegir pantalla de AndamioRent" hidden>
+          <button type="button" aria-pressed="true">Rentas</button>
+          <button type="button" aria-pressed="false">Inventario</button>
+          <button type="button" aria-pressed="false">Inicio</button>
+          <button type="button" aria-pressed="false">Caja</button>
+          <button type="button" aria-pressed="false">Reportes</button>
+        </div>
+        <div class="pista" tabindex="0" role="group" aria-label="Pantallas, desliza para ver más">
+          <figure role="group" aria-roledescription="diapositiva" aria-label="1 de 5: Rentas">
+            <div class="ventana"><img src="../assets/agis/productos/renta-andamios-rentas.webp" alt="Lista de rentas en obra: folio, cliente y obra, material que salió, fecha hasta la que está pagado, total y saldo. Una renta aparece en rojo como periodo vencido hace 3 días, con botones de devolución y renovar." width="1400" height="788" loading="lazy"></div>
+            <figcaption>Rentas por obra. La que ya venció sale en rojo y se renueva con un botón.</figcaption>
+          </figure>
+          <figure role="group" aria-roledescription="diapositiva" aria-label="2 de 5: Inventario">
+            <div class="ventana"><img src="../assets/agis/productos/renta-andamios-inventario.webp" alt="Inventario con dibujo de cada pieza: marco de andamio, cruceta, base niveladora, rueda con freno, cople, escalera, barandal y tarimas. Cada una con su medida, precio por mes, semana y día, y cuántas hay disponibles y en obra." width="1400" height="788" loading="lazy"></div>
+            <figcaption>Cada pieza con su medida, sus tres tarifas y cuántas tienes disponibles y en obra.</figcaption>
+          </figure>
+          <figure role="group" aria-roledescription="diapositiva" aria-label="3 de 5: Inicio">
+            <div class="ventana"><img src="../assets/agis/productos/renta-andamios-inicio.webp" alt="Pantalla de inicio: obras activas, rentas e ingresos del mes, piezas en obra, gráfica de rentas de los últimos 6 meses, últimas rentas y próximos cortes con uno vencido." width="1400" height="788" loading="lazy"></div>
+            <figcaption>El resumen del día: obras activas, piezas en obra y los cortes que vienen.</figcaption>
+          </figure>
+          <figure role="group" aria-roledescription="diapositiva" aria-label="4 de 5: Caja">
+            <div class="ventana"><img src="../assets/agis/productos/renta-andamios-caja.webp" alt="Caja y pagos: cobrado hoy, cobrado este mes, saldo por cobrar y depósitos en resguardo, y debajo la lista de anticipos y pagos con cliente, forma de pago y monto." width="1400" height="788" loading="lazy"></div>
+            <figcaption>Caja: lo cobrado, lo que te deben y los depósitos que tienes en resguardo.</figcaption>
+          </figure>
+          <figure role="group" aria-roledescription="diapositiva" aria-label="5 de 5: Reportes">
+            <div class="ventana"><img src="../assets/agis/productos/renta-andamios-reportes.webp" alt="Reportes: ingresos por mes, gasto de reparación por mes, piezas más rentadas e ingresos por forma de pago." width="1400" height="788" loading="lazy"></div>
+            <figcaption>Reportes de ingresos, gasto de reparación y piezas más rentadas.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="lista">
+        <ul class="datos">
+          <li>Cada pieza con su medida, existencias, depósito por pieza y precio de reposición</li>
+          <li>Tarifa por día, por semana y por mes. El programa calcula sola la combinación más barata para tu cliente</li>
+          <li>Juegos armados de un clic, por ejemplo un cuerpo de andamio con sus marcos, crucetas, coples y tarimas</li>
+          <li>Rentas por obra, con la dirección, el flete de entrega y la fecha hasta la que está pagado</li>
+          <li>Devoluciones parciales y en varias vueltas. Por pieza anotas buenas, dañadas y perdidas, con su cargo</li>
+          <li>Imprime la nota de salida y la nota de devolución con folio</li>
+          <li>Reparación: las piezas dañadas y lo que costó arreglarlas</li>
+        </ul>
+        <a class="btn btn-coral" data-wa="Hola, me interesa el programa para renta de andamios" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar este programa</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Herramientas -->
+  <section class="franja programa de-herramientas" id="herramientas" aria-labelledby="t-herramientas">
+    <div class="wrap">
+      <div class="cabeza-p">
+        <h2 id="t-herramientas">ToolRent</h2>
+        <p class="para">Para quien renta herramientas.</p>
+        <p class="apoyo">Ves qué salió, quién lo trae y cuándo regresa. Si vuelve tarde o dañado, el cargo queda anotado en la devolución.</p>
+      </div>
+
+      <div class="escena" role="group" aria-roledescription="carrusel" aria-label="Pantallas de ToolRent">
+        <div class="botones" role="group" aria-label="Elegir pantalla de ToolRent" hidden>
+          <button type="button" aria-pressed="true">Catálogo</button>
+          <button type="button" aria-pressed="false">Rentas</button>
+          <button type="button" aria-pressed="false">Mantenimiento</button>
+          <button type="button" aria-pressed="false">Inicio</button>
+          <button type="button" aria-pressed="false">Reportes</button>
+        </div>
+        <div class="pista" tabindex="0" role="group" aria-label="Pantallas, desliza para ver más">
+          <figure role="group" aria-roledescription="diapositiva" aria-label="1 de 5: Catálogo">
+            <div class="ventana"><img src="../assets/agis/productos/renta-herramientas-catalogo.webp" alt="Catálogo de herramientas por categoría: taladro, rotomartillo, esmeriladora, sierra circular, martillo demoledor, revolvedora, compresor y generador. Cada una con marca, precio por día y cuántas hay disponibles, fuera o en taller." width="1400" height="788" loading="lazy"></div>
+            <figcaption>El catálogo por categoría: cuántas tienes, cuántas andan fuera y cuáles están en el taller.</figcaption>
+          </figure>
+          <figure role="group" aria-roledescription="diapositiva" aria-label="2 de 5: Rentas">
+            <div class="ventana"><img src="../assets/agis/productos/renta-herramientas-rentas.webp" alt="Lista de rentas: folio, cliente con teléfono, herramientas, fecha de salida y de regreso, total, saldo y estado. Una está marcada en rojo como atrasada con 2 días de atraso." width="1400" height="788" loading="lazy"></div>
+            <figcaption>Las rentas con su folio, su saldo y la atrasada en rojo con los días que lleva.</figcaption>
+          </figure>
+          <figure role="group" aria-roledescription="diapositiva" aria-label="3 de 5: Mantenimiento">
+            <div class="ventana"><img src="../assets/agis/productos/renta-herramientas-mantenimiento.webp" alt="Mantenimiento: piezas en el taller, servicios abiertos y gasto del mes y del año. En la lista, una revolvedora con el motivo, la fecha en que entró, los días que lleva y el costo." width="1400" height="788" loading="lazy"></div>
+            <figcaption>El taller: qué está en servicio, por qué y cuánto cuesta.</figcaption>
+          </figure>
+          <figure role="group" aria-roledescription="diapositiva" aria-label="4 de 5: Inicio">
+            <div class="ventana"><img src="../assets/agis/productos/renta-herramientas-inicio.webp" alt="Pantalla de inicio: rentas activas, rentas e ingresos del mes, piezas en taller, gráfica de rentas de los últimos 6 meses, últimas rentas y próximas devoluciones con una atrasada." width="1400" height="788" loading="lazy"></div>
+            <figcaption>El resumen del día, con las próximas devoluciones a un lado.</figcaption>
+          </figure>
+          <figure role="group" aria-roledescription="diapositiva" aria-label="5 de 5: Reportes">
+            <div class="ventana"><img src="../assets/agis/productos/renta-herramientas-reportes.webp" alt="Reportes: ingresos por mes, gasto de mantenimiento por mes, herramientas que más dejan e ingresos por forma de pago." width="1400" height="788" loading="lazy"></div>
+            <figcaption>Reportes: cuánto entra cada mes y qué herramientas son las que más dejan.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="lista">
+        <ul class="datos">
+          <li>Catálogo por categoría: eléctricas, construcción, jardinería, soldadura, medición, limpieza y manuales</li>
+          <li>Cada herramienta con su marca, sus existencias y su depósito sugerido</li>
+          <li>Tarifa por día y por semana. Aplica la semanal cuando le conviene a tu cliente</li>
+          <li>Las rentas se pueden extender y abonar</li>
+          <li>Al devolver, cargo por días de atraso y cargo por daños</li>
+          <li>Lo que llega dañado pasa solo al taller, con el motivo y el costo del servicio</li>
+          <li>Reportes de ingresos por mes, gasto de mantenimiento, las herramientas que más dejan e ingresos por forma de pago</li>
+        </ul>
+        <a class="btn btn-coral" data-wa="Hola, me interesa el programa para renta de herramientas" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar este programa</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Vestidos y trajes -->
+  <section class="franja franja-clara programa de-vestidos" id="vestidos" aria-labelledby="t-vestidos">
+    <div class="wrap">
+      <div class="cabeza-p">
+        <h2 id="t-vestidos">EleganceRent</h2>
+        <p class="para">Para quien renta vestidos y trajes.</p>
+        <p class="apoyo">Tu catálogo con fotos, y de cada prenda sabes si está disponible, rentada, apartada, en limpieza o en reparación.</p>
+      </div>
+
+      <div class="lista">
+        <ul class="datos">
+          <li>Catálogo con fotos de vestidos, trajes y accesorios, con código automático</li>
+          <li>Categorías: XV años, novia, noche, gala, graduación, etiqueta y casual</li>
+          <li>Talla, color, precio y favoritos</li>
+          <li>Filtros por categoría, talla, color, estado y precio</li>
+          <li>Apartados para un evento futuro</li>
+          <li>Notas en la renta para los ajustes y los datos del evento</li>
+          <li>Reportes de ingresos, por forma de pago y de las prendas más rentadas</li>
+        </ul>
+        <a class="btn btn-coral" data-wa="Hola, me interesa el programa para renta de vestidos y trajes" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar este programa</a>
+      </div>
+
+      <div class="escena" role="group" aria-roledescription="carrusel" aria-label="Pantallas de EleganceRent">
+        <div class="botones" role="group" aria-label="Elegir pantalla de EleganceRent" hidden>
+          <button type="button" aria-pressed="true">Catálogo</button>
+          <button type="button" aria-pressed="false">Inventario</button>
+          <button type="button" aria-pressed="false">Rentas</button>
+          <button type="button" aria-pressed="false">Inicio</button>
+          <button type="button" aria-pressed="false">Caja</button>
+        </div>
+        <div class="pista" tabindex="0" role="group" aria-label="Pantallas, desliza para ver más">
+          <figure role="group" aria-roledescription="diapositiva" aria-label="1 de 5: Catálogo">
+            <div class="ventana"><img src="../assets/agis/productos/renta-vestidos-catalogo.webp" alt="Catálogo con fotos de vestidos y trajes: cada prenda con código, talla, color, precio por renta y si está disponible, rentada o apartada. A la izquierda, filtros por categoría, talla, color, estado y precio." width="1400" height="788" loading="lazy"></div>
+            <figcaption>El catálogo con fotos. Filtras por categoría, talla, color, estado y precio.</figcaption>
+          </figure>
+          <figure role="group" aria-roledescription="diapositiva" aria-label="2 de 5: Inventario">
+            <div class="ventana"><img src="../assets/agis/productos/renta-vestidos-inventario.webp" alt="Inventario en lista: cada prenda con foto, código, categoría, talla, color, precio y un menú para cambiar su estado. Arriba, cuántas hay disponibles, rentadas, apartadas, en limpieza y en reparación." width="1400" height="788" loading="lazy"></div>
+            <figcaption>El inventario en lista, para cambiar el estado de una prenda en un momento.</figcaption>
+          </figure>
+          <figure role="group" aria-roledescription="diapositiva" aria-label="3 de 5: Rentas">
+            <div class="ventana"><img src="../assets/agis/productos/renta-vestidos-rentas.webp" alt="Lista de rentas: folio, cliente con teléfono, prenda, fecha de entrega y de devolución, total, saldo y estado, con botón para devolver." width="1400" height="788" loading="lazy"></div>
+            <figcaption>Las rentas: quién trae cada prenda, cuándo la entregaste y cuándo regresa.</figcaption>
+          </figure>
+          <figure role="group" aria-roledescription="diapositiva" aria-label="4 de 5: Inicio">
+            <div class="ventana"><img src="../assets/agis/productos/renta-vestidos-inicio.webp" alt="Pantalla de inicio: rentas activas, rentas e ingresos del mes, inventario disponible, gráfica de rentas de los últimos 6 meses, últimas rentas y próximas devoluciones." width="1400" height="788" loading="lazy"></div>
+            <figcaption>El resumen del día, con las devoluciones que vienen.</figcaption>
+          </figure>
+          <figure role="group" aria-roledescription="diapositiva" aria-label="5 de 5: Caja">
+            <div class="ventana"><img src="../assets/agis/productos/renta-vestidos-caja.webp" alt="Caja y pagos: cobrado hoy, cobrado este mes, saldo por cobrar y depósitos en garantía, y la lista de anticipos y pagos con cliente, forma de pago y monto." width="1400" height="788" loading="lazy"></div>
+            <figcaption>Caja: anticipos, pagos y depósitos en garantía.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Lo que traen los tres -->
+  <section class="franja comun" aria-labelledby="t-comun">
+    <div class="wrap">
+      <div class="prosa">
+        <h2 id="t-comun">Lo que traen los tres</h2>
+        <p>Los tres están hechos sobre la misma base. Son programas para computadora con Windows: se instalan con un instalador y dejan su acceso directo en el escritorio.</p>
+        <p>Funcionan sin internet y tus datos se quedan en tu computadora. Cuando quieras, guardas un respaldo y lo recuperas después.</p>
+        <p>Les pones el nombre de tu negocio, tu lema, tu teléfono y tu dirección. La licencia es por computadora.</p>
+        <p>Cada renta lleva su folio automático y su estado:</p>
+        <ul class="estados">
+          <li class="e-apartada">Apartada</li>
+          <li class="e-entregada">Entregada</li>
+          <li class="e-devuelta">Devuelta</li>
+          <li class="e-cancelada">Cancelada</li>
+          <li class="e-atrasada">Atrasada, en rojo y con los días de atraso</li>
+        </ul>
+      </div>
+      <ul class="datos">
+        <li>Pagos en efectivo, tarjeta o transferencia</li>
+        <li>Anticipos, abonos y saldo pendiente</li>
+        <li>Depósito en garantía por renta</li>
+        <li>Caja: cobrado hoy, cobrado este mes, saldo por cobrar y depósitos en resguardo</li>
+        <li>Pantalla de inicio con resumen, gráfica de rentas de los últimos 6 meses, últimas rentas y próximas devoluciones</li>
+        <li>Clientes con sus datos e identificación</li>
+        <li>Reportes</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. ¿Rentas otra cosa? -->
+  <section class="franja franja-clara otra" aria-labelledby="t-otra">
+    <div class="wrap">
+      <h2 id="t-otra">¿Rentas otra cosa?</h2>
+      <p>Si rentas sillas y mesas, equipo o cualquier otra cosa, escríbenos. Lo platicamos por WhatsApp y vemos si alguno de los tres se adapta a tu negocio.</p>
+      <a class="btn btn-borde" data-wa="Hola, rento otra cosa y quiero saber si alguno de sus programas de renta se adapta a mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Platicarlo por WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="cierre" aria-labelledby="t-cierre">
+    <div class="wrap">
+      <h2 id="t-cierre">Dinos qué rentas y te cotizamos.</h2>
+      <p>Escríbenos por WhatsApp. Resolvemos tus dudas antes de que decidas.</p>
+      <a class="btn" data-wa="Hola, me interesa un programa para mi negocio de renta" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar por WhatsApp</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <nav aria-label="Secciones del sitio">
+      <a href="../">Inicio</a>
+      <a href="../paginas-web/">Páginas web</a>
+      <a href="../checador/">Reloj checador</a>
+      <a href="../programas/">Programas de renta</a>
+      <a href="../apps/">Apps</a>
+      <a href="../herramientas/">Herramientas gratis</a>
+    </nav>
+    <p>AGIS Studio, Mazatlán, Sinaloa</p>
+  </div>
+</footer>
+
+<script type="module">
+const WA = "526693823318";
+document.querySelectorAll("[data-wa]").forEach((a) => {
+  a.href = `https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.wa)}`;
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+
+/* Pantallas de cada programa: los botones mueven la pista; deslizar la pista marca el botón */
+const calmado = matchMedia("(prefers-reduced-motion: reduce)");
+document.querySelectorAll(".escena").forEach((escena) => {
+  const grupo = escena.querySelector(".botones");
+  const botones = [...grupo.querySelectorAll("button")];
+  const pista = escena.querySelector(".pista");
+  const laminas = [...pista.children];
+  if (laminas.length < 2) return;
+  grupo.hidden = false;
+
+  const paso = () => laminas[1].offsetLeft - laminas[0].offsetLeft;
+  const marcar = (i) => botones.forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+
+  botones.forEach((b, n) => b.addEventListener("click", () => {
+    marcar(n);
+    pista.scrollTo({ left: n * paso(), behavior: calmado.matches ? "auto" : "smooth" });
+  }));
+
+  /* Se remarca cuando la pista se asienta, para no parpadear mientras un clic la lleva a su destino */
+  let reposo = 0;
+  pista.addEventListener("scroll", () => {
+    clearTimeout(reposo);
+    reposo = setTimeout(() => {
+      marcar(Math.max(0, Math.min(laminas.length - 1, Math.round(pista.scrollLeft / paso()))));
+    }, 120);
+  }, { passive: true });
+});
+</script>
+
+</body>
+</html>

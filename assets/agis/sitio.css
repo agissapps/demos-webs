@@ -1,0 +1,217 @@
+/* AGIS Studio: estilos compartidos de las secciones (checador, programas, apps, páginas web).
+   La portada (index.html) lleva su propio CSS porque su composición es única. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+:root {
+  --coral: #FF5B3A;
+  --tinta: #15161B;
+  --tinta2: #1E1F26;          /* superficie apenas más clara que la tinta */
+  --blanco: #F4F1EA;
+  --crema: #EFEDE8;
+  --humo: #B9B5AC;            /* texto secundario sobre tinta */
+  --gris: #55524C;            /* texto secundario sobre crema */
+  --raya: rgb(244 241 234 / .14);
+  --raya-clara: rgb(21 22 27 / .14);
+  --wa: #25D366;
+  --canal: clamp(1rem, 4vw, 3.5rem);
+  --curva: clamp(2.5rem, 6vw, 5.5rem);
+  --suave: cubic-bezier(.2, .7, .2, 1);
+  --titulo: "Bricolage Grotesque", system-ui, sans-serif;
+  --sans: "Instrument Sans", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--tinta);
+  color: var(--blanco);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+p, h1, h2, h3, ul, ol, figure { margin: 0; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+
+h1, h2, h3 {
+  font-family: var(--titulo);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.5rem, 1.2rem + 5vw, 5rem); }
+h2 { font-size: clamp(2rem, 1.2rem + 2.8vw, 3.4rem); }
+h3 { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.7rem); letter-spacing: -.02em; line-height: 1.1; }
+
+.wrap { width: min(100% - 2 * var(--canal), 78rem); margin-inline: auto; }
+.apoyo { color: var(--humo); font-size: clamp(1.05rem, 1rem + .4vw, 1.25rem); max-width: 46ch; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ───────── Encabezado común ───────── */
+.cabeza {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding: .6rem var(--canal) 0;
+  background: rgb(21 22 27 / .88);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--raya);
+  color: var(--blanco);
+}
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  margin-bottom: .6rem;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: .08em;
+  font-size: .95rem;
+}
+.marca img { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--blanco); }
+
+.secciones {
+  order: 3;
+  flex-basis: 100%;
+  display: flex;
+  gap: 1.4rem;
+  margin-inline: calc(var(--canal) * -1);
+  padding-inline: var(--canal);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.secciones::-webkit-scrollbar { display: none; }
+.secciones a {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-bottom: .35rem;
+  color: var(--humo);
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.secciones a:hover { color: var(--blanco); }
+.secciones a[aria-current="page"] { color: var(--blanco); }
+.secciones a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 3px;
+  background: var(--coral);
+}
+
+.cotizar {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 46px;
+  margin-bottom: .6rem;
+  padding: .35rem 1.15rem .35rem .4rem;
+  border-radius: 99px;
+  background: var(--coral);
+  color: var(--tinta);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .15s ease;
+}
+.cotizar:hover { background: #ff7153; }
+.cotizar:focus-visible { outline-color: var(--blanco); }
+.cotizar .globo { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--tinta); }
+.cotizar svg { width: 1.2rem; height: 1.2rem; fill: var(--wa); }
+
+@media (min-width: 900px) {
+  .cabeza { flex-wrap: nowrap; padding-top: 0; }
+  .marca, .cotizar { margin-block: .6rem; }
+  .secciones { order: 0; flex-basis: auto; margin: 0; padding: 0; gap: clamp(1.2rem, 2.4vw, 2.4rem); align-self: stretch; overflow: visible; }
+}
+
+/* ───────── Botones ───────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 48px;
+  padding: .6rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: 99px;
+  font: 700 1.02rem var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, translate .15s ease, border-color .15s ease;
+}
+.btn:hover { translate: 0 -2px; }
+.btn svg { width: 1.3em; height: 1.3em; flex: none; fill: currentColor; }
+.btn-coral { background: var(--coral); color: var(--tinta); }
+.btn-coral:hover { background: #ff7153; }
+.btn-blanco { background: var(--blanco); color: var(--tinta); }
+.btn-blanco:hover { background: var(--coral); }
+.btn-borde { border-color: rgb(244 241 234 / .4); color: var(--blanco); }
+.btn-borde:hover { border-color: var(--blanco); }
+.acciones { display: flex; flex-wrap: wrap; gap: .7rem; }
+
+/* ───────── Piezas comunes ───────── */
+.franja { padding-block: clamp(3rem, 7vw, 6rem); }
+.franja-clara { background: var(--crema); color: var(--tinta); color-scheme: light; }
+.franja-clara .apoyo { color: var(--gris); }
+.franja-clara .btn-borde { border-color: rgb(21 22 27 / .4); color: var(--tinta); }
+.franja-clara .btn-borde:hover { border-color: var(--tinta); }
+
+/* Lista de datos con punto coral */
+.datos { list-style: none; padding: 0; display: grid; gap: .45rem; }
+.datos li { display: grid; grid-template-columns: 1.1rem 1fr; gap: .55rem; align-items: start; }
+.datos li::before { content: ""; width: .5rem; height: .5rem; margin-top: .55em; border-radius: 50%; background: var(--coral); }
+
+/* Marcos de dispositivo. Dales ancho con CSS propio (width); el alto sale solo. */
+.laptop { position: relative; padding-bottom: 4.2%; }
+.laptop .pantalla { padding: 2%; border-radius: 1.6% / 2.6%; border-end-start-radius: 0; border-end-end-radius: 0; background: #07080A; box-shadow: inset 0 0 0 1.5px #34353d; }
+.laptop .pantalla img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 3px; }
+.laptop::after { content: ""; position: absolute; inset: auto -7% 0 -7%; height: 4.2%; min-height: 8px; border-radius: 0 0 2rem 2rem; background: linear-gradient(#d9dade, #8b8d96); }
+
+.cel { padding: 3.2%; border-radius: 13% / 6.2%; background: #07080A; box-shadow: inset 0 0 0 1.5px #3a3b44, 0 1.5rem 3rem -1rem rgb(0 0 0 / .8); }
+.cel img { width: 100%; aspect-ratio: 390 / 800; object-fit: cover; object-position: top; border-radius: 10.5% / 5%; }
+
+.tableta { padding: 3.4%; border-radius: 8% / 5.6%; background: #07080A; box-shadow: inset 0 0 0 1.5px #3a3b44, 0 1.5rem 3rem -1rem rgb(0 0 0 / .8); }
+.tableta img { width: 100%; border-radius: 5% / 3.4%; }
+
+.ventana { border-radius: .6rem; overflow: hidden; background: #0c0d10; box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 2rem 4rem -1.5rem rgb(0 0 0 / .85); }
+.ventana img { width: 100%; }
+.franja-clara .ventana { box-shadow: 0 0 0 1px var(--raya-clara), 0 2rem 4rem -1.8rem rgb(0 0 0 / .45); }
+
+/* Cierre: llamada a cotizar */
+.cierre { background: var(--coral); color: var(--tinta); color-scheme: light; text-align: center; padding-block: clamp(3rem, 7vw, 5.5rem); }
+.cierre h2 { max-width: 18ch; margin-inline: auto; }
+.cierre p { max-width: 44ch; margin: 1rem auto 1.6rem; font-size: 1.15rem; }
+.cierre .btn { background: var(--tinta); color: var(--blanco); }
+.cierre .btn svg { fill: var(--wa); }
+.cierre :focus-visible { outline-color: var(--tinta); }
+
+/* ───────── Pie común ───────── */
+.pie { padding: 2rem var(--canal) 2.4rem; color: var(--humo); font-size: .95rem; border-top: 1px solid var(--raya); }
+.pie .wrap { width: auto; display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
+.pie nav { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; }
+.pie a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .25em; }
+.pie a:hover { color: var(--blanco); }
