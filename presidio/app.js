@@ -391,10 +391,3 @@ revisarBarra();
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lineas.join('\n'))}`, '_blank', 'noopener');
   });
 }
-
-// ---------- Modo edición de textos: solo con ?editar en la dirección ----------
-if (new URLSearchParams(location.search).has('editar')) {
-  const editor = document.createElement('script');
-  editor.src = 'editar.js';
-  document.body.append(editor);
-}

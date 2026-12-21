@@ -10,6 +10,8 @@
 <meta property="og:description" content="Páginas web, reloj checador, programas de renta y apps para negocios. Hecho en Mazatlán.">
 <meta property="og:image" content="assets/portafolio/barberia-pc.webp">
 <link rel="icon" href="assets/agis/logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/agis/app-192.png">
 <link rel="stylesheet" href="assets/fuentes/instrument-sans_instrument-serif.css">
 <link rel="stylesheet" href="assets/fuentes/bricolage-grotesque.css">
 <style>
@@ -497,6 +499,14 @@ h1 span { display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
 }
+.pie .instalar{grid-column:1 / -1;display:grid;gap:.6rem;justify-items:start;padding-top:1.2rem;border-top:1px solid var(--raya)}
+.pie .instalar p{margin:0}
+.pie .instalar [role=status]:empty{display:none}
+.pie .instalar [role=status]{font-weight:600;color:var(--blanco)}
+.pie .instalar button{font:700 1rem var(--sans);min-height:46px;padding:.5rem 1.3rem;border-radius:99px;background:transparent;color:var(--blanco);border:2px solid rgb(244 241 234/.4);cursor:pointer}
+.pie .instalar button:hover{border-color:var(--blanco)}
+.pie .instalar button:disabled{opacity:.55;cursor:default}
+.pie .descarga{color:inherit;font-size:.9rem;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -630,8 +640,15 @@ h1 span { display: block; }
     <li>Lo hacemos y lo revisas</li>
     <li>Queda funcionando</li>
   </ol>
+  <div class="instalar" data-instalar>
+    <p><b>¿Sin internet?</b> Instala Agistudio como app y verás todas las páginas aunque no haya señal. Necesitas internet sólo una vez, para guardarla.</p>
+    <button type="button" class="btn btn-borde">Instalar app</button>
+    <p role="status" aria-live="polite"></p>
+    <a class="descarga" href="https://github.com/agissapps/demos-webs/releases/download/sin-internet/agistudio-offline.zip" download>¿Sin forma de conectarte? Descarga el ZIP para copiarlo por USB</a>
+  </div>
   <p class="firma"><span>AGIS Studio, Mazatlán, Sinaloa</span></p>
 </footer>
+<script src="assets/instalar.js" defer></script>
 
 <script type="module">
 const tira = document.getElementById('tira');
