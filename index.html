@@ -52,8 +52,6 @@ body {
   grid-template-rows: auto 1fr auto;
   grid-template-columns: minmax(0, 1fr);
   background:
-    radial-gradient(60rem 42rem at 8% -12%, rgb(255 91 58 / .17), transparent 62%),
-    radial-gradient(46rem 34rem at 100% 110%, rgb(255 91 58 / .08), transparent 60%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     var(--tinta);
   background-attachment: fixed;
@@ -62,6 +60,24 @@ body {
   line-height: 1.5;
   overflow-x: clip;
 }
+
+/* Brillo coral que se desplaza despacio detrás de todo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 30rem at 25% 30%, rgb(255 91 58 / .19), transparent 62%),
+    radial-gradient(34rem 26rem at 80% 75%, rgb(255 91 58 / .08), transparent 60%);
+  animation: deriva 28s ease-in-out infinite alternate;
+}
+@keyframes deriva {
+  from { transform: translate3d(-6%, -4%, 0) scale(1); }
+  to   { transform: translate3d(6%, 5%, 0) scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
 
 img { display: block; max-width: 100%; }
 p, h1, h2, ul, ol { margin: 0; }
