@@ -1,5 +1,5 @@
 // Generado por .github/offline/lista-archivos.py. No editar a mano.
-self.VERSION = "dd8e874c7ada";
+self.VERSION = "778417d4b922";
 self.ARCHIVOS = [
 "apps/",
 "arquitecto/estilo.css",
