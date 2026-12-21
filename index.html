@@ -7,8 +7,8 @@
 <meta name="description" content="Desarrollamos apps para Android y iPhone, programas a la medida y páginas web, e instalamos reloj checador con huella. Mira nuestros trabajos y cotiza por WhatsApp.">
 <meta property="og:title" content="AGIS Web Studio · Desarrollo de apps, software y páginas web">
 <meta property="og:description" content="Desarrollamos apps para Android y iPhone, programas a la medida y páginas web, e instalamos reloj checador con huella. Mira nuestros trabajos y cotiza por WhatsApp.">
-<meta property="og:image" content="assets/portafolio/barberia-pc.webp">
-<meta name="theme-color" content="#EFEDE8">
+<meta property="og:image" content="assets/portafolio/presidio-pc.webp">
+<meta name="theme-color" content="#0E0F13">
 <link rel="icon" href="assets/agis/logo.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/agis/app-192.png">
@@ -41,70 +41,61 @@
         </ul>
       </div>
     </nav>
-    <a class="btn btn-tinta" data-wa="Hola, quiero cotizar algo para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true" style="fill:var(--wa)"><use href="#wa"/></svg>Cotizar</a>
+    <a class="btn btn-coral" data-wa="Hola, quiero cotizar algo para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar</a>
   </div>
 </header>
 
 <main id="inicio">
-  <section class="inicio puntos">
+  <section class="hero hero-inicio">
+    <div class="brillos" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap">
-      <div class="inicio-cab">
-        <div>
-          <span class="chip">Desarrollo de software</span>
-          <h1>Apps, programas y páginas web <span class="serif-c">que ya funcionan</span></h1>
-        </div>
-        <div>
-          <p class="sub">Desarrollamos apps para Android y iPhone, programas a la medida y páginas web, e instalamos reloj checador. Estos son algunos de nuestros trabajos.</p>
-          <div class="acciones">
-            <a class="btn btn-coral" data-wa="Hola, quiero cotizar algo para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Pide tu cotización</a>
-          </div>
-        </div>
+      <div class="hero-texto">
+        <span class="esc-chip"><i></i>Desarrollo de software · Mazatlán</span>
+        <h1>Creamos <em>apps</em>, programas y páginas web que sí se usan.</h1>
+        <p>Estos son algunos de nuestros trabajos. Toca cualquiera para verlo.</p>
+        <div class="acciones"><a class="btn btn-coral" data-wa="Hola, quiero cotizar algo para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Pide tu cotización</a><a class="btn btn-claro" href="#servicios">Ver servicios</a></div>
       </div>
-      <ul class="destacados" aria-label="Trabajos destacados">
-        <li class="aparece"><a class="destacado" href="https://archeryjournal.app" target="_blank" rel="noopener" style="--fondo:#dce9f7">
-          <div class="vista tel"><img src="assets/servicios/app-archery.webp" alt="Pantalla de la app Archery Journal" width="560" height="1186"></div>
-          <div class="pie"><span class="tipo">App · Android y iPhone</span><h2>Archery Journal</h2><p>Diario de tiro con arco en cinco idiomas.</p></div>
-        </a></li>
-        <li class="aparece"><a class="destacado" href="https://presidiomazatlan.com" target="_blank" rel="noopener" style="--fondo:#4B533B">
-          <div class="vista pc"><img src="assets/portafolio/presidio-pc.webp" alt="Página web de Presidio Eventos" width="1440" height="900"></div>
-          <div class="pie"><span class="tipo">Página web</span><h2>Presidio Eventos</h2><p>Salón y restaurante para eventos en Mazatlán.</p></div>
-        </a></li>
-        <li class="aparece"><a class="destacado" href="software/" style="--fondo:#e9def0">
-          <div class="vista pc"><img src="assets/servicios/renta-vestidos.webp" alt="Programa EleganceRent para renta de vestidos" width="1400" height="840"></div>
-          <div class="pie"><span class="tipo">Software a la medida</span><h2>EleganceRent</h2><p>Programa para renta de vestidos y trajes.</p></div>
-        </a></li>
-        <li class="aparece"><a class="destacado" href="emprendemaz/probar/" style="--fondo:#dbe7f7">
-          <div class="vista tel"><img src="assets/servicios/app-emprendemaz.webp" alt="Pantalla de la app EmprendeMaz" width="603" height="1311"></div>
-          <div class="pie"><span class="tipo">App</span><h2>EmprendeMaz</h2><p>Ventas y gastos de tu negocio, por voz.</p></div>
-        </a></li>
-      </ul>
+      <div class="escena" data-paralaje>
+        <a class="disp d-renta pc3d" href="software/"><div class="flot"><img src="assets/servicios/renta-vestidos.webp" alt="Programa EleganceRent" width="1400" height="840"><span class="etq">Software · EleganceRent</span></div></a>
+        <a class="disp d-presidio pc3d" href="https://presidiomazatlan.com" target="_blank" rel="noopener"><div class="flot"><img src="assets/portafolio/presidio-pc.webp" alt="Página web de Presidio Eventos" width="1440" height="900"><span class="etq">Web · Presidio Eventos</span></div></a>
+        <a class="disp d-arco tel3d" href="https://archeryjournal.app" target="_blank" rel="noopener"><div class="flot"><img src="assets/servicios/app-archery.webp" alt="App Archery Journal" width="560" height="1186"><span class="etq">App · Archery Journal</span></div></a>
+        <a class="disp d-maz tel3d" href="emprendemaz/probar/"><div class="flot"><img src="assets/servicios/app-emprendemaz.webp" alt="App EmprendeMaz" width="603" height="1311"><span class="etq">App · EmprendeMaz</span></div></a>
+      </div>
     </div>
   </section>
 
-  <!-- Servicios -->
-  <section class="servicios" id="servicios">
+  <div class="cinta " aria-hidden="true"><div class="cinta-mov"><div><span>Apps para Android y iPhone</span><b>✦</b><span>Software a la medida</span><b>✦</b><span>Páginas web</span><b>✦</b><span>Reloj checador</span><b>✦</b><span>Hecho en Mazatlán</span><b>✦</b></div><div><span>Apps para Android y iPhone</span><b>✦</b><span>Software a la medida</span><b>✦</b><span>Páginas web</span><b>✦</b><span>Reloj checador</span><b>✦</b><span>Hecho en Mazatlán</span><b>✦</b></div></div></div>
+
+  <section class="servicios-lineas" id="servicios">
     <div class="wrap">
-      <div class="titulo-sec"><span class="chip" style="justify-self:start">Servicios</span><h2>¿Qué necesita <span class="serif-c">tu negocio</span>?</h2></div>
+      <div class="sec-cab"><span class="kicker">Servicios</span><h2>¿Qué necesita <em>tu negocio</em>?</h2></div>
       <ul>
-        <li><a class="servicio aparece" href="webs/"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Páginas web</h3><p>Para que te encuentren en Google y te escriban por WhatsApp.</p><span class="ir">Ver páginas web →</span></a></li>
-        <li><a class="servicio aparece" href="software/"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8l2 2-2 2M12 12h4"/></svg></div><h3>Desarrollo de software</h3><p>Programas a la medida para controlar rentas, inventario, caja y clientes.</p><span class="ir">Ver programas →</span></a></li>
-        <li><a class="servicio aparece" href="checador/"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Reloj checador</h3><p>Con huella digital. Revisa entradas y salidas desde tu celular.</p><span class="ir">Ver checador →</span></a></li>
-        <li><a class="servicio aparece" href="apps/"><div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Apps</h3><p>Apps para Android y iPhone, publicadas en las tiendas.</p><span class="ir">Ver apps →</span></a></li>
+        <li class="aparece"><a class="linea" href="webs/" style="--c:#FF5B3A">
+          <span class="n">01</span><span class="t">Páginas web</span><span class="d">Para que te encuentren en Google y te escriban por WhatsApp.</span>
+          <img class="prev" src="assets/portafolio/barberia-pc.webp" alt="" loading="lazy"><span class="ar" aria-hidden="true">→</span>
+        </a></li>
+        <li class="aparece"><a class="linea" href="software/" style="--c:#8B5CF6">
+          <span class="n">02</span><span class="t">Desarrollo de software</span><span class="d">Programas a la medida para rentas, inventario, caja y clientes.</span>
+          <img class="prev" src="assets/servicios/renta-herramientas.webp" alt="" loading="lazy"><span class="ar" aria-hidden="true">→</span>
+        </a></li>
+        <li class="aparece"><a class="linea" href="checador/" style="--c:#F5B400">
+          <span class="n">03</span><span class="t">Reloj checador</span><span class="d">Con huella digital. Revisa entradas y salidas desde tu celular.</span>
+          <img class="prev" src="assets/agis/checador.png" alt="" loading="lazy"><span class="ar" aria-hidden="true">→</span>
+        </a></li>
+        <li class="aparece"><a class="linea" href="apps/" style="--c:#10B981">
+          <span class="n">04</span><span class="t">Apps</span><span class="d">Para Android y iPhone, desde la idea hasta la tienda.</span>
+          <img class="prev" src="assets/servicios/app-emprendemaz-cuentas.webp" alt="" loading="lazy"><span class="ar" aria-hidden="true">→</span>
+        </a></li>
       </ul>
     </div>
   </section>
 
-  <!-- Contacto -->
-  <section class="contacto puntos" id="contacto">
+  <section class="cierre">
+    <div class="brillos" aria-hidden="true"><i></i><i></i></div>
     <div class="wrap">
       <h2>¿Tienes un proyecto en mente?</h2>
       <p>Cuéntanos qué necesitas y te pasamos tu cotización sin compromiso.</p>
-      <div class="acciones">
-        <a class="btn btn-tinta" data-wa="Hola, quiero cotizar una página web para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true" style="fill:var(--wa)"><use href="#wa"/></svg>Página web</a>
-        <a class="btn btn-tinta" data-wa="Hola, me interesa un programa a la medida para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true" style="fill:var(--wa)"><use href="#wa"/></svg>Programa</a>
-        <a class="btn btn-tinta" data-wa="Hola, me interesa el checador con huella digital" href="https://wa.me/526693823318"><svg aria-hidden="true" style="fill:var(--wa)"><use href="#wa"/></svg>Reloj checador</a>
-        <a class="btn btn-tinta" data-wa="Hola, tengo una idea de app y me gustaría cotizarla" href="https://wa.me/526693823318"><svg aria-hidden="true" style="fill:var(--wa)"><use href="#wa"/></svg>App</a>
-      </div>
+      <div class="acciones"><a class="btn btn-tinta" data-wa="Hola, quiero cotizar una página web para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Página web</a><a class="btn btn-tinta" data-wa="Hola, me interesa un programa a la medida para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Programa</a><a class="btn btn-tinta" data-wa="Hola, me interesa el checador con huella digital" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Reloj checador</a><a class="btn btn-tinta" data-wa="Hola, tengo una idea de app y me gustaría cotizarla" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>App</a></div>
     </div>
   </section>
 </main>
