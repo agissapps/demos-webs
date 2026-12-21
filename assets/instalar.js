@@ -12,11 +12,9 @@
   if (!("serviceWorker" in navigator)) { btn.hidden = true; estado.textContent = "Este navegador no permite guardarla. Ábrela en Chrome."; return; }
 
   const yaGuardada = () => {
-    guardada = true; btn.disabled = false;
-    caja.querySelectorAll(".descarga, .explica").forEach((el) => { el.hidden = true; });
-    if (comoApp()) { btn.hidden = true; estado.textContent = "Lista para verse sin internet."; return; }
-    btn.textContent = "Poner en mi pantalla de inicio";
-    estado.textContent = "¡Listo! Ya se puede ver sin internet en este dispositivo.";
+    // Ya guardada en este dispositivo: se quita toda la sección para no ocupar pantalla.
+    guardada = true;
+    caja.hidden = true;
   };
 
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); aviso = e; });
