@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AGIS Web Studio · Páginas web para negocios</title>
-<meta name="description" content="Hacemos páginas web para negocios locales: se ven perfecto en el celular, te encuentran en Google y tus clientes te escriben directo por WhatsApp. Mira nuestros trabajos y pide tu cotización.">
-<meta property="og:title" content="AGIS Web Studio · Páginas web para negocios">
-<meta property="og:description" content="Páginas web para barberías, consultorios, gimnasios, repostería y más. Pide tu cotización por WhatsApp.">
+<title>AGIS Web Studio · Páginas web, software, checadores y apps</title>
+<meta name="description" content="Páginas web, programas a la medida, reloj checador con huella y apps para negocios en Mazatlán. Mira nuestros trabajos y pide tu cotización por WhatsApp.">
+<meta property="og:title" content="AGIS Web Studio · Páginas web, software, checadores y apps">
+<meta property="og:description" content="Páginas web, programas a la medida, reloj checador con huella y apps para tu negocio. Pide tu cotización por WhatsApp.">
 <meta property="og:image" content="assets/portafolio/barberia-pc.webp">
 <meta name="theme-color" content="#EFEDE8">
 <link rel="icon" href="assets/agis/logo.png">
@@ -167,10 +167,55 @@ section{padding-block:5.5rem}
 .modos-h span{color:var(--gris)}
 @media (max-width:860px){.herramienta .wrap{grid-template-columns:1fr}}
 
+/* Servicios (índice bajo la portada) */
+.servicios{padding-block:0 4.5rem}
+.servicios ul{list-style:none;margin:0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr))}
+.servicio{display:grid;grid-template-rows:auto auto 1fr auto;gap:.6rem;height:100%;text-decoration:none;background:#fff;border:1px solid var(--linea);border-radius:1.6rem;padding:1.5rem;transition:transform .2s ease,box-shadow .2s ease}
+.servicio:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgb(0 0 0/.45)}
+.servicio:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.servicio h3{font-family:var(--sans);font-weight:700;font-size:1.3rem;line-height:1.2}
+.servicio p{margin:0;color:var(--gris);font-size:.98rem}
+.servicio .ir{font-weight:700;color:#d9431f}
+
+/* Encabezado de cada servicio */
+.apartado{padding-block:4.5rem 0;border-top:1px solid var(--linea)}
+.apartado .wrap{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.4rem 1.4rem}
+.apartado .num{font-family:var(--serif);font-size:clamp(3.4rem,2rem + 4vw,6rem);line-height:.9;color:var(--coral)}
+.apartado h2{font-size:clamp(2.6rem,1.4rem + 4vw,5.2rem)}
+.apartado p{grid-column:1/-1;margin:.6rem 0 0;color:var(--gris);font-size:1.15rem;max-width:46rem}
+.apartado.oscuro{background:var(--tinta);color:var(--blanco);border-top:0;padding-bottom:1rem}
+.apartado.oscuro p{color:rgb(244 241 234/.72)}
+.apartado.oscuro + .checador{background:radial-gradient(120% 70% at 100% 100%,#24252C 0%,var(--tinta) 60%)}
+.apartado + section{padding-top:3rem}
+.apartado.blanco{background:var(--blanco)}
+.apartado.blanco + .trabajos{border-top:0}
+
+/* Software */
+.software .programas{list-style:none;margin:0;padding:0;display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,21.5rem),1fr))}
+.software .puntos-sw{list-style:none;padding:0;margin:3rem 0 0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.software .puntos-sw li{background:var(--tinta);color:var(--blanco);border-radius:1.6rem;padding:1.4rem;display:grid;gap:.4rem;align-content:start}
+.software .puntos-sw b{font-size:1.1rem}
+.software .puntos-sw span{color:rgb(244 241 234/.7);font-size:.95rem}
+.software .vitrina .mini-pc{width:100%}
+.software .vitrina .mini-pc img{aspect-ratio:5/3}
+.software .acciones{margin-top:2.4rem}
+
+/* Apps */
+.apps .lista-apps{list-style:none;margin:0;padding:0;display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr))}
+.app{display:grid;grid-template-columns:minmax(0,11rem) 1fr;gap:1.6rem;align-items:center;background:#fff;border:1px solid var(--linea);border-radius:1.6rem;padding:1.6rem;height:100%}
+.app .tel{background:#0B0B0E;border-radius:1.6rem;padding:.4rem;box-shadow:0 20px 34px -18px rgb(0 0 0/.6);transform:rotate(-3deg)}
+.app .tel img{width:100%;height:auto;border-radius:1.25rem;aspect-ratio:560/1186;object-fit:cover;object-position:top}
+.app .info{padding:0}
+@media (max-width:520px){.app{grid-template-columns:1fr}.app .tel{max-width:11rem;margin-inline:auto}}
+.idea-app{margin-top:1.6rem;background:var(--tinta);color:var(--blanco);border-radius:1.6rem;padding:1.8rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
+.idea-app h3{font-size:clamp(1.8rem,1.2rem + 1.6vw,2.6rem)}
+.idea-app p{margin:.4rem 0 0;color:rgb(244 241 234/.72)}
+
 /* Contacto */
 .contacto{background:radial-gradient(120% 80% at 30% 20%,var(--coral2) 0%,var(--coral) 55%,#E84A2A 100%);text-align:center}
 .contacto h2{font-size:clamp(2.6rem,1.2rem + 4.4vw,5rem);max-width:16ch;margin-inline:auto}
 .contacto p{font-size:1.2rem;max-width:40ch;margin:1.2rem auto 2rem}
+.contacto .acciones{justify-content:center}
 footer{padding-block:2.4rem;color:var(--gris);font-size:.95rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
 footer .instalar{flex-basis:100%;display:grid;gap:.6rem;justify-items:start;padding-top:1.2rem;border-top:1px solid var(--linea)}
@@ -201,10 +246,10 @@ footer .descarga{color:inherit;font-size:.9rem;text-underline-offset:3px}
   <div class="wrap">
     <a class="marca" href="#inicio"><img src="assets/agis/logo.png" alt="" width="40" height="40"><span>AGIS WEB STUDIO</span></a>
     <nav class="menu" aria-label="Secciones">
-      <a href="#trabajos">Trabajos</a>
-      <a href="#incluye">Qué incluye</a>
-      <a href="#como">Cómo trabajamos</a>
-      <a href="#checador">Checador</a>
+      <a href="#webs">Páginas web</a>
+      <a href="#software">Software</a>
+      <a href="#reloj-checador">Reloj checador</a>
+      <a href="#apps">Apps</a>
       <div class="herr-menu">
         <button type="button" class="herr-btn" aria-expanded="false" aria-controls="herr-lista">Herramientas <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
         <ul class="herr-lista" id="herr-lista">
@@ -212,9 +257,8 @@ footer .descarga{color:inherit;font-size:.9rem;text-underline-offset:3px}
           <li><a href="herramientas/costeo/"><b>Costeo de platillos</b><span>Cuánto ganas por platillo y qué destacar</span></a></li>
         </ul>
       </div>
-      <a href="emprendemaz/probar/">EmprendeMaz</a>
     </nav>
-    <a class="btn btn-tinta" data-wa="Hola, me interesa una página web para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true" style="fill:var(--wa)"><use href="#wa"/></svg>Cotizar</a>
+    <a class="btn btn-tinta" data-wa="Hola, quiero cotizar algo para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true" style="fill:var(--wa)"><use href="#wa"/></svg>Cotizar</a>
   </div>
 </header>
 
@@ -223,17 +267,17 @@ footer .descarga{color:inherit;font-size:.9rem;text-underline-offset:3px}
   <section class="portada puntos">
     <div class="wrap">
       <div>
-        <span class="chip">Páginas web para negocios</span>
-        <h1>Tu negocio, <span class="serif-c">en línea</span> y a un mensaje de tus clientes</h1>
-        <p class="sub">Hacemos páginas web que se ven perfecto en el celular, te ayudan a aparecer en Google y mandan a tus clientes directo a tu WhatsApp.</p>
+        <span class="chip">Tecnología para tu negocio</span>
+        <h1>Lo que tu negocio <span class="serif-c">necesita</span>, hecho a tu medida</h1>
+        <p class="sub">Páginas web, programas para administrar tu negocio, reloj checador con huella y apps para celular. Todo con el mismo equipo y por WhatsApp.</p>
         <div class="acciones">
-          <a class="btn btn-coral" data-wa="Hola, quiero cotizar una página web para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Pide tu cotización</a>
-          <a class="btn btn-borde" href="#trabajos">Ver trabajos</a>
+          <a class="btn btn-coral" data-wa="Hola, quiero cotizar algo para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Pide tu cotización</a>
+          <a class="btn btn-borde" href="#servicios">Ver servicios</a>
         </div>
         <div class="datos">
-          <div><b>11</b><span>giros de negocio</span></div>
-          <div><b>100%</b><span>adaptadas al celular</span></div>
-          <div><b>1 clic</b><span>para escribirte</span></div>
+          <div><b>4</b><span>servicios en un lugar</span></div>
+          <div><b>13</b><span>páginas de ejemplo</span></div>
+          <div><b>1 clic</b><span>para escribirnos</span></div>
         </div>
       </div>
       <div class="escena" aria-label="Ejemplo de una página nuestra en computadora y celular" role="img">
@@ -249,6 +293,27 @@ footer .descarga{color:inherit;font-size:.9rem;text-underline-offset:3px}
     </div>
   </section>
 
+  <!-- Servicios -->
+  <section class="servicios puntos" id="servicios" aria-label="Nuestros servicios">
+    <div class="wrap">
+      <ul>
+        <li><a class="servicio aparece" href="#webs"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Páginas web</h3><p>Para que te encuentren en Google y te escriban por WhatsApp.</p><span class="ir">Ver ejemplos →</span></a></li>
+        <li><a class="servicio aparece" href="#software"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8l2 2-2 2M12 12h4"/></svg></div><h3>Desarrollo de software</h3><p>Programas a la medida para controlar rentas, inventario, caja y clientes.</p><span class="ir">Ver programas →</span></a></li>
+        <li><a class="servicio aparece" href="#reloj-checador"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Reloj checador</h3><p>Con huella digital. Revisa entradas y salidas desde tu celular.</p><span class="ir">Ver checador →</span></a></li>
+        <li><a class="servicio aparece" href="#apps"><div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Apps</h3><p>Apps para Android y iPhone, publicadas en las tiendas.</p><span class="ir">Ver apps →</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 1. Páginas web -->
+  <div class="apartado blanco" id="webs">
+    <div class="wrap">
+      <span class="num">01</span>
+      <h2>Páginas web</h2>
+      <p>Tu negocio en línea: se ve perfecto en el celular, aparece en Google y tus clientes te escriben directo a tu WhatsApp.</p>
+    </div>
+  </div>
+
   <!-- Trabajos -->
   <section class="trabajos" id="trabajos">
     <div class="wrap">
@@ -263,6 +328,7 @@ footer .descarga{color:inherit;font-size:.9rem;text-underline-offset:3px}
         <button type="button" data-filtro="comida" aria-pressed="false">Comida</button>
         <button type="button" data-filtro="servicios" aria-pressed="false">Servicios</button>
         <button type="button" data-filtro="ventas" aria-pressed="false">Ventas</button>
+        <button type="button" data-filtro="real" aria-pressed="false">Proyectos reales</button>
       </div>
       <ul class="rejilla" id="rejilla"></ul>
     </div>
@@ -303,6 +369,110 @@ footer .descarga{color:inherit;font-size:.9rem;text-underline-offset:3px}
     </div>
   </section>
 
+  <!-- 2. Desarrollo de software -->
+  <div class="apartado" id="software">
+    <div class="wrap">
+      <span class="num">02</span>
+      <h2>Desarrollo de software</h2>
+      <p>Programas a la medida para la computadora de tu negocio: dejas la libreta y el Excel, y sabes al momento qué tienes, qué rentaste y cuánto entró.</p>
+    </div>
+  </div>
+
+  <section class="software">
+    <div class="wrap">
+      <div class="titulo-sec">
+        <span class="chip" style="justify-self:start">Programas que hemos hecho</span>
+        <h3 style="font-size:clamp(2.2rem,1.2rem + 3vw,3.6rem)">Sistemas de <span class="serif-c">renta</span> para tres giros</h3>
+        <p>Cada programa se arma con los pasos de tu negocio. Estos son tres sistemas de renta que ya hicimos; el tuyo puede ser de ventas, inventario, citas o lo que necesites.</p>
+      </div>
+      <ul class="programas">
+        <li class="tarjeta aparece">
+          <div class="vitrina" style="--fondo:#e9def0"><div class="mini-pc"><img src="assets/servicios/renta-vestidos.webp" alt="Pantalla de inicio del programa de renta de vestidos y trajes" width="1400" height="840" loading="lazy"></div></div>
+          <div class="info"><span class="giro">Renta de vestidos y trajes</span><h3>EleganceRent</h3><p>Catálogo con fotos, tallas y colores, rentas activas, próximas devoluciones y caja.</p><ul><li>Catálogo</li><li>Apartados</li><li>Devoluciones</li></ul></div>
+        </li>
+        <li class="tarjeta aparece">
+          <div class="vitrina" style="--fondo:#f6e1cf"><div class="mini-pc"><img src="assets/servicios/renta-herramientas.webp" alt="Pantalla de inicio del programa de renta de herramientas" width="1400" height="840" loading="lazy"></div></div>
+          <div class="info"><span class="giro">Renta de herramientas</span><h3>ToolRent</h3><p>Qué herramienta está rentada, en taller o disponible, rentas atrasadas y mantenimiento.</p><ul><li>Inventario</li><li>Mantenimiento</li><li>Reportes</li></ul></div>
+        </li>
+        <li class="tarjeta aparece">
+          <div class="vitrina" style="--fondo:#dbe4ee"><div class="mini-pc"><img src="assets/servicios/renta-andamios.webp" alt="Pantalla de inicio del programa de renta de andamios" width="1400" height="840" loading="lazy"></div></div>
+          <div class="info"><span class="giro">Renta de andamios</span><h3>AndamioRent</h3><p>Piezas en cada obra, cortes por periodo, clientes constructores y reparaciones.</p><ul><li>Obras</li><li>Cortes</li><li>Clientes</li></ul></div>
+        </li>
+      </ul>
+      <ul class="puntos-sw">
+        <li class="aparece"><b>Hecho a tu medida</b><span>Tus pasos, tus nombres y tus reportes. Nada de adaptarte a un programa genérico.</span></li>
+        <li class="aparece"><b>En tu computadora</b><span>Se instala en la computadora de tu negocio y trabaja aunque se caiga el internet.</span></li>
+        <li class="aparece"><b>Fácil de usar</b><span>Pantallas claras para que cualquiera de tu equipo lo aprenda rápido.</span></li>
+        <li class="aparece"><b>Te acompañamos</b><span>Lo instalamos, te enseñamos a usarlo y le hacemos los cambios que vayas necesitando.</span></li>
+      </ul>
+      <div class="acciones">
+        <a class="btn btn-coral" data-wa="Hola, me interesa un programa a la medida para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar mi programa</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Reloj checador -->
+  <div class="apartado oscuro" id="reloj-checador">
+    <div class="wrap">
+      <span class="num">03</span>
+      <h2>Reloj checador</h2>
+    </div>
+  </div>
+
+  <!-- Checador -->
+  <section class="checador" id="checador">
+    <div class="wrap">
+      <div>
+        <div class="titulo-sec" style="margin-bottom:1.8rem">
+          <span class="chip" style="justify-self:start">Instalación incluida</span>
+          <h2>Checador con <span class="serif-c">huella digital</span></h2>
+          <p>Tus empleados registran su entrada y salida en segundos, y tú lo revisas desde tu celular, estés donde estés.</p>
+        </div>
+        <ul>
+          <li>Registro con huella o con clave</li>
+          <li>Consulta de asistencias desde la app</li>
+          <li>Reportes de asistencia</li>
+          <li>Instalación y configuración incluidas</li>
+          <li>30 días de soporte y garantía de 11 meses</li>
+        </ul>
+        <div class="acciones">
+          <a class="btn btn-coral" data-wa="Hola, me interesa el checador con huella digital" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar checador</a>
+        </div>
+      </div>
+      <div class="foto-checador"><img src="assets/agis/checador.png" alt="Checador con lector de huella digital y pantalla" width="620" height="620" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- 4. Apps -->
+  <div class="apartado" id="apps">
+    <div class="wrap">
+      <span class="num">04</span>
+      <h2>Apps</h2>
+      <p>Apps para Android y iPhone, desde la idea hasta publicarlas en Google Play y App Store.</p>
+    </div>
+  </div>
+
+  <section class="apps">
+    <div class="wrap">
+      <ul class="lista-apps">
+        <li class="app aparece">
+          <div class="tel"><img src="assets/servicios/app-emprendemaz.webp" alt="Pantalla de EmprendeMaz con lo que te quedó hoy y el botón para hablar" width="603" height="1311" loading="lazy"></div>
+          <div class="info"><span class="giro">Ventas y gastos por voz</span><h3>EmprendeMaz</h3><p>Le dices lo que vendiste y gastaste, y la app hace las cuentas: cuánto te quedó hoy, en la semana y en el mes.</p><ul><li>Por voz</li><li>Ganancias</li><li>Inventario</li></ul>
+            <div class="botones"><a class="btn btn-tinta" href="emprendemaz/probar/">Pruébala</a></div></div>
+        </li>
+        <li class="app aparece">
+          <div class="tel"><img src="assets/servicios/app-archery.webp" alt="Pantalla del diario de Archery Journal con promedio y sesiones" width="560" height="1186" loading="lazy"></div>
+          <div class="info"><span class="giro">Tiro con arco</span><h3>Archery Journal</h3><p>Diario de entrenamiento: registra cada flecha, mide tu postura con la cámara y mira cómo mejora tu promedio. En cinco idiomas.</p><ul><li>Android</li><li>iPhone</li><li>Estadísticas</li></ul>
+            <div class="botones"><a class="btn btn-tinta" href="https://archeryjournal.app" target="_blank" rel="noopener">Ver la app</a></div></div>
+        </li>
+      </ul>
+      <div class="idea-app aparece">
+        <div><h3>¿Tienes una idea de app?</h3><p>Platícanos qué quieres que haga y te decimos cómo se puede armar.</p></div>
+        <a class="btn btn-coral" data-wa="Hola, tengo una idea de app y me gustaría cotizarla" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Cuéntanos tu idea</a>
+      </div>
+    </div>
+  </section>
+
   <!-- Herramientas -->
   <section class="herramienta" id="herramientas">
     <div class="wrap">
@@ -324,43 +494,25 @@ footer .descarga{color:inherit;font-size:.9rem;text-underline-offset:3px}
     </div>
   </section>
 
-  <!-- Checador -->
-  <section class="checador" id="checador">
-    <div class="wrap">
-      <div>
-        <div class="titulo-sec" style="margin-bottom:1.8rem">
-          <span class="chip" style="justify-self:start">También instalamos</span>
-          <h2>Checador con <span class="serif-c">huella digital</span></h2>
-          <p>Tus empleados registran su entrada y salida en segundos, y tú lo revisas desde tu celular, estés donde estés.</p>
-        </div>
-        <ul>
-          <li>Registro con huella o con clave</li>
-          <li>Consulta de asistencias desde la app</li>
-          <li>Reportes de asistencia</li>
-          <li>Instalación y configuración incluidas</li>
-          <li>30 días de soporte y garantía de 11 meses</li>
-        </ul>
-        <div class="acciones">
-          <a class="btn btn-coral" data-wa="Hola, me interesa el checador con huella digital" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar checador</a>
-        </div>
-      </div>
-      <div class="foto-checador"><img src="assets/agis/checador.png" alt="Checador con lector de huella digital y pantalla" width="620" height="620" loading="lazy"></div>
-    </div>
-  </section>
-
   <!-- Contacto -->
   <section class="contacto puntos" id="contacto">
     <div class="wrap">
-      <h2>¿Listo para tener tu página?</h2>
-      <p>Cuéntanos de tu negocio y te pasamos tu cotización sin compromiso. Cada página se cotiza según lo que necesitas.</p>
-      <a class="btn btn-tinta" data-wa="Hola, quiero cotizar una página web para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true" style="fill:var(--wa)"><use href="#wa"/></svg>Mándanos mensaje</a>    </div>
+      <h2>¿Qué necesita tu negocio?</h2>
+      <p>Cuéntanos y te pasamos tu cotización sin compromiso. Cada proyecto se cotiza según lo que necesitas.</p>
+      <div class="acciones">
+        <a class="btn btn-tinta" data-wa="Hola, quiero cotizar una página web para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true" style="fill:var(--wa)"><use href="#wa"/></svg>Página web</a>
+        <a class="btn btn-tinta" data-wa="Hola, me interesa un programa a la medida para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true" style="fill:var(--wa)"><use href="#wa"/></svg>Programa</a>
+        <a class="btn btn-tinta" data-wa="Hola, me interesa el checador con huella digital" href="https://wa.me/526693823318"><svg aria-hidden="true" style="fill:var(--wa)"><use href="#wa"/></svg>Reloj checador</a>
+        <a class="btn btn-tinta" data-wa="Hola, tengo una idea de app y me gustaría cotizarla" href="https://wa.me/526693823318"><svg aria-hidden="true" style="fill:var(--wa)"><use href="#wa"/></svg>App</a>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
     <a class="marca" href="#inicio"><img src="assets/agis/logo.png" alt="" width="40" height="40"><span>AGIS WEB STUDIO</span></a>
-    <p style="margin:0">Las páginas de ejemplo usan nombres, precios y datos de contacto ficticios.</p>
+    <p style="margin:0">Las páginas de ejemplo usan nombres, precios y datos de contacto ficticios, salvo los proyectos reales (Presidio y Archery Journal).</p>
     <div class="instalar" data-instalar>
       <p><b>¿Sin internet?</b> Instala Agistudio como app y verás todas las páginas aunque no haya señal. Necesitas internet sólo una vez, para guardarla.</p>
       <button type="button" class="btn btn-tinta">Instalar app</button>
@@ -370,7 +522,7 @@ footer .descarga{color:inherit;font-size:.9rem;text-underline-offset:3px}
   </div>
 </footer>
 
-<a class="flotante" data-wa="Hola, me interesa una página web para mi negocio" href="https://wa.me/526693823318" aria-label="Escríbenos por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+<a class="flotante" data-wa="Hola, quiero cotizar algo para mi negocio" href="https://wa.me/526693823318" aria-label="Escríbenos por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
 <script>
 const WA = "526693823318";
@@ -393,7 +545,8 @@ const DEMOS = [
   { id: "motos", nombre: "MotoZona", giro: "Motos y taller", grupo: "ventas", fondo: "#2b0d0f", desc: "Catálogo, promociones del mes, citas de servicio, garantías y panel con sesión.", tags: ["Catálogo", "Promociones", "Panel"] },
   { id: "arquitecto", nombre: "Reyes Arquitectura", giro: "Arquitecto", grupo: "servicios", fondo: "#dfe7e4", desc: "Proyectos con filtros, servicios y cotización por WhatsApp.", tags: ["Proyectos", "Servicios", "Cotización"] },
   { id: "eventos", nombre: "Velada Eventos", giro: "Organizador de eventos", grupo: "servicios", fondo: "#3a1d40", desc: "Bodas, XV años y fiestas: paquetes con precios, antes y después del salón y cotización por WhatsApp.", tags: ["Paquetes", "Antes y después", "Cotización"] },
-  { id: "presidio", nombre: "Presidio Eventos", giro: "Restaurante para eventos", grupo: "comida", fondo: "#4B533B", desc: "Recorrido por los espacios de la casa, celebraciones con fotos y visita agendada por WhatsApp.", tags: ["Recorrido", "Galería", "Visitas"] },
+  { id: "presidio", nombre: "Presidio Eventos", giro: "Restaurante para eventos", grupo: "comida real", fondo: "#4B533B", desc: "Recorrido por los espacios de la casa, celebraciones con fotos y visita agendada por WhatsApp.", tags: ["Recorrido", "Galería", "Visitas"] },
+  { id: "archery-journal", url: "https://archeryjournal.app", nombre: "Archery Journal", giro: "Página de una app", grupo: "servicios real", fondo: "#dce9f7", desc: "Página real de una app de tiro con arco: qué hace, capturas, descarga en Google Play y App Store, y guías en cinco idiomas.", tags: ["App", "5 idiomas", "Guías"] },
 ];
 
 /* Portada: computadora y celular con la misma web, rotando */
@@ -434,7 +587,7 @@ rejilla.innerHTML = DEMOS.map((d) => `
       <p>${d.desc}</p>
       <ul>${d.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
       <div class="botones">
-        <a class="btn btn-tinta" href="${d.id}/">Ver página</a>
+        <a class="btn btn-tinta" href="${d.url || d.id + "/"}"${d.url ? ' target="_blank" rel="noopener"' : ""}>Ver página</a>
         <a class="btn btn-borde" href="${enlaceWA(`Hola, me interesa una página como la de ${d.giro.toLowerCase()} (${d.nombre})`)}" target="_blank" rel="noopener">Quiero una así</a>
       </div>
     </div>
@@ -443,7 +596,7 @@ rejilla.innerHTML = DEMOS.map((d) => `
 document.querySelectorAll(".filtros button").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll(".filtros button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
   const f = b.dataset.filtro;
-  rejilla.querySelectorAll(".tarjeta").forEach((t) => { t.hidden = f !== "todos" && t.dataset.grupo !== f; t.classList.add("visto"); });
+  rejilla.querySelectorAll(".tarjeta").forEach((t) => { t.hidden = f !== "todos" && !t.dataset.grupo.split(" ").includes(f); t.classList.add("visto"); });
 }));
 
 /* Aparición al hacer scroll */

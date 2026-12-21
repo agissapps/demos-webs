@@ -513,3 +513,7 @@ img.ajustable.sel{touch-action:none}
 .oferta-web ul{margin:0 0 1.2rem;padding-left:1.2rem;display:grid;gap:.3rem;font-weight:600}
 .oferta-botones{display:flex;flex-wrap:wrap;gap:.5rem}
 .oferta-botones svg{width:1.2rem;height:1.2rem;margin-right:.4rem;vertical-align:-.2rem}
+
+/* Enlaces a los servicios de la página principal: en celular se juntan en uno */
+.barra nav .serv-movil{display:none}
+@media (max-width:760px){.barra nav .serv{display:none}.barra nav .serv-movil{display:inline-flex}}
