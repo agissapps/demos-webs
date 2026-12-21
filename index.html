@@ -3,193 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AGIS Web Studio · Páginas web para negocios</title>
-<meta name="description" content="Hacemos páginas web para negocios locales: se ven perfecto en el celular, te encuentran en Google y tus clientes te escriben directo por WhatsApp. Mira nuestros trabajos y pide tu cotización.">
-<meta property="og:title" content="AGIS Web Studio · Páginas web para negocios">
-<meta property="og:description" content="Páginas web para barberías, consultorios, gimnasios, repostería y más. Pide tu cotización por WhatsApp.">
-<meta property="og:image" content="assets/portafolio/barberia-pc.webp">
-<meta name="theme-color" content="#EFEDE8">
+<title>AGIS Web Studio · Desarrollo de apps, software y páginas web</title>
+<meta name="description" content="Desarrollamos apps para Android y iPhone, programas a la medida y páginas web, e instalamos reloj checador con huella. Mira nuestros trabajos y cotiza por WhatsApp.">
+<meta property="og:title" content="AGIS Web Studio · Desarrollo de apps, software y páginas web">
+<meta property="og:description" content="Desarrollamos apps para Android y iPhone, programas a la medida y páginas web, e instalamos reloj checador con huella. Mira nuestros trabajos y cotiza por WhatsApp.">
+<meta property="og:image" content="assets/portafolio/presidio-pc.webp">
+<meta name="theme-color" content="#0E0F13">
 <link rel="icon" href="assets/agis/logo.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/agis/app-192.png">
 <link rel="stylesheet" href="assets/fuentes/instrument-sans_instrument-serif.css">
-<style>
-:root{
-  --crema:#EFEDE8; --crema2:#E7E2D9; --tinta:#15161B; --coral:#FF5B3A; --coral2:#FF8E6E;
-  --gris:#55524c; --blanco:#F4F1EA; --linea:rgb(21 22 27/.12); --wa:#25D366;
-  --serif:"Instrument Serif",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
-  color-scheme:light;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:5rem}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--crema);color:var(--tinta);font-family:var(--sans);font-size:1.0625rem;line-height:1.55;overflow-x:clip}
-img{display:block;max-width:100%}
-a{color:inherit}
-.wrap{width:min(100% - 2rem,76rem);margin-inline:auto}
-.puntos{background-image:radial-gradient(rgb(21 22 27/.09) 1.4px,transparent 1.6px);background-size:28px 28px}
-h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1;margin:0}
-.serif-c{color:var(--coral)}
-.chip{display:inline-flex;align-items:center;gap:.5rem;background:var(--tinta);color:var(--blanco);font-weight:700;font-size:.8rem;letter-spacing:.08em;padding:.45rem .95rem;border-radius:999px;text-transform:uppercase}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font:700 1.05rem var(--sans);text-decoration:none;border-radius:999px;padding:.95rem 1.6rem;border:2px solid transparent;transition:transform .15s ease,background .15s ease,box-shadow .15s ease;cursor:pointer}
-.btn:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
-.btn-coral{background:var(--coral);color:var(--tinta);box-shadow:0 14px 30px -14px rgb(200 60 20/.7)}
-.btn-coral:hover{transform:translateY(-2px);background:#ff6c4e}
-.btn-tinta{background:var(--tinta);color:var(--blanco)}
-.btn-tinta:hover{transform:translateY(-2px)}
-.btn-borde{border-color:var(--tinta);color:var(--tinta);background:transparent}
-.btn-borde:hover{background:var(--tinta);color:var(--blanco)}
-.btn svg{width:1.3em;height:1.3em;flex:none}
-
-/* Encabezado */
-header.barra{position:sticky;top:0;z-index:20;background:rgb(239 237 232/.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
-.barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:4.25rem}
-.marca{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-weight:700;letter-spacing:.06em;font-size:.95rem}
-.marca img{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--blanco);box-shadow:inset 0 0 0 1.5px #d8d4cc}
-nav.menu{display:flex;gap:1.6rem}
-nav.menu a{text-decoration:none;font-weight:600;color:var(--gris)}
-nav.menu a:hover{color:var(--tinta)}
-.barra .btn{padding:.6rem 1.1rem;font-size:.95rem}
-@media (max-width:860px){nav.menu{display:none}}
-nav.menu{align-items:center}
-.herr-menu{position:relative}
-.herr-btn{font:inherit;font-weight:600;color:var(--gris);background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;padding:0}
-.herr-btn:hover,.herr-btn[aria-expanded=true]{color:var(--tinta)}
-.herr-btn svg{width:.8rem;height:.8rem;transition:rotate .15s}
-.herr-btn[aria-expanded=true] svg{rotate:180deg}
-.herr-lista{display:none;position:absolute;right:0;top:100%;z-index:30;list-style:none;margin:0;padding:.7rem 0 0;min-width:17rem}
-.herr-lista::before{content:"";position:absolute;inset:.7rem 0 0;background:#fff;border:1px solid var(--linea);border-radius:.8rem;box-shadow:0 18px 40px -16px rgb(0 0 0/.35);z-index:-1}
-.herr-menu:hover .herr-lista,.herr-btn[aria-expanded=true] + .herr-lista{display:block}
-.herr-lista li{position:relative}
-nav.menu .herr-lista a{display:grid;gap:.1rem;padding:.75rem 1rem;color:var(--tinta);border-radius:.6rem;margin:.25rem}
-nav.menu .herr-lista a:hover,nav.menu .herr-lista a:focus-visible{background:#F4F1EA}
-.herr-lista b{font-weight:700}
-.herr-lista span{font-size:.85rem;color:var(--gris);font-weight:400}
-@media (max-width:420px){.marca span{display:none}}
-
-/* Portada */
-.portada{position:relative;padding-block:4rem 5rem;overflow:hidden}
-.portada .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center}
-.portada h1{font-size:clamp(3rem,1.2rem + 5.6vw,6.1rem);margin-top:1.2rem}
-.portada p.sub{font-size:1.25rem;color:var(--gris);max-width:34ch;margin:1.4rem 0 2rem}
-.acciones{display:flex;flex-wrap:wrap;gap:.8rem}
-.datos{display:flex;flex-wrap:wrap;gap:1.6rem 2.4rem;margin-top:2.6rem}
-.datos b{display:block;font-family:var(--serif);font-weight:400;font-size:2.4rem;line-height:1}
-.datos span{color:var(--gris);font-size:.95rem}
-@media (max-width:900px){.portada .wrap{grid-template-columns:1fr}.portada{padding-block:2.5rem 3.5rem}}
-
-/* Dispositivos */
-.escena{position:relative;aspect-ratio:1.15;width:100%;max-width:40rem;margin-inline:auto}
-.escena .circulo{position:absolute;inset:6% 4% 0 12%;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--coral2) 0%,#FF6A45 45%,#F2512F 100%)}
-.escena .anillo{position:absolute;inset:2% 0 -4% 8%;border-radius:50%;border:2px dashed rgb(255 91 58/.45)}
-.laptop{position:absolute;left:0;right:9%;top:16%}
-.laptop .tapa{background:#0B0B0E;border-radius:3.2% / 5%;padding:2.2%;box-shadow:inset 0 0 0 2px #2c2d34,0 40px 60px -30px rgb(0 0 0/.7)}
-.laptop .base{height:clamp(8px,2.4vw,16px);margin:0 -7%;border-radius:0 0 40px 40px;background:linear-gradient(#d4d5da,#8d8f98);box-shadow:0 30px 40px -20px rgb(0 0 0/.6)}
-.pantalla{position:relative;overflow:hidden;background:#111;border-radius:4px}
-.laptop .pantalla{aspect-ratio:16/10}
-.cel{position:absolute;right:0;bottom:2%;width:27%;background:#0B0B0E;border-radius:16% / 7.5%;padding:2.6%;box-shadow:inset 0 0 0 2px #2c2d34,0 30px 50px -20px rgb(0 0 0/.8);transform:rotate(4deg)}
-.cel .pantalla{aspect-ratio:390/844;border-radius:13% / 6%}
-.cel::after{content:"";position:absolute;top:4.2%;left:50%;width:30%;height:3%;border-radius:99px;background:#000;transform:translateX(-50%)}
-.pantalla img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .7s ease}
-.pantalla img.activa{opacity:1}
-.etiqueta-giro{position:absolute;left:4%;bottom:0;transform:rotate(-3deg)}
-.etiqueta-giro .chip{background:var(--blanco);color:var(--tinta);font-size:.9rem;box-shadow:0 14px 30px -16px rgb(0 0 0/.6)}
-@media (prefers-reduced-motion:reduce){.pantalla img{transition:none}}
-
-/* Secciones */
-section{padding-block:5.5rem}
-.titulo-sec{display:grid;gap:1rem;margin-bottom:2.8rem;max-width:44rem}
-.titulo-sec h2{font-size:clamp(2.4rem,1.2rem + 3.6vw,4.2rem)}
-.titulo-sec p{color:var(--gris);font-size:1.15rem;margin:0}
-
-/* Trabajos */
-.trabajos{background:var(--blanco);border-block:1px solid var(--linea)}
-.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
-.filtros button{font:600 .95rem var(--sans);border:1.5px solid var(--linea);background:#fff;color:var(--tinta);padding:.5rem 1rem;border-radius:999px;cursor:pointer}
-.filtros button[aria-pressed="true"]{background:var(--tinta);color:var(--blanco);border-color:var(--tinta)}
-.filtros button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.rejilla{list-style:none;margin:0;padding:0;display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,21.5rem),1fr))}
-.tarjeta{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--linea);border-radius:1.6rem;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
-.tarjeta:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgb(0 0 0/.45)}
-.vitrina{position:relative;padding:1.6rem 1.4rem 1.2rem;background:var(--fondo,var(--crema2))}
-.vitrina .mini-pc{width:86%;background:#0B0B0E;border-radius:10px;padding:2.4%;box-shadow:0 20px 30px -18px rgb(0 0 0/.6)}
-.vitrina .mini-pc img{aspect-ratio:16/10;width:100%;height:auto;object-fit:cover;object-position:top;border-radius:4px}
-.vitrina .mini-cel{position:absolute;right:1.1rem;bottom:.9rem;width:27%;background:#0B0B0E;border-radius:14px;padding:2%;box-shadow:0 16px 26px -12px rgb(0 0 0/.7);transform:rotate(4deg)}
-.vitrina .mini-cel img{aspect-ratio:390/844;width:100%;height:auto;object-fit:cover;object-position:top;border-radius:10px}
-.info{padding:1.3rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
-.info .giro{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
-.info h3{font-size:1.9rem}
-.info p{margin:0;color:var(--gris)}
-.info ul{list-style:none;margin:.2rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
-.info li{font-size:.85rem;font-weight:600;background:var(--crema);border-radius:999px;padding:.3rem .7rem}
-.info .botones{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto;padding-top:.8rem}
-.info .btn{padding:.65rem 1.1rem;font-size:.95rem}
-.tarjeta[hidden]{display:none}
-
-/* Beneficios */
-.beneficios .rej{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
-.beneficio{background:var(--tinta);color:var(--blanco);border-radius:1.6rem;padding:1.6rem;display:grid;gap:.8rem;align-content:start}
-.ico{width:3.4rem;height:3.4rem;border-radius:1rem;background:rgb(255 91 58/.15);display:grid;place-items:center}
-.ico svg{width:1.7rem;height:1.7rem;stroke:var(--coral);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.beneficio h3{font-family:var(--sans);font-weight:700;font-size:1.2rem;line-height:1.25}
-.beneficio p{margin:0;color:rgb(244 241 234/.7);font-size:.98rem}
-
-/* Pasos */
-.pasos{list-style:none;padding:0;margin:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));counter-reset:paso}
-.pasos li{background:#fff;border:1px solid var(--linea);border-radius:1.6rem;padding:1.6rem;counter-increment:paso;position:relative}
-.pasos li::before{content:counter(paso);font-family:var(--serif);font-size:3.6rem;line-height:1;color:var(--coral);display:block;margin-bottom:.6rem}
-.pasos h3{font-family:var(--sans);font-weight:700;font-size:1.2rem;margin-bottom:.4rem}
-.pasos p{margin:0;color:var(--gris)}
-
-/* Checador */
-.checador{background:radial-gradient(120% 70% at 100% 0%,#24252C 0%,var(--tinta) 60%);color:var(--blanco);position:relative;overflow:hidden}
-.checador .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-.checador .titulo-sec p{color:rgb(244 241 234/.72)}
-.checador .chip{background:var(--coral);color:var(--tinta)}
-.checador ul{list-style:none;padding:0;margin:0 0 2rem;display:grid;gap:.7rem}
-.checador li{display:flex;gap:.8rem;align-items:center;font-weight:600}
-.checador li::before{content:"";width:1.4rem;height:1.4rem;flex:none;border-radius:50%;background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315161B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/70% no-repeat}
-.foto-checador{position:relative;display:grid;place-items:center}
-.foto-checador::before{content:"";position:absolute;width:82%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--coral2) 0%,#FF6A45 45%,#F2512F 100%)}
-.foto-checador img{position:relative;width:100%;height:auto;max-width:34rem;filter:drop-shadow(0 30px 30px rgb(80 20 0/.45))}
-.checador .btn-borde{border-color:var(--blanco);color:var(--blanco)}
-.checador .btn-borde:hover{background:var(--blanco);color:var(--tinta)}
-@media (max-width:860px){.checador .wrap{grid-template-columns:1fr}.foto-checador{order:-1}}
-
-/* Herramientas */
-.herramienta{background:#2E5A4C;color:var(--blanco);background-image:linear-gradient(rgb(255 255 255/.12) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.12) 1px,transparent 1px);background-size:96px 96px}
-.herramienta .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
-.herramienta .titulo-sec p{color:rgb(244 241 234/.8)}
-.herramienta .chip{background:var(--blanco);color:var(--tinta)}
-.modos-h{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
-.modos-h li{background:var(--blanco);color:var(--tinta);border-radius:1rem;padding:1.1rem 1.3rem;display:grid;gap:.2rem}
-.modos-h b{font-family:var(--serif);font-weight:400;font-size:1.7rem;line-height:1}
-.modos-h span{color:var(--gris)}
-@media (max-width:860px){.herramienta .wrap{grid-template-columns:1fr}}
-
-/* Contacto */
-.contacto{background:radial-gradient(120% 80% at 30% 20%,var(--coral2) 0%,var(--coral) 55%,#E84A2A 100%);text-align:center}
-.contacto h2{font-size:clamp(2.6rem,1.2rem + 4.4vw,5rem);max-width:16ch;margin-inline:auto}
-.contacto p{font-size:1.2rem;max-width:40ch;margin:1.2rem auto 2rem}
-footer{padding-block:2.4rem;color:var(--gris);font-size:.95rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
-footer .instalar{flex-basis:100%;display:grid;gap:.6rem;justify-items:start;padding-top:1.2rem;border-top:1px solid var(--linea)}
-footer .instalar p{margin:0}
-footer .instalar [role=status]:empty{display:none}
-footer .instalar [role=status]{font-weight:600;color:var(--tinta)}
-footer .descarga{color:inherit;font-size:.9rem;text-underline-offset:3px}
-
-/* Botón flotante */
-.flotante{position:fixed;right:1rem;bottom:1rem;z-index:30;width:3.6rem;height:3.6rem;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 30px -10px rgb(0 0 0/.5);transition:transform .15s ease}
-.flotante:hover{transform:scale(1.07)}
-.flotante:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
-.flotante svg{width:1.9rem;height:1.9rem;fill:#fff}
-
-/* Aparición */
-.aparece{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
-.aparece.visto{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.aparece{opacity:1;transform:none;transition:none}.tarjeta,.btn,.flotante{transition:none}}
-</style>
+<link rel="stylesheet" href="assets/agis.css">
+<script>
+// Enlaces viejos con #sección: llevan a la página nueva de cada servicio
+(() => { const m = { "#trabajos": "webs/", "#webs": "webs/", "#incluye": "webs/#incluye", "#como": "webs/#como", "#herramientas": "webs/#herramientas", "#software": "software/", "#checador": "checador/", "#reloj-checador": "checador/", "#apps": "apps/" }[location.hash]; if (m) location.replace(m); })();
+</script>
 </head>
 <body>
 
@@ -199,12 +27,12 @@ footer .descarga{color:inherit;font-size:.9rem;text-underline-offset:3px}
 
 <header class="barra">
   <div class="wrap">
-    <a class="marca" href="#inicio"><img src="assets/agis/logo.png" alt="" width="40" height="40"><span>AGIS WEB STUDIO</span></a>
-    <nav class="menu" aria-label="Secciones">
-      <a href="#trabajos">Trabajos</a>
-      <a href="#incluye">Qué incluye</a>
-      <a href="#como">Cómo trabajamos</a>
-      <a href="#checador">Checador</a>
+    <a class="marca" href="./"><img src="assets/agis/logo.png" alt="" width="40" height="40"><span>AGIS WEB STUDIO</span></a>
+    <nav class="menu" aria-label="Servicios">
+      <a href="webs/">Páginas web</a>
+      <a href="software/">Software</a>
+      <a href="checador/">Reloj checador</a>
+      <a href="apps/">Apps</a>
       <div class="herr-menu">
         <button type="button" class="herr-btn" aria-expanded="false" aria-controls="herr-lista">Herramientas <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
         <ul class="herr-lista" id="herr-lista">
@@ -212,155 +40,69 @@ footer .descarga{color:inherit;font-size:.9rem;text-underline-offset:3px}
           <li><a href="herramientas/costeo/"><b>Costeo de platillos</b><span>Cuánto ganas por platillo y qué destacar</span></a></li>
         </ul>
       </div>
-      <a href="emprendemaz/probar/">EmprendeMaz</a>
     </nav>
-    <a class="btn btn-tinta" data-wa="Hola, me interesa una página web para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true" style="fill:var(--wa)"><use href="#wa"/></svg>Cotizar</a>
+    <a class="btn btn-coral" data-wa="Hola, quiero cotizar algo para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar</a>
   </div>
 </header>
 
 <main id="inicio">
-  <!-- Portada -->
-  <section class="portada puntos">
+  <section class="hero hero-inicio">
+    <div class="brillos" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap">
-      <div>
-        <span class="chip">Páginas web para negocios</span>
-        <h1>Tu negocio, <span class="serif-c">en línea</span> y a un mensaje de tus clientes</h1>
-        <p class="sub">Hacemos páginas web que se ven perfecto en el celular, te ayudan a aparecer en Google y mandan a tus clientes directo a tu WhatsApp.</p>
-        <div class="acciones">
-          <a class="btn btn-coral" data-wa="Hola, quiero cotizar una página web para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Pide tu cotización</a>
-          <a class="btn btn-borde" href="#trabajos">Ver trabajos</a>
-        </div>
-        <div class="datos">
-          <div><b>11</b><span>giros de negocio</span></div>
-          <div><b>100%</b><span>adaptadas al celular</span></div>
-          <div><b>1 clic</b><span>para escribirte</span></div>
-        </div>
+      <div class="hero-texto">
+        <span class="esc-chip"><i></i>Desarrollo de software · Mazatlán</span>
+        <h1>Creamos <em>apps</em>, programas y páginas web que sí se usan.</h1>
+        <p>Estos son algunos de nuestros trabajos. Toca cualquiera para verlo.</p>
+        <div class="acciones"><a class="btn btn-coral" data-wa="Hola, quiero cotizar algo para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Pide tu cotización</a><a class="btn btn-claro" href="#servicios">Ver servicios</a></div>
       </div>
-      <div class="escena" aria-label="Ejemplo de una página nuestra en computadora y celular" role="img">
-        <div class="anillo" aria-hidden="true"></div>
-        <div class="circulo" aria-hidden="true"></div>
-        <div class="laptop">
-          <div class="tapa"><div class="pantalla" data-carrusel="pc"></div></div>
-          <div class="base"></div>
-        </div>
-        <div class="cel"><div class="pantalla" data-carrusel="cel"></div></div>
-        <div class="etiqueta-giro"><span class="chip" id="giro-actual">Barbería</span></div>
+      <div class="escena" data-paralaje>
+        <a class="disp d-renta pc3d" href="software/"><div class="flot"><img src="assets/servicios/renta-vestidos.webp" alt="Programa EleganceRent" width="1400" height="840"><span class="etq">Software · EleganceRent</span></div></a>
+        <a class="disp d-presidio pc3d" href="https://presidiomazatlan.com" target="_blank" rel="noopener"><div class="flot"><img src="assets/portafolio/presidio-pc.webp" alt="Página web de Presidio Eventos" width="1440" height="900"><span class="etq">Web · Presidio Eventos</span></div></a>
+        <a class="disp d-arco tel3d" href="https://archeryjournal.app" target="_blank" rel="noopener"><div class="flot"><img src="assets/servicios/app-archery.webp" alt="App Archery Journal" width="560" height="1186"><span class="etq">App · Archery Journal</span></div></a>
+        <a class="disp d-maz tel3d" href="emprendemaz/probar/"><div class="flot"><img src="assets/servicios/app-emprendemaz.webp" alt="App EmprendeMaz" width="603" height="1311"><span class="etq">App · EmprendeMaz</span></div></a>
       </div>
     </div>
   </section>
 
-  <!-- Trabajos -->
-  <section class="trabajos" id="trabajos">
-    <div class="wrap">
-      <div class="titulo-sec">
-        <span class="chip" style="justify-self:start">Nuestros trabajos</span>
-        <h2>Así se vería <span class="serif-c">la tuya</span></h2>
-        <p>Cada página lleva los colores y el estilo de su negocio. Ábrelas en tu celular y en la computadora: todas se adaptan solas.</p>
-      </div>
-      <div class="filtros" role="group" aria-label="Filtrar por tipo de negocio">
-        <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
-        <button type="button" data-filtro="salud" aria-pressed="false">Salud y belleza</button>
-        <button type="button" data-filtro="comida" aria-pressed="false">Comida</button>
-        <button type="button" data-filtro="servicios" aria-pressed="false">Servicios</button>
-        <button type="button" data-filtro="ventas" aria-pressed="false">Ventas</button>
-      </div>
-      <ul class="rejilla" id="rejilla"></ul>
-    </div>
-  </section>
+  <div class="cinta " aria-hidden="true"><div class="cinta-mov"><div><span>Apps para Android y iPhone</span><b>✦</b><span>Software a la medida</span><b>✦</b><span>Páginas web</span><b>✦</b><span>Reloj checador</span><b>✦</b><span>Hecho en Mazatlán</span><b>✦</b></div><div><span>Apps para Android y iPhone</span><b>✦</b><span>Software a la medida</span><b>✦</b><span>Páginas web</span><b>✦</b><span>Reloj checador</span><b>✦</b><span>Hecho en Mazatlán</span><b>✦</b></div></div></div>
 
-  <!-- Beneficios -->
-  <section class="beneficios" id="incluye">
+  <section class="servicios-lineas" id="servicios">
     <div class="wrap">
-      <div class="titulo-sec">
-        <span class="chip" style="justify-self:start">Qué incluye</span>
-        <h2>Una página que <span class="serif-c">trabaja</span> por tu negocio</h2>
-        <p>No es solo verse bonito: está pensada para que más gente te encuentre y te escriba.</p>
-      </div>
-      <div class="rej">
-        <article class="beneficio aparece"><div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Se ve perfecto en el celular</h3><p>La mayoría de tus clientes te va a ver desde el teléfono. La diseñamos primero para ahí.</p></article>
-        <article class="beneficio aparece"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.3A8.5 8.5 0 1 1 21 12z"/></svg></div><h3>Pedidos y citas por WhatsApp</h3><p>Botones que abren tu WhatsApp con el mensaje ya escrito: lo que quiere y para cuándo.</p></article>
-        <article class="beneficio aparece"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div><h3>Te encuentran en Google</h3><p>Preparada para que aparezcas cuando buscan lo que vendes en tu ciudad.</p></article>
-        <article class="beneficio aparece"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Tu propio dominio</h3><p>Tu dirección www.tunegocio.com, registrada a tu nombre.</p></article>
-        <article class="beneficio aparece"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><path d="M8 21h8M12 17v4"/><path d="m9 11 2 2 4-4"/></svg></div><h3>Hosting incluido</h3><p>Tu página en línea las 24 horas, sin que tengas que preocuparte por servidores.</p></article>
-        <article class="beneficio aparece"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><h3>Hecha a tu medida</h3><p>Tu menú, tus servicios, tus fotos y tus colores. Nada de plantillas genéricas.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Cómo trabajamos -->
-  <section id="como" style="padding-top:0">
-    <div class="wrap">
-      <div class="titulo-sec">
-        <span class="chip" style="justify-self:start">Cómo trabajamos</span>
-        <h2>De la idea a <span class="serif-c">tu página</span> en cuatro pasos</h2>
-      </div>
-      <ol class="pasos">
-        <li class="aparece"><h3>Platicamos</h3><p>Nos cuentas de tu negocio por WhatsApp y te pasamos tu cotización.</p></li>
-        <li class="aparece"><h3>Diseñamos</h3><p>Armamos tu página con tus fotos, colores, servicios y precios.</p></li>
-        <li class="aparece"><h3>Revisas y ajustamos</h3><p>Te la mostramos y hacemos los cambios que necesites.</p></li>
-        <li class="aparece"><h3>Publicamos</h3><p>La subimos con tu dominio y queda lista para compartir. Pagas la mitad al empezar y la otra mitad al entregar.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- Herramientas -->
-  <section class="herramienta" id="herramientas">
-    <div class="wrap">
-      <div>
-        <div class="titulo-sec" style="margin-bottom:1.6rem">
-          <span class="chip" style="justify-self:start">Herramienta gratis</span>
-          <h2>Arma el menú de tu negocio con código QR</h2>
-          <p>Taquería, sushi, mariscos, comida italiana, botanas, fonda o dulces para fiestas. Pon tus fotos y precios, elige tus colores y descárgalo para imprimir o mandar por WhatsApp.</p>
-        </div>
-        <div class="acciones">
-          <a class="btn btn-coral" href="herramientas/">Armar mi menú</a>
-        </div>
-      </div>
-      <ul class="modos-h">
-        <li><b>Sencillo</b><span>Elige una plantilla, pon foto, nombre y precio. Listo.</span></li>
-        <li><b>Básico</b><span>Secciones, descripciones, horario y un QR a tu WhatsApp.</span></li>
-        <li><b>Avanzado</b><span>Tus colores, tamaño para redes y un QR con tu logo y tu estilo.</span></li>
+      <div class="sec-cab"><span class="kicker">Servicios</span><h2>¿Qué necesita <em>tu negocio</em>?</h2></div>
+      <ul>
+        <li class="aparece"><a class="linea" href="webs/" style="--c:#FF5B3A">
+          <span class="n">01</span><span class="t">Páginas web</span><span class="d">Para que te encuentren en Google y te escriban por WhatsApp.</span>
+          <img class="prev" src="assets/portafolio/barberia-pc.webp" alt="" loading="lazy"><span class="ar" aria-hidden="true">→</span>
+        </a></li>
+        <li class="aparece"><a class="linea" href="software/" style="--c:#8B5CF6">
+          <span class="n">02</span><span class="t">Desarrollo de software</span><span class="d">Programas a la medida para rentas, inventario, caja y clientes.</span>
+          <img class="prev" src="assets/servicios/renta-herramientas.webp" alt="" loading="lazy"><span class="ar" aria-hidden="true">→</span>
+        </a></li>
+        <li class="aparece"><a class="linea" href="checador/" style="--c:#F5B400">
+          <span class="n">03</span><span class="t">Reloj checador</span><span class="d">Con huella digital. Revisa entradas y salidas desde tu celular.</span>
+          <img class="prev" src="assets/agis/checador.png" alt="" loading="lazy"><span class="ar" aria-hidden="true">→</span>
+        </a></li>
+        <li class="aparece"><a class="linea" href="apps/" style="--c:#10B981">
+          <span class="n">04</span><span class="t">Apps</span><span class="d">Para Android y iPhone, desde la idea hasta la tienda.</span>
+          <img class="prev" src="assets/servicios/app-emprendemaz-cuentas.webp" alt="" loading="lazy"><span class="ar" aria-hidden="true">→</span>
+        </a></li>
       </ul>
     </div>
   </section>
 
-  <!-- Checador -->
-  <section class="checador" id="checador">
+  <section class="cierre">
+    <div class="brillos" aria-hidden="true"><i></i><i></i></div>
     <div class="wrap">
-      <div>
-        <div class="titulo-sec" style="margin-bottom:1.8rem">
-          <span class="chip" style="justify-self:start">También instalamos</span>
-          <h2>Checador con <span class="serif-c">huella digital</span></h2>
-          <p>Tus empleados registran su entrada y salida en segundos, y tú lo revisas desde tu celular, estés donde estés.</p>
-        </div>
-        <ul>
-          <li>Registro con huella o con clave</li>
-          <li>Consulta de asistencias desde la app</li>
-          <li>Reportes de asistencia</li>
-          <li>Instalación y configuración incluidas</li>
-          <li>30 días de soporte y garantía de 11 meses</li>
-        </ul>
-        <div class="acciones">
-          <a class="btn btn-coral" data-wa="Hola, me interesa el checador con huella digital" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar checador</a>
-        </div>
-      </div>
-      <div class="foto-checador"><img src="assets/agis/checador.png" alt="Checador con lector de huella digital y pantalla" width="620" height="620" loading="lazy"></div>
+      <h2>¿Tienes un proyecto en mente?</h2>
+      <p>Cuéntanos qué necesitas y te pasamos tu cotización sin compromiso.</p>
+      <div class="acciones"><a class="btn btn-tinta" data-wa="Hola, quiero cotizar una página web para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Página web</a><a class="btn btn-tinta" data-wa="Hola, me interesa un programa a la medida para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Programa</a><a class="btn btn-tinta" data-wa="Hola, me interesa el checador con huella digital" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>Reloj checador</a><a class="btn btn-tinta" data-wa="Hola, tengo una idea de app y me gustaría cotizarla" href="https://wa.me/526693823318"><svg aria-hidden="true"><use href="#wa"/></svg>App</a></div>
     </div>
-  </section>
-
-  <!-- Contacto -->
-  <section class="contacto puntos" id="contacto">
-    <div class="wrap">
-      <h2>¿Listo para tener tu página?</h2>
-      <p>Cuéntanos de tu negocio y te pasamos tu cotización sin compromiso. Cada página se cotiza según lo que necesitas.</p>
-      <a class="btn btn-tinta" data-wa="Hola, quiero cotizar una página web para mi negocio" href="https://wa.me/526693823318"><svg aria-hidden="true" style="fill:var(--wa)"><use href="#wa"/></svg>Mándanos mensaje</a>    </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <a class="marca" href="#inicio"><img src="assets/agis/logo.png" alt="" width="40" height="40"><span>AGIS WEB STUDIO</span></a>
-    <p style="margin:0">Las páginas de ejemplo usan nombres, precios y datos de contacto ficticios.</p>
+    <a class="marca" href="./"><img src="assets/agis/logo.png" alt="" width="40" height="40"><span>AGIS WEB STUDIO</span></a>
     <div class="instalar" data-instalar>
       <p><b>¿Sin internet?</b> Instala Agistudio como app y verás todas las páginas aunque no haya señal. Necesitas internet sólo una vez, para guardarla.</p>
       <button type="button" class="btn btn-tinta">Instalar app</button>
@@ -370,86 +112,9 @@ footer .descarga{color:inherit;font-size:.9rem;text-underline-offset:3px}
   </div>
 </footer>
 
-<a class="flotante" data-wa="Hola, me interesa una página web para mi negocio" href="https://wa.me/526693823318" aria-label="Escríbenos por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+<a class="flotante" data-wa="Hola, quiero cotizar algo para mi negocio" href="https://wa.me/526693823318" aria-label="Escríbenos por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
-<script>
-const WA = "526693823318";
-const enlaceWA = (texto) => `https://wa.me/${WA}?text=${encodeURIComponent(texto)}`;
-document.querySelectorAll("[data-wa]").forEach((a) => {
-  a.href = enlaceWA(a.dataset.wa);
-  a.target = "_blank";
-  a.rel = "noopener";
-});
-
-const DEMOS = [
-  { id: "barberia", nombre: "Navaja Roja", giro: "Barbería", grupo: "salud", fondo: "#2a2321", desc: "Servicios, precios, barberos y horario. El cliente elige y reserva por WhatsApp.", tags: ["Reservas", "Precios", "Equipo"] },
-  { id: "dentista", nombre: "Alba Dental", giro: "Consultorio dental", grupo: "salud", fondo: "#dbe8ec", desc: "Tratamientos, primera visita, antes y después, y botón para agendar cita.", tags: ["Citas", "Tratamientos", "Reseñas"] },
-  { id: "gym", nombre: "Fuerza Norte", giro: "Gimnasio", grupo: "servicios", fondo: "#24203f", desc: "Horario de clases, planes, coaches y clase de prueba gratis.", tags: ["Horarios", "Planes", "Clase gratis"] },
-  { id: "postres", nombre: "Dulce Antojo", giro: "Repostería", grupo: "comida", fondo: "#fbe3c4", desc: "Menú con fotos y carrito: el pedido llega a WhatsApp ya armado.", tags: ["Menú", "Carrito", "Pedidos"] },
-  { id: "unas-belleza", nombre: "Rosé Atelier", giro: "Uñas y belleza", grupo: "salud", fondo: "#f2e4da", desc: "Lista de precios por servicio, galería y reserva por WhatsApp.", tags: ["Precios", "Galería", "Reservas"] },
-  { id: "estetica-canina", nombre: "Patitas Limpias", giro: "Estética canina", grupo: "servicios", fondo: "#f5e8d9", desc: "Baños, cortes y planes por tamaño de perro, con antes y después.", tags: ["Planes", "Antes y después", "Citas"] },
-  { id: "inmobiliaria", nombre: "Almar Residencias", giro: "Inmobiliaria", grupo: "ventas", fondo: "#1f3352", desc: "Propiedades destacadas con fotos y contacto directo con un asesor.", tags: ["Propiedades", "Asesores", "Galería"] },
-  { id: "seminuevos", nombre: "Ruta Segura", giro: "Autos seminuevos", grupo: "ventas", fondo: "#cfe8e1", desc: "Catálogo con filtros y ficha técnica de cada auto.", tags: ["Catálogo", "Filtros", "Fichas"] },
-  { id: "motos", nombre: "MotoZona", giro: "Motos y taller", grupo: "ventas", fondo: "#2b0d0f", desc: "Catálogo, promociones del mes, citas de servicio, garantías y panel con sesión.", tags: ["Catálogo", "Promociones", "Panel"] },
-  { id: "arquitecto", nombre: "Reyes Arquitectura", giro: "Arquitecto", grupo: "servicios", fondo: "#dfe7e4", desc: "Proyectos con filtros, servicios y cotización por WhatsApp.", tags: ["Proyectos", "Servicios", "Cotización"] },
-  { id: "eventos", nombre: "Velada Eventos", giro: "Organizador de eventos", grupo: "servicios", fondo: "#3a1d40", desc: "Bodas, XV años y fiestas: paquetes con precios, antes y después del salón y cotización por WhatsApp.", tags: ["Paquetes", "Antes y después", "Cotización"] },
-  { id: "presidio", nombre: "Presidio Eventos", giro: "Restaurante para eventos", grupo: "comida", fondo: "#4B533B", desc: "Recorrido por los espacios de la casa, celebraciones con fotos y visita agendada por WhatsApp.", tags: ["Recorrido", "Galería", "Visitas"] },
-];
-
-/* Portada: computadora y celular con la misma web, rotando */
-const pc = document.querySelector('[data-carrusel="pc"]');
-const cel = document.querySelector('[data-carrusel="cel"]');
-const giro = document.getElementById("giro-actual");
-const HERO = DEMOS.slice(0, 6);
-HERO.forEach((d, i) => {
-  for (const [cont, suf] of [[pc, "pc"], [cel, "cel"]]) {
-    const img = new Image();
-    img.src = `assets/portafolio/${d.id}-${suf}.webp`;
-    img.alt = "";
-    img.decoding = "async";
-    if (i === 0) { img.className = "activa"; img.fetchPriority = "high"; }
-    cont.append(img);
-  }
-});
-let actual = 0;
-const mover = matchMedia("(prefers-reduced-motion: reduce)");
-setInterval(() => {
-  if (mover.matches || document.hidden) return;
-  actual = (actual + 1) % HERO.length;
-  for (const cont of [pc, cel]) [...cont.children].forEach((img, i) => img.classList.toggle("activa", i === actual));
-  giro.textContent = HERO[actual].giro;
-}, 3200);
-
-/* Trabajos */
-const rejilla = document.getElementById("rejilla");
-rejilla.innerHTML = DEMOS.map((d) => `
-  <li class="tarjeta aparece" data-grupo="${d.grupo}">
-    <div class="vitrina" style="--fondo:${d.fondo}">
-      <div class="mini-pc"><img src="assets/portafolio/${d.id}-pc.webp" alt="Página de ${d.giro.toLowerCase()} en computadora" width="1440" height="900" loading="lazy"></div>
-      <div class="mini-cel"><img src="assets/portafolio/${d.id}-cel.webp" alt="" width="780" height="1688" loading="lazy"></div>
-    </div>
-    <div class="info">
-      <span class="giro">${d.giro}</span>
-      <h3>${d.nombre}</h3>
-      <p>${d.desc}</p>
-      <ul>${d.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
-      <div class="botones">
-        <a class="btn btn-tinta" href="${d.id}/">Ver página</a>
-        <a class="btn btn-borde" href="${enlaceWA(`Hola, me interesa una página como la de ${d.giro.toLowerCase()} (${d.nombre})`)}" target="_blank" rel="noopener">Quiero una así</a>
-      </div>
-    </div>
-  </li>`).join("");
-
-document.querySelectorAll(".filtros button").forEach((b) => b.addEventListener("click", () => {
-  document.querySelectorAll(".filtros button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-  const f = b.dataset.filtro;
-  rejilla.querySelectorAll(".tarjeta").forEach((t) => { t.hidden = f !== "todos" && t.dataset.grupo !== f; t.classList.add("visto"); });
-}));
-
-/* Aparición al hacer scroll */
-const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-document.querySelectorAll(".aparece").forEach((el) => io.observe(el));
-</script>
+<script src="assets/agis.js"></script>
 <script src="assets/herr-menu.js" defer></script>
 <script src="assets/instalar.js" defer></script>
 </body>
