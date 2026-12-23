@@ -1,4 +1,4 @@
-// Botón "Instalar app": guarda todo Agistudio en el dispositivo para verlo sin internet
+// Botón "Descargar página": guarda todo Agistudio en el dispositivo para verlo sin internet
 // y luego ofrece ponerlo en la pantalla de inicio como app.
 (() => {
   const caja = document.querySelector("[data-instalar]");
@@ -7,14 +7,17 @@
   const btn = caja.querySelector("button");
   const estado = caja.querySelector("[role=status]");
   const comoApp = () => matchMedia("(display-mode: standalone)").matches;
-  let aviso = null, guardada = false;
+  let aviso = null, guardada = false, pedida = false;
 
-  if (!("serviceWorker" in navigator)) { btn.hidden = true; estado.textContent = "Este navegador no permite guardarla. Ábrela en Chrome."; return; }
+  if (!("serviceWorker" in navigator)) { btn.hidden = true; return; } // Queda el ZIP
 
   const yaGuardada = () => {
     // Ya guardada en este dispositivo: se quita toda la sección para no ocupar pantalla.
     guardada = true;
-    caja.hidden = true;
+    if (!pedida) { caja.hidden = true; return; }
+    // Recién descargada: primero se confirma y luego se quita.
+    estado.textContent = "¡Listo! Ya se puede ver sin internet en este dispositivo.";
+    setTimeout(() => { caja.hidden = true; }, 8000);
   };
 
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); aviso = e; });
@@ -34,7 +37,7 @@
       else estado.textContent = "Abre el menú ⋮ de Chrome y elige “Instalar app” o “Agregar a pantalla principal”.";
       return;
     }
-    btn.disabled = true;
+    btn.disabled = pedida = true;
     estado.textContent = "Preparando…";
     try {
       const reg = await navigator.serviceWorker.register("sw.js", { scope: "./" });

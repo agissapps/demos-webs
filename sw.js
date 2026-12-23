@@ -1,5 +1,5 @@
 // App de Agistudio: guarda todas las páginas para verlas sin internet.
-// Solo se activa cuando alguien toca "Instalar app" en la página principal.
+// Solo se activa cuando alguien toca "Descargar página" en la página principal.
 importScripts("sw-archivos.js");
 const CACHE = "agistudio-" + self.VERSION;
 const base = self.registration.scope;
