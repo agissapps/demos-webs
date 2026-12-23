@@ -1,6 +1,6 @@
 // Navegación responsiva compartida: popover nativo si los enlaces no caben, fila en línea si caben.
 if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
-  import("https://unpkg.com/@oddbird/popover-polyfill@0.4.4/dist/popover.min.js");
+  import("./libs/popover.min.js");
 }
 
 const isOpen = (el) => {

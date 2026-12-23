@@ -1,5 +1,5 @@
 // App de Agistudio: guarda todas las páginas para verlas sin internet.
-// Solo se activa cuando alguien toca "Descargar página" en la página principal.
+// Solo se activa cuando alguien toca "Instalar aplicación" en la página principal.
 importScripts("sw-archivos.js");
 const CACHE = "agistudio-" + self.VERSION;
 const base = self.registration.scope;
@@ -61,8 +61,10 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET" || !req.url.startsWith(base)) return;
   if (req.mode === "navigate") {
-    // Páginas: con internet se ve lo más nuevo; sin internet, lo guardado.
-    e.respondWith(fetch(req).catch(async () => (await desdeCache(req)) || Response.error()));
+    // Páginas: con internet se ve lo más nuevo; sin internet, o si la señal tarda más de 3 segundos, lo guardado.
+    const red = fetch(req);
+    const prisa = new Promise((_, no) => setTimeout(no, 3000));
+    e.respondWith(Promise.race([red, prisa]).catch(async () => (await desdeCache(req)) || red.catch(() => Response.error())));
     return;
   }
   e.respondWith((async () => {

@@ -391,3 +391,6 @@ revisarBarra();
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lineas.join('\n'))}`, '_blank', 'noopener');
   });
 }
+
+/* Sin internet no hay mapa de Google: se quita el recuadro vacío (la dirección sigue en la tarjeta) */
+if (!navigator.onLine) document.querySelector('.contacto-mapa')?.remove();

@@ -1,5 +1,5 @@
 // Generado por .github/offline/lista-archivos.py. No editar a mano.
-self.VERSION = "61629e973443";
+self.VERSION = "74af4c4b8fae";
 self.ARCHIVOS = [
 "apps/",
 "arquitecto/estilo.css",
@@ -131,7 +131,15 @@ self.ARCHIVOS = [
 "assets/fuentes/unbounded_manrope.css",
 "assets/herr-avisos.js",
 "assets/herr-menu.js",
-"assets/instalar.js",
+"assets/instalar-app.js",
+"assets/libs/html-to-image.js",
+"assets/libs/mediapipe/magic_touch.tflite",
+"assets/libs/mediapipe/vision_bundle.mjs",
+"assets/libs/mediapipe/wasm/vision_wasm_internal.js",
+"assets/libs/mediapipe/wasm/vision_wasm_internal.wasm",
+"assets/libs/popover.iife.min.js",
+"assets/libs/popover.min.js",
+"assets/libs/qrcode.js",
 "assets/nav.js",
 "assets/portafolio/arquitecto-cel.webp",
 "assets/portafolio/arquitecto-pc.webp",
@@ -350,6 +358,11 @@ self.ARCHIVOS = [
 "presidio/fotos/xv-esferas.webp",
 "presidio/fotos/xv-fiesta.webp",
 "presidio/fotos/xv-salon.webp",
+"presidio/fuentes/gloock-Iurb6YFw84WUY4NJhhakNrc.woff2",
+"presidio/fuentes/gloock-Iurb6YFw84WUY4NJiBak.woff2",
+"presidio/fuentes/hankengrotesk-ieVn2YZDLWuGJpnzaiwFXS9tYtpT59CjCQ.woff2",
+"presidio/fuentes/hankengrotesk-ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2",
+"presidio/fuentes.css",
 "presidio/img/arco.webp",
 "presidio/img/arrachera.webp",
 "presidio/img/baby-shower.webp",

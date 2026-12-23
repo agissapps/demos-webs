@@ -552,25 +552,26 @@ h1 span { display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
 }
-/* ───────── Descargar para ver sin internet: va en el renglón del pie, sin quitarle altura a las presentaciones ───────── */
-.cierre { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.25rem; }
-.instalar { position: relative; display: flex; align-items: center; gap: .4rem; white-space: nowrap; }
-.instalar[hidden] { display: none; }
-.instalar button, .instalar a {
+/* ───────── Instalar como app: va en el renglón del pie, sin quitarle altura a las presentaciones ───────── */
+.cierre { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.25rem; }
+.instalar { position: relative; white-space: nowrap; }
+.instalar[hidden], .instalar button[hidden] { display: none; }
+.instalar button {
+  position: relative;
+  display: block;
+  margin-block: -.3rem;
+  padding: .3rem .95rem;
   font: inherit;
+  font-weight: 600;
   color: var(--blanco);
   background: none;
-  border: 0;
-  padding: .7rem .4rem;
-  margin-block: -.7rem;
-  text-decoration: underline;
-  text-decoration-color: rgb(244 241 234 / .4);
-  text-underline-offset: .25em;
+  border: 1.5px solid var(--coral);
+  border-radius: 99px;
   cursor: pointer;
 }
-.instalar button { padding-inline-start: 0; }
-.instalar button:hover, .instalar a:hover { text-decoration-color: var(--coral); }
-.instalar button:disabled { opacity: .55; cursor: default; }
+.instalar button::after { content: ""; position: absolute; inset: -.4rem 0; }   /* zona para el dedo */
+.instalar button:hover { background: var(--coral); color: var(--tinta); }
+.instalar button:disabled { opacity: .55; background: none; color: var(--blanco); cursor: default; }
 /* El avance y los avisos flotan arriba del botón: tampoco ocupan altura */
 .instalar [role=status] {
   position: absolute;
@@ -589,7 +590,7 @@ h1 span { display: block; }
 }
 .instalar [role=status]:empty { display: none; }
 @media (min-width: 700px) {
-  .cierre { justify-content: flex-end; padding-inline-start: 1rem; }
+  .cierre { justify-content: flex-end; gap: .3rem 1.25rem; padding-inline-start: 1rem; }
   .cierre .firma { padding-inline-start: 0; }
   .instalar [role=status] { left: auto; right: 0; }
 }
@@ -732,15 +733,14 @@ h1 span { display: block; }
     <li>Queda funcionando</li>
   </ol>
   <div class="cierre">
-    <div class="instalar" data-instalar>
-      <button type="button" title="Guarda todas las páginas en este dispositivo para verlas aunque no haya internet">Descargar página</button>
-      <a href="https://github.com/agissapps/demos-webs/releases/download/sin-internet/agistudio-offline.zip" download aria-label="Descargar en ZIP" title="Para copiarla por USB a un dispositivo sin internet">ZIP</a>
+    <div class="instalar" data-instalar hidden>
+      <button type="button">Instalar aplicación</button>
       <p role="status" aria-live="polite"></p>
     </div>
     <p class="firma"><span>AGIS Studio, Mazatlán, Sinaloa</span></p>
   </div>
 </footer>
-<script src="assets/instalar.js" defer></script>
+<script src="assets/instalar-app.js" defer></script>
 
 <script type="module">
 const tira = document.getElementById('tira');

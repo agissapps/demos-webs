@@ -775,7 +775,7 @@ function cargarLib() {
   if (window.htmlToImage) return Promise.resolve(window.htmlToImage);
   return (libImagen ||= new Promise((ok, mal) => {
     const s = document.createElement("script");
-    s.src = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js";
+    s.src = "../assets/libs/html-to-image.js";
     s.onload = () => ok(window.htmlToImage);
     s.onerror = () => { libImagen = null; mal(); };
     document.head.append(s);
@@ -844,8 +844,8 @@ todo();
 addEventListener("load", renderHoja);
 
 /* ---------- Recortador de fotos: toca el platillo y se quita el fondo (MediaPipe, en el navegador) ---------- */
-const MP = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
-const MODELO = "https://storage.googleapis.com/mediapipe-models/interactive_segmenter/magic_touch/float32/1/magic_touch.tflite";
+const MP = new URL("../assets/libs/mediapipe", location.href).href;
+const MODELO = MP + "/magic_touch.tflite";
 let segmentador = null;
 async function cargarSegmentador() {
   if (segmentador) return segmentador;
