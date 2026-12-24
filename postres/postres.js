@@ -119,14 +119,17 @@ const dia = document.getElementById("dia");
 const manana = new Date(); manana.setDate(manana.getDate() + 1);
 dia.min = manana.toISOString().slice(0, 10);
 
-// Enviar: arma el mensaje y abre WhatsApp. Cambia el número por el del negocio.
-const TEL = "520000000000";
+// Enviar: arma el mensaje y abre WhatsApp. Los pedidos de la demo llegan al WhatsApp de AGIS Studio.
+const TEL = "526693823318";
 document.getElementById("pedido-form").addEventListener("submit", (e) => {
   e.preventDefault();
   if (!carrito.size) { status.textContent = "Tu pedido está vacío. Agrega al menos un postre desde el menú."; return; }
   const f = e.currentTarget;
-  const lineas = [...carrito].map(([id, n]) => `• ${n} × ${postres.find((p) => p.id === id).nombre}`);
-  const msg = `Hola, soy ${f.nombre.value}. Quiero pedir:\n${lineas.join("\n")}\nTotal: ${totalEl.textContent}\nEntrega: ${f.entrega.value}, el ${f.dia.value}.`;
+  const lineas = [...carrito].map(([id, n]) => {
+    const p = postres.find((x) => x.id === id);
+    return `• ${n} × ${p.nombre} (${p.unidad}): ${peso(p.precio * n)}`;
+  });
+  const msg = `Hola, soy ${f.nombre.value}. Quiero pedir en Dulce Antojo:\n${lineas.join("\n")}\nTotal: ${totalEl.textContent}\nEntrega: ${f.entrega.value}, el ${f.dia.value}.`;
   window.open(`https://wa.me/${TEL}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   status.textContent = "Se abrió WhatsApp con tu pedido listo para enviar.";
 });
