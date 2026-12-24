@@ -1,5 +1,5 @@
 // Generado por .github/offline/lista-archivos.py. No editar a mano.
-self.VERSION = "b4286fc98e05";
+self.VERSION = "36931058051c";
 self.ARCHIVOS = [
 "apps/",
 "arquitecto/estilo.css",
@@ -129,9 +129,9 @@ self.ARCHIVOS = [
 "assets/fuentes/unbounded-Yq6F-LOTXCb04q32xlpat-6uR42XTqtG65j244TNgdyIV0cdbQ.woff2",
 "assets/fuentes/unbounded-Yq6F-LOTXCb04q32xlpat-6uR42XTqtG65j244rNgdyIV0c.woff2",
 "assets/fuentes/unbounded_manrope.css",
+"assets/guardar-app.js",
 "assets/herr-avisos.js",
 "assets/herr-menu.js",
-"assets/instalar-app.js",
 "assets/libs/html-to-image.js",
 "assets/libs/mediapipe/magic_touch.tflite",
 "assets/libs/mediapipe/vision_bundle.mjs",

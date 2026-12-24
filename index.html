@@ -552,52 +552,19 @@ h1 span { display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
 }
-/* ───────── Instalar como app: va en el renglón del pie, sin quitarle altura a las presentaciones ───────── */
-.cierre { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.25rem; }
-.instalar { position: relative; white-space: nowrap; }
-.instalar[hidden], .instalar button[hidden] { display: none; }
-.instalar button {
-  position: relative;
-  display: block;
-  margin-block: -.3rem;
-  padding: .3rem .95rem;
-  font: inherit;
-  font-weight: 600;
-  color: var(--blanco);
-  background: none;
-  border: 1.5px solid var(--coral);
-  border-radius: 99px;
-  cursor: pointer;
-}
-.instalar button::after { content: ""; position: absolute; inset: -.4rem 0; }   /* zona para el dedo */
-.instalar button:hover { background: var(--coral); color: var(--tinta); }
-.instalar button:disabled { opacity: .55; background: none; color: var(--blanco); cursor: default; }
-/* El avance y los avisos flotan arriba del botón: tampoco ocupan altura */
-.instalar [role=status] {
-  position: absolute;
+/* Aviso mientras la app instalada se guarda; en la página normal no sale */
+.aviso-app {
+  position: fixed;
   z-index: 5;
-  bottom: calc(100% + .8rem);
-  left: 0;
-  width: max-content;
-  max-width: min(19rem, 80vw);
+  right: 1rem;
+  bottom: 1rem;
+  max-width: min(19rem, calc(100vw - 2rem));
   margin: 0;
   padding: .6rem .9rem;
   border-radius: .7rem;
   background: var(--blanco);
   color: var(--tinta);
   font-weight: 600;
-  white-space: normal;
-}
-.instalar [role=status]:empty { display: none; }
-@media (min-width: 700px) {
-  .cierre { justify-content: flex-end; gap: .3rem 1.25rem; padding-inline-start: 1rem; }
-  .cierre .firma { padding-inline-start: 0; }
-  .instalar [role=status] { left: auto; right: 0; }
-}
-@media (min-width: 1000px) and (max-width: 1239px) {
-  .pie { grid-template-columns: 1fr; gap: .4rem; padding-block: .6rem .7rem; }
-  .cierre { justify-content: space-between; padding-inline-start: 0; }
-  .instalar [role=status] { left: 0; right: auto; }
 }
 </style>
 </head>
@@ -732,15 +699,9 @@ h1 span { display: block; }
     <li>Lo hacemos y lo revisas</li>
     <li>Queda funcionando</li>
   </ol>
-  <div class="cierre">
-    <div class="instalar" data-instalar hidden>
-      <button type="button">Instalar aplicación</button>
-      <p role="status" aria-live="polite"></p>
-    </div>
-    <p class="firma"><span>AGIS Studio, Mazatlán, Sinaloa</span></p>
-  </div>
+  <p class="firma"><span>AGIS Studio, Mazatlán, Sinaloa</span></p>
 </footer>
-<script src="assets/instalar-app.js" defer></script>
+<script src="assets/guardar-app.js" defer></script>
 
 <script type="module">
 const tira = document.getElementById('tira');
